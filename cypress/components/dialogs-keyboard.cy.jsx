@@ -44,7 +44,13 @@ describe("Pop-up dialogs and keyboard cards", () => {
   });
 
   it("Natural Burial: card button opens the dialog, Close returns focus", () => {
-    mount(<LanguageProvider><NaturalBurial /></LanguageProvider>);
+    mount(
+        <LanguageProvider>
+          <PrerecordedAudioProvider>
+            <NaturalBurial />
+          </PrerecordedAudioProvider>
+        </LanguageProvider>
+      );
     cy.get("[data-cy=card-image-button]").should("have.length", 3);
     cy.get("[data-cy=card-image-button]").first()
       .should("have.attr", "aria-label", "More about Types of Burial")
@@ -61,7 +67,13 @@ describe("Pop-up dialogs and keyboard cards", () => {
   });
 
   it("Natural Burial: Escape closes the dialog and every card image has alt text", () => {
-    mount(<LanguageProvider><NaturalBurial /></LanguageProvider>);
+    mount(
+        <LanguageProvider>
+          <PrerecordedAudioProvider>
+            <NaturalBurial />
+          </PrerecordedAudioProvider>
+        </LanguageProvider>
+      );
     cy.get(".card-image").should("have.length", 3).each(($img) => {
       expect($img.attr("alt")).to.be.a("string").and.not.be.empty;
     });
@@ -74,7 +86,13 @@ describe("Pop-up dialogs and keyboard cards", () => {
   [false, true].forEach((dark) => {
     it(`Natural Burial: image buttons keep no card button styling (${dark ? "dark" : "light"})`, () => {
       document.documentElement.classList.toggle("dark", dark);
-      mount(<LanguageProvider><NaturalBurial /></LanguageProvider>);
+      mount(
+        <LanguageProvider>
+          <PrerecordedAudioProvider>
+            <NaturalBurial />
+          </PrerecordedAudioProvider>
+        </LanguageProvider>
+      );
       cy.get("[data-cy=card-image-button]").should("have.length", 3).each(($btn) => {
         const btn = $btn[0];
         const cs = window.getComputedStyle(btn);

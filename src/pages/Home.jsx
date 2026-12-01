@@ -269,25 +269,6 @@ export default function Home() {
       {/* ============================= [H1] NAV ============================= */}
 
 
-      {/* SCRUM-27: Full Home narration uses the shared audio player.
-          Remove the independent Murf iframe so recordings cannot overlap. */}
-      <section className="mx-auto max-w-7xl px-6 py-4">
-        <h2 className="text-xl font-semibold mb-2">
-          {t("common.sectionAudio.siteTitle")}
-        </h2>
-        <p className="text-sm opacity-80 mb-3">
-          {t("common.sectionAudio.siteDescription")}
-        </p>
-        <SectionAudioButton
-          audioId="section:home:full"
-          pageId="home"
-          sectionId="full"
-          sectionTitle={t("common.sectionAudio.siteTitle")}
-          playLabelKey="common.sectionAudio.sitePlay"
-          stopLabelKey="common.sectionAudio.siteStop"
-        />
-      </section>
-
       {/* ============================ [H3] HERO ============================ */}
       <div
         className="relative w-full bg-cover bg-center fade-in"
