@@ -57,10 +57,6 @@ const en = {
       play: "Read aloud",
       stop: "Stop reading",
       unavailable: "This section's audio recording is not ready yet.",
-      siteTitle: "Read the Site Aloud",
-      siteDescription: "Play the full Home-page recording, or choose an individual section below.",
-      sitePlay: "Play full recording",
-      siteStop: "Stop full recording",
     },
 
     theme: {

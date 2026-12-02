@@ -68,10 +68,6 @@ const fr = {
       play: "Écouter cette section",
       stop: "Arrêter la lecture",
       unavailable: "L'enregistrement audio de cette section n'est pas encore prêt.",
-      siteTitle: "Lire le site à voix haute",
-      siteDescription: "Écoutez l'enregistrement complet de la page d'accueil ou choisissez une section ci-dessous.",
-      sitePlay: "Écouter l'enregistrement complet",
-      siteStop: "Arrêter l'enregistrement complet",
     },
 
     theme: {
