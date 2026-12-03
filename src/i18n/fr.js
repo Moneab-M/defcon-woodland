@@ -38,6 +38,7 @@ const fr = {
       noTreeNearby: "Aucun arbre parlant n'est tout près pour le moment. Continue de marcher, la forêt te le dira.",
     },
     nav: {
+      mainLabel: "Navigation principale",
       home: "Accueil",
       about: "À propos",
       ecosystem: "Écosystème",
@@ -49,6 +50,7 @@ const fr = {
       contact: "Contact", // UNSURE: Canadian sites often use "Nous joindre"
       // NEEDS REVIEW BY A FLUENT SPEAKER
       menu: "Menu",
+      openMenu: "Ouvrir le menu de navigation",
       closeMenu: "Fermer le menu",
     },
     siteName: "Woodland Conservation Area",

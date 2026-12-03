@@ -16,6 +16,7 @@ import {
   useLanguage,
   SUPPORTED_LANGUAGES,
 } from "../context/LanguageContext";
+import { useText } from "../i18n/useText";
 
 // ---------- Global constants ----------
 export const LANGUAGE_OPTIONS = [
@@ -27,7 +28,7 @@ export const LANGUAGE_OPTIONS = [
 // Same look as the Light/Dark button in navi.jsx ([ID 317]) with Rooted pill aesthetic
 const BASE_BUTTON_CLASSES =
   "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-black/10 dark:border-white/20 " +
-  "px-3 py-1 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/10 transition";
+  "min-h-[44px] min-w-[44px] justify-center px-1.5 sm:px-3 py-1 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/10 transition";
 
 const SELECTED_BUTTON_CLASSES =
   "bg-black text-white dark:bg-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 " +
@@ -39,11 +40,12 @@ const SELECTED_BUTTON_CLASSES =
  */
 export default function LanguageSelector() {
   const { language, setLanguage } = useLanguage();
+  const t = useText();
 
   return (
     <div
       role="group"
-      aria-label="Language"
+      aria-label={t("common.languageSelector.label")}
       className="flex items-center gap-1 bg-black/[0.03] dark:bg-white/[0.05] p-1 rounded-full border border-black/5 dark:border-white/10"
       data-cy="language-selector"
     >

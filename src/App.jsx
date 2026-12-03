@@ -13,8 +13,14 @@ import Gallery from "./pages/Gallery";
 import NaturalBurial from "./pages/NaturalBurial";
 import Contact from "./pages/Contact";
 import MapView from "./pages/MapView";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import AccessibilityButton from "./Components/AccessibilityButton";
+import LanguageChangeMessage from "./Components/LanguageChangeMessage";
+import PageTitle from "./Components/PageTitle";
+import { useText } from "./i18n/useText";
+import NotFound from "./pages/NotFound";
+import TalkingTrees from "./pages/TalkingTrees";
+import TreePage from "./pages/TreePage";
 
 /**
  * @function App
@@ -24,23 +30,37 @@ import AccessibilityButton from "./Components/AccessibilityButton";
  * @returns {JSX.Element} - The rendered application structure.
  */
 function App() {
+  const t = useText();
+  const { pathname } = useLocation();
+
   return (
     <div className="flex flex-col min-h-screen font-sans bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100">
+      <PageTitle />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100] rounded-full bg-white px-5 py-3 text-neutral-950 dark:bg-neutral-900 dark:text-white"
+        data-cy="skip-link"
+      >
+        {t("common.skipToContent")}
+      </a>
       {/* Navbar */}
       <Navbar />
 
       {/* Main Content */}
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow">
+        <LanguageChangeMessage />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/ecosystem" element={<Ecosystem />} />
-          <Route path="/NaturalBurial" element={<NaturalBurial />} />
           <Route path="/naturalburial" element={<NaturalBurial />} />
           <Route path="/natural-burial" element={<NaturalBurial />} />
           <Route path="/contacts" element={<Contact />} />
           <Route path="/map" element={<MapView />} />
+          <Route path="/trees" element={<TalkingTrees />} />
+          <Route path="/trees/:treeId" element={<TreePage />} />
+          <Route path="*" element={<NotFound key={pathname} />} />
         </Routes>
       </main>
       <AccessibilityButton />

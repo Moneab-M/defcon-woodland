@@ -2,12 +2,13 @@
 / Added functionality to the button by allowing for dark mode,
 / line spacing, and font size increase
 */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { usePageText } from "../context/LanguageContext";
 
 const AccessibilityTab = () => {
   const { commonText } = usePageText("common");
   const acc = commonText.accessibility || {};
+  const id = useId();
 
   // Load saved settings from localStorage or fallback to defaults
   const [textSize, setTextSize] = useState(
@@ -70,10 +71,11 @@ const AccessibilityTab = () => {
       </h3>
 
       {/* TEXT SIZE SELECTOR */}
-      <label className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
+      <label htmlFor={`${id}-text-size`} className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
         {acc.textSize || "Text Size:"}
       </label>
       <select
+        id={`${id}-text-size`}
         value={textSize}
         onChange={(e) => setTextSize(e.target.value)}
         className="mb-3 border border-black/15 dark:border-white/20 rounded-lg px-3 py-1.5 w-full bg-[#f4f6f4] text-neutral-950 dark:bg-neutral-900 dark:text-white text-sm"
@@ -85,10 +87,11 @@ const AccessibilityTab = () => {
       </select>
 
       {/* CONTRAST SELECTOR */}
-      <label className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
+      <label htmlFor={`${id}-contrast`} className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
         {acc.contrast || "Contrast:"}
       </label>
       <select
+        id={`${id}-contrast`}
         value={contrast}
         onChange={(e) => setContrast(e.target.value)}
         className="mb-3 border border-black/15 dark:border-white/20 rounded-lg px-3 py-1.5 w-full bg-[#f4f6f4] text-neutral-950 dark:bg-neutral-900 dark:text-white text-sm"
@@ -100,10 +103,11 @@ const AccessibilityTab = () => {
       </select>
 
       {/* LINE SPACING SELECTOR */}
-      <label className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
+      <label htmlFor={`${id}-line-spacing`} className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
         {acc.lineSpacing || "Line Spacing:"}
       </label>
       <select
+        id={`${id}-line-spacing`}
         value={lineSpace}
         onChange={(e) => setLineSpace(e.target.value)}
         className="border border-black/15 dark:border-white/20 rounded-lg px-3 py-1.5 w-full bg-[#f4f6f4] text-neutral-950 dark:bg-neutral-900 dark:text-white text-sm"

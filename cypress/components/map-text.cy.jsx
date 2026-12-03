@@ -12,6 +12,7 @@
 
 import React from "react";
 import { mount } from "cypress/react";
+import { MemoryRouter } from "react-router-dom";
 import MapView from "../../src/pages/MapView.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
@@ -23,10 +24,12 @@ import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 function mountMap() {
   cy.intercept("https://*.tile.openstreetmap.org/**", { statusCode: 200, body: "" });
   return mount(
-    <LanguageProvider>
-      <LanguageSelector />
-      <MapView />
-    </LanguageProvider>
+    <MemoryRouter>
+      <LanguageProvider>
+        <LanguageSelector />
+        <MapView />
+      </LanguageProvider>
+    </MemoryRouter>
   );
 }
 
@@ -37,21 +40,21 @@ describe("Map page text", () => {
 
   it("shows English text by default", () => {
     mountMap();
-    cy.contains("button", "Show where I am").should("exist");
+    cy.contains("button", "YOU ARE HERE").should("exist");
     cy.contains("button", "Return to Site Map").should("exist");
     cy.contains("North").should("exist");
-    cy.contains("The map, the paths and the Talking Trees").should("exist");
+    cy.contains("Map bounds, paths, and Talking Trees are approximations").should("exist");
   });
 
   it("switches to French without a reload", () => {
     mountMap();
     cy.get('[data-cy="language-option-fr"]').click();
-    cy.contains("button", "Montrer où je suis").should("exist");
-    cy.contains("button", "Revenir à la carte du site").should("exist");
+    cy.contains("button", "VOUS ÊTES ICI").should("exist");
+    cy.contains("button", "Retour à la carte du site").should("exist");
     cy.contains("Nord").should("exist");
-    cy.contains("La carte, les sentiers et les arbres parlants").should("exist");
-    cy.contains("Ta position sert seulement").should("exist");
-    cy.contains("Show where I am").should("not.exist");
+    cy.contains("Les limites de la carte, les sentiers et les arbres parlants").should("exist");
+    cy.get('[data-cy="map-status"]').should("contain.text", "Le GPS est utilisé uniquement pour placer un repère");
+    cy.contains("button", "YOU ARE HERE").should("not.exist");
   });
 
   it("translates the map attribution link in both languages", () => {

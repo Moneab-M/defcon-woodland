@@ -19,8 +19,8 @@ import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 
 // ---------- Global constants ----------
 const MAX_SWITCH_MS = 200; // [ID 201]
-const FRENCH_NAV = ["Accueil", "À propos", "Écosystème", "Galerie", "Inhumation naturelle", "Carte", "Arbres parlants", "Contact"];
-const ENGLISH_NAV = ["Home", "About", "Ecosystem", "Gallery", "Natural Burial", "Map", "Talking Trees", "Contact"];
+const FRENCH_NAV = ["Accueil", "À propos", "Écosystème", "Galerie", "Inhumation naturelle", "Carte", "Contact"];
+const ENGLISH_NAV = ["Home", "About", "Ecosystem", "Gallery", "Natural Burial", "Map", "Contact"];
 
 /**
  * Purpose: Mount the header inside the providers it needs.
@@ -43,14 +43,12 @@ function mountNavbar() {
 describe("Header Page Text (SCRUM-8)", () => {
   beforeEach(() => {
     cy.clearLocalStorage();
-    // The legacy rule in index.css hides the header at 1024 px and below,
-    // so test at a laptop width where it is visible.
     cy.viewport(1280, 800);
   });
 
   it("shows English nav links by default", () => {
     mountNavbar();
-    cy.get("header nav ul a").each(($link, index) => {
+    cy.get("header nav ul:visible a").should("have.length", ENGLISH_NAV.length).each(($link, index) => {
       expect($link.text()).to.equal(ENGLISH_NAV[index]);
     });
     cy.get("[data-cy=language-selector]").should("have.attr", "aria-label", "Language");
@@ -59,7 +57,7 @@ describe("Header Page Text (SCRUM-8)", () => {
   it("shows French nav links and labels after clicking Français", () => {
     mountNavbar();
     cy.get("[data-cy=language-option-fr]").click();
-    cy.get("header nav ul a").each(($link, index) => {
+    cy.get("header nav ul:visible a").should("have.length", FRENCH_NAV.length).each(($link, index) => {
       expect($link.text()).to.equal(FRENCH_NAV[index]);
     });
     cy.get("[data-cy=language-selector]").should("have.attr", "aria-label", "Langue");

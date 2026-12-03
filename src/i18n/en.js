@@ -32,6 +32,7 @@ const en = {
       noTreeNearby: "No talking tree is close by yet. Keep walking, the forest will tell you.",
     },
     nav: {
+      mainLabel: "Main navigation",
       home: "Home",
       about: "About",
       ecosystem: "Ecosystem",
@@ -41,6 +42,7 @@ const en = {
       trees: "Talking Trees",
       contact: "Contact",
       menu: "Menu",
+      openMenu: "Open navigation menu",
       closeMenu: "Close menu",
     },
     siteName: "Woodland Conservation Area",

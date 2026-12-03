@@ -5,24 +5,31 @@
 import React, { useState } from "react";
 import AccessibilityTab from "./AccessibilityTab";
 import { FiSettings } from "react-icons/fi";
+import { useText } from "../i18n/useText";
 
 const AccessibilityButton = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const t = useText();
 
   return (
     <>
       {/* Floating button */}
       <button
         type="button"
-        aria-label="Accessibility Settings"
-        onClick={() => setIsOpen(!isOpen)}
+        aria-label={t(isOpen ? "common.accessibility.closeSettings" : "common.accessibility.openSettings")}
+        aria-expanded={isOpen}
+        aria-controls="accessibility-panel"
+        data-cy="settings-button"
+        onClick={() => setIsOpen((open) => !open)}
         className="fixed bottom-5 right-5 z-50 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 border border-white/20 dark:border-black/15 p-3.5 rounded-full shadow-xl hover:scale-105 transition"
       >
-        <FiSettings size={22} />
+        <FiSettings size={22} aria-hidden="true" />
       </button>
 
       {/* Accessibility Panel */}
-      {isOpen && <AccessibilityTab />}
+      <div id="accessibility-panel" hidden={!isOpen}>
+        {isOpen && <AccessibilityTab />}
+      </div>
     </>
   );
 };

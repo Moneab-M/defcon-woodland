@@ -1,19 +1,22 @@
 // src/Components/navi.jsx
-import { useEffect, useState } from "react";
-import { Link, useResolvedPath, useMatch } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, matchPath } from "react-router-dom";
 import { FaMoon, FaSun, FaFacebook, FaYoutube, FaBars, FaTimes } from "react-icons/fa";
 import { FaSquareInstagram } from "react-icons/fa6";
 import { TbTrees } from "react-icons/tb";
 import LanguageSelector from "./LanguageSelector"; // SCRUM-7: EN / FR / Mi'kmaq
 import { usePageText } from "../context/LanguageContext";
+import { useText } from "../i18n/useText";
 
 // ---- Navbar ----
 export default function Navbar() {
   const { commonText } = usePageText("common");
+  const t = useText();
   const nav = commonText.nav || {};
   const themeLabels = commonText.theme || {};
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButton = useRef(null);
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem("theme");
     if (saved === "light" || saved === "dark") return saved;
@@ -43,75 +46,84 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent">
       <nav
-        aria-label="Main navigation"
-        className="mx-auto max-w-7xl rounded-full bg-white/85 dark:bg-neutral-900/90 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2"
+        aria-label={t("common.nav.mainLabel")}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && mobileOpen) {
+            setMobileOpen(false);
+            menuButton.current?.focus();
+          }
+        }}
       >
-        {/* Brand Logo (Rooted / Woodland style) */}
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-base sm:text-lg font-semibold tracking-tight text-neutral-900 dark:text-white shrink-0"
-        >
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-950/10 dark:bg-white/10 text-emerald-900 dark:text-emerald-300">
-            <TbTrees className="text-xl" />
-          </span>
-          <span>{commonText.brandName || "Woodland"}</span>
-        </Link>
-
-        {/* Desktop Links */}
-        <ul className="hidden lg:flex items-center gap-1 xl:gap-2 text-sm text-neutral-700 dark:text-neutral-200">
-          <NavItem to="/">{nav.home || "Home"}</NavItem>
-          <NavItem to="/about">{nav.about || "About"}</NavItem>
-          <NavItem to="/ecosystem">{nav.ecosystem || "Ecosystem"}</NavItem>
-          <NavItem to="/gallery">{nav.gallery || "Gallery"}</NavItem>
-          <NavItem to="/naturalburial">
-            {nav.naturalBurial || "Natural Burial"}
-          </NavItem>
-          <NavItem to="/map">{nav.map || "Map"}</NavItem>
-          <NavItem to="/contacts">{nav.contact || "Contact"}</NavItem>
-        </ul>
-
-        {/* Right Controls: Language Selector + Theme Toggle + Contact Pill */}
-        <div className="flex items-center gap-2 shrink-0">
-          <LanguageSelector />
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              themeLabels.toggleAria || "Toggle light and dark mode"
-            }
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-black/10 dark:border-white/20 px-3 py-1 text-xs sm:text-sm text-neutral-800 dark:text-neutral-100 hover:bg-black/5 dark:hover:bg-white/10 transition"
-            title="Light/Dark"
-          >
-            {theme === "dark" ? <FaSun /> : <FaMoon />}
-            <span className="hidden sm:inline">
-              {theme === "dark"
-                ? themeLabels.light || "Light"
-                : themeLabels.dark || "Dark"}
-            </span>
-          </button>
-
+        <div className="mx-auto max-w-7xl rounded-full bg-white/85 dark:bg-neutral-900/90 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2">
+          {/* Brand Logo (Rooted / Woodland style) */}
           <Link
-            to="/contacts"
-            className="hidden xl:inline-flex items-center whitespace-nowrap rounded-full bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white border border-black/15 dark:border-white/20 px-4 py-1.5 text-xs sm:text-sm font-medium shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
+            to="/"
+            className="flex items-center gap-1 sm:gap-2 text-base sm:text-lg font-semibold tracking-tight text-neutral-900 dark:text-white shrink-0"
           >
-            {nav.contactUsBtn || "Contact Us"}
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-950/10 dark:bg-white/10 text-emerald-900 dark:text-emerald-300">
+              <TbTrees className="text-xl" aria-hidden="true" />
+            </span>
+            <span className="sr-only min-[360px]:not-sr-only">{commonText.brandName || "Woodland"}</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle navigation menu"
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-black/10 dark:border-white/20 text-neutral-800 dark:text-neutral-100"
-          >
-            {mobileOpen ? <FaTimes /> : <FaBars />}
-          </button>
-        </div>
-      </nav>
+          {/* Desktop Links */}
+          <ul className="hidden min-[1120px]:flex items-center gap-1 xl:gap-2 text-sm text-neutral-700 dark:text-neutral-200">
+            <NavItem to="/">{nav.home || "Home"}</NavItem>
+            <NavItem to="/about">{nav.about || "About"}</NavItem>
+            <NavItem to="/ecosystem">{nav.ecosystem || "Ecosystem"}</NavItem>
+            <NavItem to="/gallery">{nav.gallery || "Gallery"}</NavItem>
+            <NavItem to="/naturalburial">
+              {nav.naturalBurial || "Natural Burial"}
+            </NavItem>
+            <NavItem to="/map">{nav.map || "Map"}</NavItem>
+            <NavItem to="/contacts">{nav.contact || "Contact"}</NavItem>
+          </ul>
 
-      {/* Mobile Dropdown Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden mx-auto max-w-7xl mt-2 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md shadow-xl border border-black/10 dark:border-white/15 p-4">
+          {/* Right Controls: Language Selector + Theme Toggle + Contact Pill */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <LanguageSelector />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                themeLabels.toggleAria || "Toggle light and dark mode"
+              }
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] gap-1.5 whitespace-nowrap rounded-full border border-black/10 dark:border-white/20 px-2 sm:px-3 py-1 text-xs sm:text-sm text-neutral-800 dark:text-neutral-100 hover:bg-black/5 dark:hover:bg-white/10 transition"
+              title={t("common.theme.title")}
+            >
+              {theme === "dark" ? <FaSun /> : <FaMoon />}
+              <span className="hidden sm:inline">
+                {theme === "dark"
+                  ? themeLabels.light || "Light"
+                  : themeLabels.dark || "Dark"}
+              </span>
+            </button>
+
+            <Link
+              to="/contacts"
+              className="hidden xl:inline-flex items-center whitespace-nowrap rounded-full bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white border border-black/15 dark:border-white/20 px-4 py-1.5 text-xs sm:text-sm font-medium shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
+            >
+              {nav.contactUsBtn || "Contact Us"}
+            </Link>
+
+            <button
+              type="button"
+              ref={menuButton}
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={t(mobileOpen ? "common.nav.closeMenu" : "common.nav.openMenu")}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              data-cy="menu-button"
+              className="min-[1120px]:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-black/10 dark:border-white/20 text-neutral-800 dark:text-neutral-100"
+            >
+              {mobileOpen ? <FaTimes /> : <FaBars />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        <div id="mobile-navigation" hidden={!mobileOpen} className="min-[1120px]:hidden mx-auto max-w-7xl mt-2 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md shadow-xl border border-black/10 dark:border-white/15 p-4">
           <ul
             className="flex flex-col gap-2 text-sm"
             onClick={() => setMobileOpen(false)}
@@ -127,18 +139,20 @@ export default function Navbar() {
             <NavItem to="/contacts">{nav.contact || "Contact"}</NavItem>
           </ul>
         </div>
-      )}
+      </nav>
     </header>
   );
 }
 
 function NavItem({ to, children }) {
-  const resolved = useResolvedPath(to);
-  const isActive = useMatch({ path: resolved.pathname, end: true });
+  const { pathname } = useLocation();
+  const isActive = matchPath(to, pathname) ||
+    (to === "/naturalburial" && matchPath("/natural-burial", pathname));
   return (
     <li>
       <Link
         to={to}
+        aria-current={isActive ? "page" : undefined}
         className={`inline-block whitespace-nowrap px-3 py-1.5 rounded-full transition ${
           isActive
             ? "bg-black/10 dark:bg-white/15 text-neutral-950 dark:text-white font-medium underline underline-offset-4"
@@ -154,6 +168,7 @@ function NavItem({ to, children }) {
 /* ---- Footer styled after the Rooted dark card footer in the theme ---- */
 export function Footer() {
   const { commonText } = usePageText("common");
+  const t = useText();
   const footer = commonText.footer || {};
   const nav = commonText.nav || {};
   const [email, setEmail] = useState("");
@@ -195,7 +210,7 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="rounded-full bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-6 py-2.5 text-sm font-medium transition shrink-0"
+                className="min-h-[44px] rounded-full bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-6 py-2.5 text-sm font-medium transition shrink-0"
               >
                 {footer.subscribe || "Subscribe"}
               </button>
@@ -310,8 +325,9 @@ export function Footer() {
               href="https://www.facebook.com/StMargaretsBayStewardshipAssociation/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
+              aria-label={t("common.footer.facebook")}
+              data-cy="footer-facebook"
+              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
             >
               <FaFacebook size={18} />
             </a>
@@ -319,8 +335,9 @@ export function Footer() {
               href="https://www.instagram.com/stmargaretsbaysa/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
+              aria-label={t("common.footer.instagram")}
+              data-cy="footer-instagram"
+              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
             >
               <FaSquareInstagram size={18} />
             </a>
@@ -328,8 +345,9 @@ export function Footer() {
               href="https://www.youtube.com/watch?v=hhed9dEyfVU&list=PLsIXMc3B__c2jg_yjIN1E9HMuRwEnMMuS&pp=iAQB"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
+              aria-label={t("common.footer.youtube")}
+              data-cy="footer-youtube"
+              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
             >
               <FaYoutube size={18} />
             </a>

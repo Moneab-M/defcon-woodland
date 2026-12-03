@@ -23,6 +23,7 @@
 
 import { useCallback } from "react";
 import { useLanguage, DEFAULT_LANGUAGE } from "../context/LanguageContext";
+import { MULTILINGUAL_CONTENT_STORE } from "../content/multilingualContentStore";
 import { isLanguageVerified } from "./languageStatus";
 import en from "./en";
 import fr from "./fr";
@@ -92,23 +93,30 @@ export function getDisplayLanguage(language) {
  *
  * Pseudo-code:
  * 1. Work out the display language (unverified languages become English).
- * 2. If it is not English, return its text when the key exists; otherwise
- *    warn (development only) and fall back to English.
- * 3. Return the English text, or the key itself if English is missing too,
+ * 2. For English and French, prefer the current structured store and use
+ *    the legacy dictionary for keys the store does not have.
+ * 3. If the selected dictionary has no value, warn and fall back to English.
+ * 4. Return the English text, or the key itself if English is missing too,
  *    so the gap is visible while testing.
  */
 export function lookupText(language, key, values) {
   const displayLanguage = getDisplayLanguage(language);
+  // Keep the existing legacy behavior for Mi'kmaq even when its page store
+  // and its legacy dictionary use different verification settings.
+  const useStructuredStore = language === "en" || language === "fr";
+  const getText = (code) =>
+    (useStructuredStore ? getByPath(MULTILINGUAL_CONTENT_STORE[code], key) : undefined) ??
+    getByPath(DICTIONARIES[code], key);
 
   if (displayLanguage !== FALLBACK_LANGUAGE) {
-    const value = getByPath(DICTIONARIES[displayLanguage], key);
+    const value = getText(displayLanguage);
     if (value !== undefined) return fillPlaceholders(value, values);
     if (IS_DEV) {
       console.warn(`[useText] Missing "${displayLanguage}" text for "${key}"; showing English.`);
     }
   }
 
-  const englishValue = getByPath(DICTIONARIES[FALLBACK_LANGUAGE], key);
+  const englishValue = getText(FALLBACK_LANGUAGE);
   if (englishValue !== undefined) return fillPlaceholders(englishValue, values);
 
   if (IS_DEV) console.warn(`[useText] Missing English text for "${key}".`);

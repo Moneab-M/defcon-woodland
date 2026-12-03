@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   MapContainer,
   TileLayer,
@@ -23,6 +24,7 @@ import {
 import L from "leaflet";
 import { defaultIcon } from "../leaflet-icon";
 import { usePageText } from "../context/LanguageContext";
+import { useText } from "../i18n/useText";
 
 const COORDS = {
   dock: [44.620807, -63.914325],
@@ -77,7 +79,7 @@ const TALKING_TREE_POI_CONFIG = [
 const emojiIcon = (emoji) =>
   L.divIcon({
     html: `
-      <div style="
+      <div aria-hidden="true" style="
         font-size: 28px;
         width: 28px;
         height: 28px;
@@ -103,6 +105,16 @@ const ICONS = {
   labyrinth: emojiIcon("🧭"),
 };
 
+function NamedMarker({ name, ...props }) {
+  const markerRef = useRef(null);
+  useEffect(() => {
+    const marker = markerRef.current?.getElement();
+    marker?.setAttribute("title", name);
+    marker?.setAttribute("aria-label", name);
+  }, [name]);
+  return <Marker ref={markerRef} title={name} alt={name} {...props} />;
+}
+
 function distanceInMeters(a, b) {
   const la = L.latLng(a[0], a[1]);
   const lb = L.latLng(b[0], b[1]);
@@ -111,6 +123,7 @@ function distanceInMeters(a, b) {
 
 export default function MapView() {
   const { pageText, getTreeText, speechLang } = usePageText("map");
+  const t = useText();
 
   const [map, setMap] = useState(null);
   const [userLocation, setUserLocation] = useState(null);
@@ -279,14 +292,20 @@ export default function MapView() {
           >
             {pageText.returnToMapBtn || "Return to Site Map"}
           </button>
+          <Link
+            to="/trees"
+            className="inline-flex min-h-[44px] items-center px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-black/15 dark:border-white/20 bg-white dark:bg-[#151816] text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+          >
+            {t("common.nav.trees")}
+          </Link>
         </div>
 
-        <p className="text-center text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 px-4">
+        <p role="status" aria-live="polite" data-cy="map-status" className="text-center text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 px-4">
           {statusMessage}
         </p>
       </div>
 
-      <div className="mx-auto max-w-6xl border border-black/10 dark:border-white/15 rounded-3xl overflow-hidden shadow-xl">
+      <div className="isolate mx-auto max-w-6xl border border-black/10 dark:border-white/15 rounded-3xl overflow-hidden shadow-xl">
         <MapContainer
           center={initialCenter}
           zoom={16}
@@ -300,7 +319,7 @@ export default function MapView() {
         >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution="&copy; OpenStreetMap contributors"
+            attribution={t("map.attribution")}
           />
 
           <div
@@ -341,13 +360,13 @@ export default function MapView() {
             }}
           />
 
-          <Marker position={POINTS.dock} icon={defaultIcon}>
+          <NamedMarker position={POINTS.dock} icon={defaultIcon} name={dockText.name || "Dock"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {dockText.name || "Dock"}
             </Tooltip>
-          </Marker>
+          </NamedMarker>
 
-          <Marker position={POINTS.trailhead} icon={ICONS.trailhead}>
+          <NamedMarker position={POINTS.trailhead} icon={ICONS.trailhead} name={trailheadText.name || "Trailhead"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {trailheadText.name || "Trailhead"}
             </Tooltip>
@@ -357,11 +376,12 @@ export default function MapView() {
                 {trailheadText.desc || "Main entrance to the woodland trails."}
               </p>
             </Popup>
-          </Marker>
+          </NamedMarker>
 
-          <Marker
+          <NamedMarker
             position={POINTS.farmhouseFoundation}
             icon={ICONS.farmhouse}
+            name={farmhouseText.name || "Farmhouse Foundation"}
           >
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {farmhouseText.name || "Farmhouse Foundation"}
@@ -372,9 +392,9 @@ export default function MapView() {
                 {farmhouseText.desc || "The remains of an early farmhouse."}
               </p>
             </Popup>
-          </Marker>
+          </NamedMarker>
 
-          <Marker position={POINTS.well} icon={ICONS.well}>
+          <NamedMarker position={POINTS.well} icon={ICONS.well} name={wellText.name || "Well"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {wellText.name || "Well"}
             </Tooltip>
@@ -384,9 +404,9 @@ export default function MapView() {
                 {wellText.desc || "This old well supplied water to the area."}
               </p>
             </Popup>
-          </Marker>
+          </NamedMarker>
 
-          <Marker position={POINTS.sittingArea} icon={ICONS.sittingArea}>
+          <NamedMarker position={POINTS.sittingArea} icon={ICONS.sittingArea} name={sittingAreaText.name || "Sitting Area"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {sittingAreaText.name || "Sitting Area"}
             </Tooltip>
@@ -397,9 +417,9 @@ export default function MapView() {
                   "A quiet place to rest and observe nature."}
               </p>
             </Popup>
-          </Marker>
+          </NamedMarker>
 
-          <Marker position={POINTS.yellowBirch} icon={ICONS.yellowBirch}>
+          <NamedMarker position={POINTS.yellowBirch} icon={ICONS.yellowBirch} name={yellowBirchText.name || "Coastal Yellow Birch"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {yellowBirchText.name || "Coastal Yellow Birch"}
             </Tooltip>
@@ -410,9 +430,9 @@ export default function MapView() {
                   "An important tree species for biodiversity."}
               </p>
             </Popup>
-          </Marker>
+          </NamedMarker>
 
-          <Marker position={POINTS.labyrinthEntrance} icon={ICONS.labyrinth}>
+          <NamedMarker position={POINTS.labyrinthEntrance} icon={ICONS.labyrinth} name={labyrinthText.name || "Labyrinth Entrance"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
               {labyrinthText.name || "Labyrinth Entrance"}
             </Tooltip>
@@ -423,20 +443,20 @@ export default function MapView() {
                   "Entrance to the small woodland labyrinth."}
               </p>
             </Popup>
-          </Marker>
+          </NamedMarker>
 
           {userLocation && (
-            <Marker position={userLocation} icon={defaultIcon}>
+            <NamedMarker position={userLocation} icon={defaultIcon} name={pageText.youAreHereTooltip || "You are here"}>
               <Tooltip direction="top" offset={[0, -8]} permanent>
                 {pageText.youAreHereTooltip || "You are here"}
               </Tooltip>
-            </Marker>
+            </NamedMarker>
           )}
         </MapContainer>
       </div>
 
       {nearestPoi && nearestTreeText && (
-        <div className="fixed bottom-6 right-20 z-[1000]">
+        <div className="fixed bottom-6 right-20 z-40">
           <button
             type="button"
             onClick={handlePlayAudio}

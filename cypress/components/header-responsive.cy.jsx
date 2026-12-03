@@ -18,8 +18,8 @@ import Navbar from "../../src/Components/navi.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 
 // ---------- Global constants ----------
-const WIDTHS = [320, 768, 1024, 1050, 1280];
-const LG_WIDTH = 1024; // Tailwind lg: links are inline from here up
+const WIDTHS = [320, 768, 1024, 1050, 1120, 1280];
+const INLINE_WIDTH = 1120;
 
 /**
  * Purpose: Mount the header inside the providers it needs.
@@ -52,12 +52,12 @@ describe("Header on narrow screens (SCRUM-22)", () => {
         expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
       });
 
-      if (width < LG_WIDTH) {
+      if (width < INLINE_WIDTH) {
         cy.get("[data-cy=menu-button]").should("be.visible").and("have.attr", "aria-expanded", "false");
         cy.contains("header nav ul a", "Home").should("not.be.visible");
         cy.get("[data-cy=menu-button]").type("{enter}");
         cy.get("[data-cy=menu-button]").should("have.attr", "aria-expanded", "true");
-        cy.contains("header nav ul a", "Natural Burial").should("be.visible");
+        cy.contains("#mobile-navigation a", "Natural Burial").should("be.visible");
         cy.get("[data-cy=language-option-fr]").focus().should("have.focus");
         cy.document().then((doc) => {
           expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);

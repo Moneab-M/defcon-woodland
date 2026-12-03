@@ -22,6 +22,7 @@ const ROUTES = [
   ["/ecosystem", "Ecosystem", "Écosystème"],
   ["/NaturalBurial", "Natural Burial", "Inhumation naturelle"],
   ["/naturalburial", "Natural Burial", "Inhumation naturelle"],
+  ["/natural-burial/", "Natural Burial", "Inhumation naturelle"],
   ["/contacts", "Contact", "Contact"],
   ["/map", "Map", "Carte"],
 ];
@@ -62,7 +63,7 @@ describe("Page titles (SCRUM-52)", () => {
 
   it("gives every route a different title", () => {
     const titles = new Set();
-    ROUTES.slice(0, 5).concat(ROUTES.slice(6)).forEach(([, en]) => titles.add(en));
+    ROUTES.forEach(([, en]) => titles.add(en));
     expect(titles.size).to.equal(7);
   });
 

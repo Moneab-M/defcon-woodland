@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePageText } from "../context/LanguageContext";
+import usePrefersReducedMotion from "../Components/usePrefersReducedMotion";
 import heroBg from "../assets/Light BG Image.jpg";
 
 const pillBtn =
@@ -22,6 +23,7 @@ const pillBtn =
 
 export default function About() {
   const { pageText, speechLang } = usePageText("about");
+  const scrollBehavior = usePrefersReducedMotion() ? "auto" : "smooth";
   const sections = pageText.sections || [];
   const species = pageText.species || [];
   const timeline = pageText.timeline || [];
@@ -45,11 +47,11 @@ export default function About() {
   const decreaseText = () => setTextSize("text-sm sm:text-base");
 
   const smoothScroll = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior });
   };
 
   const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior });
 
     const leaf = document.createElement("div");
     leaf.innerHTML = "🍃";

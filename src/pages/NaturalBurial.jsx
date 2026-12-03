@@ -146,7 +146,7 @@ const NaturalBurial = () => {
       </section>
 
       {/* Dark Rooted Section: Description + 3 Info Cards */}
-      <main className="bg-[#eef1ee] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-16 sm:py-20 px-6">
+      <div className="bg-[#eef1ee] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-16 sm:py-20 px-6">
         <div className="mx-auto max-w-6xl space-y-12">
           {/* Description Box */}
           <section className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10">
@@ -244,7 +244,7 @@ const NaturalBurial = () => {
             ))}
           </section>
         </div>
-      </main>
+      </div>
 
       {/* Modal */}
       {showModal && modalContent && (
