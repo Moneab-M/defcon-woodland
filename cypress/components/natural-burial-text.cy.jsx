@@ -14,17 +14,20 @@ import { mount } from "cypress/react";
 import NaturalBurial from "../../src/pages/NaturalBurial.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 
 /**
  * Purpose: Mount the page with the Language Selector beside it.
  *
  * Returns: the Cypress mount chain
  */
-function mountPage() {
+function mountPage(sectionRecordings) {
   return mount(
     <LanguageProvider>
-      <LanguageSelector />
-      <NaturalBurial />
+      <header className="relative z-20 min-h-20"><LanguageSelector /></header>
+      <PrerecordedAudioProvider>
+        <NaturalBurial sectionRecordings={sectionRecordings} />
+      </PrerecordedAudioProvider>
     </LanguageProvider>
   );
 }
@@ -40,47 +43,39 @@ describe("Natural Burial page text", () => {
     cy.contains("h2", "Description of Natural burial").should("exist");
     cy.contains("button", "Learn more").should("exist");
     cy.get('img[alt="A wooden heart-shaped grave marker"]').should("exist");
-    cy.get('button[aria-label="Read description out loud"]').should("exist");
+    cy.get('button[aria-label="Read aloud: Description of Natural burial"]').should("exist");
   });
 
   it("shows French text, alt text and aria-label when French is selected", () => {
     window.localStorage.setItem("wc_selected_language", "fr");
     mountPage();
-    cy.contains("h2", "Qu'est-ce que l'inhumation naturelle ?").should("exist");
+    cy.contains("h2", "Description de l'inhumation naturelle").should("exist");
     cy.contains("button", "En savoir plus").should("exist");
-    cy.get('img[alt="Un marqueur de tombe en bois en forme de cœur"]').should("exist");
-    cy.get('button[aria-label="Lire la description à voix haute"]').should("exist");
+    cy.get('img[alt="Un marqueur de sépulture en bois en forme de cœur"]').should("exist");
+    cy.get(`button[aria-label="Écouter cette section: Description de l'inhumation naturelle"]`).should("exist");
   });
 
   it("switches language without a reload", () => {
     mountPage();
     cy.contains("h2", "Description of Natural burial").should("exist");
     cy.get('[data-cy="language-option-fr"]').click();
-    cy.contains("h2", "Qu'est-ce que l'inhumation naturelle ?").should("exist");
-    cy.contains("button", "En savoir plus").first().click();
-    cy.get(".modal-content h2").should("have.text", "Types d'inhumation naturelle");
+    cy.contains("h2", "Description de l'inhumation naturelle").should("exist");
+    cy.get("[data-cy=card-image-button]").first().click({ scrollBehavior: "center" });
+    cy.get("[data-cy=burial-dialog] h2").should("have.text", "Types d'inhumation naturelle");
     cy.contains("button", "Fermer").should("exist");
   });
 
-  it("reads the description aloud in French when French is selected", () => {
-    window.localStorage.setItem("wc_selected_language", "fr");
-    cy.stub(window.speechSynthesis, "speak").as("speak");
-    mountPage();
-    cy.get('button[aria-label="Lire la description \u00e0 voix haute"]').click();
-    cy.get("@speak").should("have.been.calledOnce");
-    cy.get("@speak")
-      .its("firstCall.args.0.text")
-      .should("contain", "L'inhumation naturelle est une fa\u00e7on");
-    cy.get("@speak").its("firstCall.args.0.lang").should("eq", "fr-CA");
-  });
-
-  it("reads the description aloud in English by default", () => {
-    cy.stub(window.speechSynthesis, "speak").as("speak");
-    mountPage();
-    cy.get('button[aria-label="Read description out loud"]').click();
-    cy.get("@speak")
-      .its("firstCall.args.0.text")
-      .should("contain", "Natural burial is an eco-friendly alternative");
-    cy.get("@speak").its("firstCall.args.0.lang").should("eq", "en-CA");
-  });
+  for (const language of ["en", "fr"]) {
+    it(`uses the shared prerecorded description in ${language}`, () => {
+      window.localStorage.setItem("wc_selected_language", language);
+      cy.stub(window.speechSynthesis, "speak").as("speak");
+      const audio = { pause() {}, play: cy.stub().resolves().as("play") };
+      cy.stub(window, "Audio").returns(audio);
+      mountPage({ naturalburial: { description: ["en", "fr"] } });
+      cy.get("[data-cy=section-audio-naturalburial-description]").click({ scrollBehavior: "center" });
+      cy.get("@play").should("have.been.calledOnce");
+      cy.then(() => expect(audio.src).to.equal(`/audio/sections/naturalburial_description_${language}.mp3`));
+      cy.get("@speak").should("not.have.been.called");
+    });
+  }
 });

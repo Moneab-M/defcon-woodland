@@ -2,21 +2,26 @@
  * @file Home.jsx
  * @description Main landing page recreated in the "Rooted" woodland theme,
  * featuring localized Page Text via LanguageContext (English / French / Mi'kmaq),
- * hero image rotation, text-to-speech, weather widget integration, and featured species modal.
+ * hero image rotation, prerecorded section narration, weather widget integration, and featured species modal.
  *
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
 
 import React, { useEffect, useState } from "react";
-import { FaVolumeUp, FaPause, FaMapMarkerAlt } from "react-icons/fa";
+import { FaMapMarkerAlt } from "react-icons/fa";
 import { usePageText } from "../context/LanguageContext";
+import { useText } from "../i18n/useText";
+import DetailDialog from "../Components/DetailDialog";
+import DetailTrigger from "../Components/DetailTrigger";
 import LivingForestTwin from "../Components/LivingForestTwin";
+import SectionAudioButton from "../Components/SectionAudioButton";
+import { reviewPhotos } from "../content/reviewPhotos";
 
 import image from "../assets/Light BG Image.jpg"; // Background hero image
-import image1 from "../assets/F-Spec-home.png"; // Featured species image
-import image2 from "../assets/second-image.jpg"; // Rotating hero images
-import image3 from "../assets/third-image.png";
-import image4 from "../assets/fourth-image.png";
+import quotePhoto from "../assets/woodland/image1.jpg";
+import image2 from "../assets/woodland/image2.jpg";
+import image3 from "../assets/woodland/image3.jpg";
+import image4 from "../assets/woodland/image4.jpg";
 
 const heroImages = [image2, image3, image4];
 
@@ -43,7 +48,7 @@ function PineWatermark() {
 // -----------------------------------------------------------------------------
 // Weather widget (H4) — Localized via LanguageContext
 // -----------------------------------------------------------------------------
-function WeatherWidget({ weatherText }) {
+function WeatherWidget({ weatherText, imageAlts }) {
   const DEFAULT = {
     lat: 44.6511,
     lon: -63.582,
@@ -169,7 +174,8 @@ function WeatherWidget({ weatherText }) {
             <img
               key={idx}
               src={src}
-              alt="Woodland Conservation"
+              alt={imageAlts?.[idx] || ""}
+              loading="lazy"
               className="h-20 w-full object-cover rounded-lg border border-black/10 dark:border-white/10"
             />
           ))}
@@ -180,49 +186,15 @@ function WeatherWidget({ weatherText }) {
 }
 
 // -----------------------------------------------------------------------------
-// Modal for Featured Species
-// -----------------------------------------------------------------------------
-const Modal = ({ isOpen, onClose, speciesInfo, closeLabel }) => {
-  if (!isOpen || !speciesInfo) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white dark:bg-[#151816] text-neutral-900 dark:text-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-black/10 dark:border-white/15"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img
-          src={speciesInfo.img}
-          alt={speciesInfo.title}
-          className="w-full h-56 object-cover rounded-xl mb-4"
-        />
-        <h2 className="text-2xl font-semibold mb-2">{speciesInfo.title}</h2>
-        <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">
-          {speciesInfo.description}
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm font-medium hover:opacity-90 transition"
-        >
-          {closeLabel || "Close"}
-        </button>
-      </div>
-    </div>
-  );
-};
-
-// -----------------------------------------------------------------------------
 // Home page
 // -----------------------------------------------------------------------------
-export default function Home() {
-  const { pageText, commonText, speechLang } = usePageText("home");
-  const [speakingText, setSpeakingText] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+export default function Home({ sectionRecordings }) {
+  const { pageText, commonText, language } = usePageText("home");
+  const t = useText();
+  const [featuredOpener, setFeaturedOpener] = useState(null);
   const [heroIndex, setHeroIndex] = useState(0);
+  const welcomePrefix = pageText.welcomePrefix || "Welcome to the";
+  const welcomeHighlight = pageText.welcomeHighlight || "Woodland Conservation Site";
 
   // Rotate hero images every 6 seconds
   useEffect(() => {
@@ -233,30 +205,9 @@ export default function Home() {
     return () => clearInterval(id);
   }, []);
 
-  const handleSpeakText = (text) => {
-    if (!window.speechSynthesis) return;
-    if (speakingText === text) {
-      window.speechSynthesis.pause();
-      window.speechSynthesis.cancel();
-      setSpeakingText("");
-    } else {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = speechLang || "en-CA";
-      utterance.onend = () => setSpeakingText("");
-      window.speechSynthesis.speak(utterance);
-      setSpeakingText(text);
-    }
-  };
-
   const featuredSpecies = pageText.featuredSpecies || {};
-  const featuredSpeciesInfo = {
-    img: image1,
-    title: featuredSpecies.name || "Yellow Birch",
-    description:
-      featuredSpecies.modalDesc ||
-      "The Yellow Birch is an important species in the area, known for its distinctive yellow bark and role in local biodiversity.",
-  };
+  const featuredName = featuredSpecies.name || "Yellow Birch";
+  const hasBatchNarration = language !== "mic";
 
   const cards = pageText.cards || [];
   const stats = pageText.stats || [];
@@ -302,27 +253,22 @@ export default function Home() {
           </h1>
 
           {/* Subtitle / Welcome line (preserves baseline test string in English) */}
-          <p className="mt-4 text-base sm:text-xl font-medium text-neutral-900">
-            {pageText.welcomePrefix || "Welcome to the"}{" "}
+          <p data-cy="home-welcome" className="mt-4 text-base sm:text-xl font-medium text-neutral-900">
+            {welcomePrefix}{" "}
             <span className="underline decoration-emerald-800/60 underline-offset-4">
-              {pageText.welcomeHighlight || "Woodland Conservation Site"}
+              {welcomeHighlight}
             </span>
           </p>
 
-          <div className="mt-3 max-w-xl mx-auto flex items-center justify-center gap-2 text-sm sm:text-base text-neutral-800">
-            <button
-              type="button"
-              onClick={() => handleSpeakText(pageText.heroSubtitle || "")}
-              className="p-2 rounded-full bg-black/10 hover:bg-black/20 text-neutral-900 transition shrink-0"
-              aria-label={commonText.tts?.readOutLoud || "Read out loud"}
-            >
-              {speakingText === pageText.heroSubtitle ? (
-                <FaPause className="text-sm" />
-              ) : (
-                <FaVolumeUp className="text-sm" />
-              )}
-            </button>
-            <p>{pageText.heroSubtitle}</p>
+          <div className="mt-3 max-w-xl mx-auto grid grid-cols-[auto_1fr] items-center gap-x-2 text-sm sm:text-base text-neutral-800 [&>div]:contents [&>div>p]:order-last [&>div>p]:col-span-2">
+            <SectionAudioButton
+              pageId="home"
+              sectionId="hero"
+              sectionTitle={`${welcomePrefix} ${welcomeHighlight}`}
+              recordings={sectionRecordings}
+              tone="light"
+            />
+            <p data-cy="home-welcome-introduction">{pageText.heroSubtitle}</p>
           </div>
 
           {/* Two signature pill CTA buttons from the theme */}
@@ -343,12 +289,12 @@ export default function Home() {
         </div>
 
         {/* Hidden rotating image preloaders for accessibility/test compatibility */}
-        <div className="sr-only">
+        <div className="sr-only" aria-hidden="true">
           {heroImages.map((src, idx) => (
             <img
               key={idx}
               src={src}
-              alt="Woodland Conservation"
+              alt=""
               className={heroIndex === idx ? "opacity-100" : "opacity-0"}
             />
           ))}
@@ -360,10 +306,13 @@ export default function Home() {
         <PineWatermark />
 
         <div className="relative z-10 mx-auto max-w-6xl">
-          <div className="mb-6">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
-              {pageText.aboutLabel || "ABOUT US"}
-            </span>
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            <h2 className="text-[11px] uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
+              {hasBatchNarration ? pageText.whatWeDoHeading : pageText.aboutLabel}
+            </h2>
+            {hasBatchNarration && (
+              <SectionAudioButton pageId="home" sectionId="what-we-do" sectionTitle={pageText.whatWeDoHeading} recordings={sectionRecordings} />
+            )}
           </div>
 
           <p className="text-2xl sm:text-3xl lg:text-[34px] font-normal leading-[1.32] text-neutral-950 dark:text-white max-w-4xl">
@@ -381,6 +330,7 @@ export default function Home() {
             {cards.map((card, i) => (
               <div
                 key={card.id || i}
+                data-cy={`home-card-${card.id}`}
                 className="bg-white dark:bg-[#151816] border border-black/[0.08] dark:border-white/[0.08] p-7 sm:p-8 flex flex-col justify-between min-h-[220px] hover:border-black/25 dark:hover:border-white/25 transition"
               >
                 <div>
@@ -395,7 +345,7 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between">
+                <div className="mt-8 flex items-center justify-between gap-3 text-right">
                   {/* Three square dots from the Rooted card design */}
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span
@@ -415,18 +365,12 @@ export default function Home() {
                     />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleSpeakText(card.description)}
-                    className="p-2 rounded-full bg-black/[0.04] hover:bg-black/10 text-neutral-700 hover:text-black dark:bg-white/5 dark:hover:bg-white/15 dark:text-neutral-300 dark:hover:text-white transition"
-                    aria-label={commonText.tts?.readOutLoud || "Read out loud"}
-                  >
-                    {speakingText === card.description ? (
-                      <FaPause className="text-xs" />
-                    ) : (
-                      <FaVolumeUp className="text-xs" />
-                    )}
-                  </button>
+                  <SectionAudioButton
+                    pageId="home"
+                    sectionId={card.id}
+                    sectionTitle={card.title}
+                    recordings={sectionRecordings}
+                  />
                 </div>
               </div>
             ))}
@@ -435,7 +379,7 @@ export default function Home() {
       </section>
 
       {/* ======================= LIVING FOREST DIGITAL TWIN & TIME-TRAVEL SIMULATOR ======================== */}
-      <LivingForestTwin />
+      <LivingForestTwin sectionRecordings={sectionRecordings} />
 
       {/* ===================== STEWARDSHIP QUOTE & OUR IMPACT SECTION ==================== */}
       <section
@@ -445,8 +389,8 @@ export default function Home() {
         {/* Quote Card (top of right panel in theme image) */}
         <div className="mx-auto max-w-4xl bg-white dark:bg-[#171a18] rounded-2xl p-5 sm:p-6 shadow-sm border border-black/5 dark:border-white/10 flex flex-col sm:flex-row items-center gap-6 mb-16">
           <img
-            src={image2}
-            alt="Woodland Stewardship"
+            src={quotePhoto}
+            alt=""
             className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover shrink-0"
           />
           <div>
@@ -522,7 +466,8 @@ export default function Home() {
               >
                 <img
                   src={bgImg}
-                  alt={art.title}
+                  alt=""
+                  loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
@@ -566,7 +511,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Weather column */}
           <div className="lg:col-span-7">
-            <WeatherWidget weatherText={pageText.weather} />
+            <WeatherWidget weatherText={pageText.weather} imageAlts={pageText.woodlandImageAlts} />
           </div>
 
           {/* Featured species column */}
@@ -580,34 +525,42 @@ export default function Home() {
                   {featuredSpecies.sectionTitle || "Featured Species"}
                 </h2>
 
+                {hasBatchNarration && reviewPhotos.yellowBirch && (
+                  <img
+                    src={reviewPhotos.yellowBirch}
+                    alt={featuredSpecies.imageAlt}
+                    loading="lazy"
+                    className="mb-4 h-44 w-full rounded-xl object-cover"
+                  />
+                )}
                 <div className="rounded-xl bg-[#f4f6f4] dark:bg-black/40 p-4 border border-black/5 dark:border-white/5">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={image1}
-                      alt={featuredSpecies.name || "Yellow Birch"}
-                      className="w-24 h-24 rounded-lg object-cover shrink-0"
-                    />
+                  <div className="flex flex-wrap items-start gap-4">
                     <div>
                       <h3 className="text-lg font-medium text-neutral-900 dark:text-white">
-                        {featuredSpecies.name || "Yellow Birch"}
+                        {featuredName}
                       </h3>
                       <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-1 leading-relaxed">
                         {featuredSpecies.shortDesc}
                       </p>
                     </div>
+                    {hasBatchNarration && (
+                      <SectionAudioButton pageId="home" sectionId="featured-yellow-birch" sectionTitle={featuredName} recordings={sectionRecordings} />
+                    )}
                   </div>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
+              <DetailTrigger
+                title={featuredName}
+                label={`${featuredSpecies.learnMore || commonText.tts?.learnMore}: ${featuredName}`}
+                onClick={(event) => setFeaturedOpener(event.currentTarget)}
+                data-cy="detail-open-featured-yellow-birch"
                 className="mt-6 w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs sm:text-sm font-medium hover:opacity-90 transition"
               >
                 {featuredSpecies.learnMore ||
                   commonText.tts?.learnMore ||
                   "Learn More"}
-              </button>
+              </DetailTrigger>
             </div>
           </div>
         </div>
@@ -653,13 +606,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Modal */}
-      <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        speciesInfo={featuredSpeciesInfo}
-        closeLabel={featuredSpecies.close || commonText.tts?.close || "Close"}
-      />
+      {featuredOpener && (
+        <DetailDialog
+          dialogId="featured-dialog"
+          opener={featuredOpener}
+          onClose={() => setFeaturedOpener(null)}
+          closeLabel={featuredSpecies.close || commonText.tts?.close || "Close"}
+          title={featuredName}
+          image={hasBatchNarration ? reviewPhotos.yellowBirch : undefined}
+          imageAlt={featuredSpecies.imageAlt}
+          imageUnavailable={hasBatchNarration ? t("common.detail.imageUnavailable") : undefined}
+          paragraphs={featuredSpecies.modalParagraphs || [featuredSpecies.modalDesc]}
+          narration={hasBatchNarration && (
+            <SectionAudioButton pageId="home" sectionId="featured-yellow-birch-detail" sectionTitle={featuredName} recordings={sectionRecordings} />
+          )}
+        />
+      )}
     </div>
   );
 }

@@ -15,9 +15,17 @@
  * 5. Light / dark theme aware (the simulation canvas itself is always a night scene).
  */
 
-import React, { useEffect, useRef, useState } from "react";
-import { FaArrowLeft, FaArrowRight, FaVolumeUp, FaPause } from "react-icons/fa";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { usePageText } from "../context/LanguageContext";
+import { getChronicleSectionId, getSectionAudioId } from "../audio/sectionAudio";
+import { NARRATION_AMBIENT_MULTIPLIER, usePrerecordedAudio } from "../context/PrerecordedAudioContext";
+import NarrationButton from "./NarrationButton";
+import SectionAudioButton from "./SectionAudioButton";
+
+const twinIntroId = getSectionAudioId("forest-twin", "intro");
+const chronicleIntroId = getSectionAudioId("chronicle", "intro");
+const chapterAudioPrefix = getSectionAudioId("chronicle", "chapter-");
 
 // Deterministic pseudo-random tree positions for the 80-year simulation
 const BASE_TREES = Array.from({ length: 46 }, (_, i) => {
@@ -147,10 +155,10 @@ function WoodlandChronicle({
   onJumpToYear,
   twin,
   metrics,
-  speakingId,
-  onSpeak,
-  ttsLabels,
+  recordings,
 }) {
+  const { language, commonText } = usePageText("home");
+  const { activeId, playingId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
   const [tab, setTab] = useState("overview");
 
   const activeIdx = Math.max(
@@ -186,16 +194,24 @@ function WoodlandChronicle({
     },
   ];
   const activeTab = tabs.find((t) => t.id === tab) || tabs[0];
-  const currentChronicleSpeechId = `chronicle-${activeIdx}-${activeTab.id}`;
+  const subsectionId = getChronicleSectionId(chapter.startYear, activeTab.id);
+  const subsectionAudioId = getSectionAudioId("chronicle", subsectionId);
+  const legacyPlaying = activeId === subsectionAudioId;
+  const legacyAction = legacyPlaying ? commonText.tts?.pause : commonText.tts?.readOutLoud;
 
-  useEffect(() => {
-    if (
-      speakingId?.startsWith("chronicle-") &&
-      speakingId !== currentChronicleSpeechId
-    ) {
-      onSpeak(speakingId, "");
-    }
-  }, [activeIdx, activeTab.id, currentChronicleSpeechId, speakingId, onSpeak]);
+  useLayoutEffect(() => () => stop(subsectionAudioId), [subsectionAudioId, stop]);
+
+  const narration = (sectionId, sectionTitle, testId) => (
+    <SectionAudioButton
+      pageId="chronicle"
+      sectionId={sectionId}
+      sectionTitle={sectionTitle}
+      recordings={recordings}
+      tone={playingId === getSectionAudioId("chronicle", sectionId) ? "forest" : "neutral"}
+      noticeClassName="text-xs leading-snug text-neutral-600 dark:text-neutral-400"
+      testId={testId}
+    />
+  );
 
   const goTo = (idx) => {
     const next = chapters[Math.max(0, Math.min(chapters.length - 1, idx))];
@@ -233,10 +249,13 @@ function WoodlandChronicle({
             {twin.chronicleSectionTitle || "Eighty years, six chapters."}
           </h3>
         </div>
-        <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-sm sm:text-right">
-          {twin.chronicleSectionSubtitle ||
-            "Pick a chapter, or drag the timeline above — the story follows the forest."}
-        </p>
+        <div className="max-w-sm sm:text-right">
+          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+            {twin.chronicleSectionSubtitle ||
+              "Pick a chapter, or drag the timeline above — the story follows the forest."}
+          </p>
+          {language !== "mic" && narration("intro", twin.chronicleSectionTitle)}
+        </div>
       </div>
 
       {/* Chapter rail (proportional to each chapter's length) */}
@@ -331,16 +350,19 @@ function WoodlandChronicle({
           <h4 className="mt-2 text-2xl sm:text-[28px] font-normal leading-snug tracking-tight text-neutral-950 dark:text-white">
             {chapter.title}
           </h4>
+          {language !== "mic" && narration(getChronicleSectionId(chapter.startYear, "title"), chapter.title)}
 
           <div className="mt-5 flex items-center gap-3 text-sm">
             <span className="w-1.5 h-1.5 bg-neutral-950 dark:bg-white shrink-0" />
             <span className="text-neutral-500 dark:text-neutral-400">
               {twin.keySpeciesLabel || "Key species"}
             </span>
-            <span className="text-neutral-900 dark:text-neutral-100 truncate">
+            <span className="text-neutral-900 dark:text-neutral-100 break-words min-w-0">
               {chapter.keySpecies}
             </span>
           </div>
+
+          {language !== "mic" && narration(getChronicleSectionId(chapter.startYear, "species"), twin.keySpeciesLabel)}
 
           {/* Position inside the chapter */}
           <div className="mt-8">
@@ -416,7 +438,10 @@ function WoodlandChronicle({
                   type="button"
                   role="tab"
                   aria-selected={tab === t.id}
-                  onClick={() => setTab(t.id)}
+                  onClick={() => {
+                    if (tab !== t.id && activeId?.startsWith(chapterAudioPrefix)) stop(activeId);
+                    setTab(t.id);
+                  }}
                   className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition ${
                     tab === t.id
                       ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm"
@@ -428,44 +453,16 @@ function WoodlandChronicle({
               ))}
             </div>
 
-            {(() => {
-              const chronicleSpeechId = `chronicle-${activeIdx}-${activeTab.id}`;
-              const isSpeaking = speakingId === chronicleSpeechId;
-              return (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onSpeak(
-                      chronicleSpeechId,
-                      `${chapter.title}. ${activeTab.text}`
-                    )
-                  }
-                  aria-label={
-                    isSpeaking
-                      ? ttsLabels?.pause || "Pause"
-                      : ttsLabels?.readOutLoud || "Read out loud"
-                  }
-                  aria-pressed={isSpeaking}
-                  data-cy="chronicle-listen-btn"
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium border transition shrink-0 ${
-                    isSpeaking
-                      ? "bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-neutral-950 dark:border-emerald-400"
-                      : "bg-black/[0.03] hover:bg-black/[0.08] text-neutral-800 border-black/10 dark:bg-white/[0.06] dark:hover:bg-white/15 dark:text-neutral-200 dark:border-white/15"
-                  }`}
-                >
-                  {isSpeaking ? (
-                    <FaPause className="text-[11px]" />
-                  ) : (
-                    <FaVolumeUp className="text-xs" />
-                  )}
-                  <span>
-                    {isSpeaking
-                      ? ttsLabels?.pause || "Pause"
-                      : ttsLabels?.readAloud || "Read Aloud"}
-                  </span>
-                </button>
-              );
-            })()}
+            {language === "mic" ? (
+              <NarrationButton
+                label={`${legacyAction}: ${chapter.title} · ${activeTab.label}`}
+                playing={legacyPlaying}
+                tone={legacyPlaying ? "forest" : "neutral"}
+                aria-pressed={legacyPlaying}
+                data-cy="chronicle-listen-btn"
+                onClick={() => toggleMikmaqSpeech(subsectionAudioId, `${chapter.title}. ${activeTab.text}`)}
+              />
+            ) : narration(subsectionId, `${chapter.title} · ${activeTab.label}`, "chronicle-listen-btn")}
           </div>
 
           <p
@@ -521,10 +518,12 @@ function WoodlandChronicle({
   );
 }
 
-export default function LivingForestTwin() {
-  const { pageText, commonText, speechLang } = usePageText("home");
+export default function LivingForestTwin({ sectionRecordings }) {
+  const { pageText, commonText, language } = usePageText("home");
+  const { activeId, playingId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
+  const ambientMultiplier = playingId ? NARRATION_AMBIENT_MULTIPLIER : 1;
   const twin = pageText.digitalTwin || {};
-  const ttsLabels = commonText?.tts || {};
+  const twinHeading = twin.heading || "Time-Travel the St. Margaret's Bay Canopy.";
   const metrics = twin.metrics || {};
   const eras = twin.eras || {};
   const chapters =
@@ -536,44 +535,18 @@ export default function LivingForestTwin() {
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [windSpeed, setWindSpeed] = useState(14);
   const [soundOn, setSoundOn] = useState(false);
-  const [speakingId, setSpeakingId] = useState(null);
+  const speakingSubtitle = activeId === twinIntroId;
+  const subtitleAction = speakingSubtitle ? commonText.tts?.pause : commonText.tts?.readOutLoud;
 
-  const handleSpeak = (id, text) => {
-    if (typeof window === "undefined" || !window.speechSynthesis) {
-      return;
-    }
-    if (speakingId === id || !text) {
-      window.speechSynthesis.cancel();
-      setSpeakingId(null);
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = speechLang || "en-CA";
-    utterance.onend = () => setSpeakingId(null);
-    utterance.onerror = () => setSpeakingId(null);
-    setSpeakingId(id);
-    window.speechSynthesis.speak(utterance);
-  };
+  useLayoutEffect(() => {
+    if (playingId) setIsAutoPlaying(false);
+  }, [playingId]);
 
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
-    setSpeakingId(null);
-  }, [speechLang]);
-
-  useEffect(() => {
-    return () => {
-      if (typeof window !== "undefined" && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
+  useLayoutEffect(() => () => stop(twinIntroId), [stop]);
 
   const canvasRef = useRef(null);
   const audioCtxRef = useRef(null);
-  const gainNodeRef = useRef(null);
+  const soundscapeOutputRef = useRef(null);
   const filterNodeRef = useRef(null);
   const birdTimerRef = useRef(null);
 
@@ -626,13 +599,17 @@ export default function LivingForestTwin() {
   }, [isAutoPlaying]);
 
   const handleToggleAutoPlay = () => {
-    if (!isAutoPlaying && year >= 2075) {
-      setYear(1995);
+    if (!isAutoPlaying) {
+      if (activeId === twinIntroId || activeId === chronicleIntroId || activeId?.startsWith(chapterAudioPrefix)) {
+        stop(activeId);
+      }
+      if (year >= 2075) setYear(1995);
     }
     setIsAutoPlaying((prev) => !prev);
   };
 
   const jumpToYear = (y) => {
+    if (y !== year && activeId?.startsWith(chapterAudioPrefix)) stop(activeId);
     setIsAutoPlaying(false);
     setYear(y);
   };
@@ -657,6 +634,8 @@ export default function LivingForestTwin() {
       if (audioCtxRef.current) {
         audioCtxRef.current.close().catch(() => {});
         audioCtxRef.current = null;
+        soundscapeOutputRef.current = null;
+        filterNodeRef.current = null;
       }
       if (birdTimerRef.current) {
         clearInterval(birdTimerRef.current);
@@ -706,11 +685,14 @@ export default function LivingForestTwin() {
 
       const gainNode = ctx.createGain();
       gainNode.gain.value = 0.18;
-      gainNodeRef.current = gainNode;
+      const outputGain = ctx.createGain();
+      outputGain.gain.value = ambientMultiplier;
+      outputGain.connect(ctx.destination);
+      soundscapeOutputRef.current = outputGain;
 
       whiteNoise.connect(filter);
       filter.connect(gainNode);
-      gainNode.connect(ctx.destination);
+      gainNode.connect(outputGain);
       whiteNoise.start(0);
 
       birdTimerRef.current = setInterval(() => {
@@ -729,7 +711,7 @@ export default function LivingForestTwin() {
         birdGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
 
         osc.connect(birdGain);
-        birdGain.connect(audioCtxRef.current.destination);
+        birdGain.connect(outputGain);
         osc.start(now);
         osc.stop(now + 0.65);
       }, 3600);
@@ -739,6 +721,10 @@ export default function LivingForestTwin() {
       // Ignore audio errors if blocked
     }
   };
+
+  useLayoutEffect(() => {
+    if (soundscapeOutputRef.current) soundscapeOutputRef.current.gain.value = ambientMultiplier;
+  }, [ambientMultiplier]);
 
   useEffect(() => {
     if (filterNodeRef.current && audioCtxRef.current) {
@@ -956,42 +942,31 @@ export default function LivingForestTwin() {
               {twin.badge || "INTERACTIVE ECOLOGICAL DIGITAL TWIN"}
             </p>
             <h2 className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950 dark:text-white leading-tight">
-              {twin.heading || "Time-Travel the St. Margaret's Bay Canopy."}
+              {twinHeading}
             </h2>
-            <div className="mt-3 flex items-start gap-2.5 max-w-2xl">
-              <button
-                type="button"
-                onClick={() =>
-                  handleSpeak(
-                    "twin-subtitle",
-                    twin.subtitle ||
-                      "Scrub across 80 years of woodland restoration (1995–2075) to watch the Acadian forest regenerate and hear the live wind-synced soundscape."
-                  )
-                }
-                aria-label={
-                  speakingId === "twin-subtitle"
-                    ? ttsLabels.pause || "Pause"
-                    : ttsLabels.readOutLoud || "Read out loud"
-                }
-                aria-pressed={speakingId === "twin-subtitle"}
-                title={
-                  speakingId === "twin-subtitle"
-                    ? ttsLabels.pause || "Pause"
-                    : ttsLabels.readOutLoud || "Read out loud"
-                }
-                data-cy="twin-subtitle-listen"
-                className={`mt-0.5 p-2 rounded-full border transition shrink-0 ${
-                  speakingId === "twin-subtitle"
-                    ? "bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-neutral-950 dark:border-emerald-400"
-                    : "bg-white hover:bg-black/5 text-neutral-800 border-black/10 dark:bg-[#151816] dark:hover:bg-white/10 dark:text-neutral-200 dark:border-white/15"
-                }`}
-              >
-                {speakingId === "twin-subtitle" ? (
-                  <FaPause className="text-xs" />
-                ) : (
-                  <FaVolumeUp className="text-xs" />
-                )}
-              </button>
+            <div className="mt-3 flex flex-col-reverse sm:flex-row sm:items-start gap-2.5 max-w-2xl">
+              {language === "mic" ? (
+                <NarrationButton
+                  label={`${subtitleAction}: ${twinHeading}`}
+                  playing={speakingSubtitle}
+                  tone={speakingSubtitle ? "forest" : "neutral"}
+                  aria-pressed={speakingSubtitle}
+                  data-cy="twin-subtitle-listen"
+                  className="mt-0.5"
+                  onClick={() => toggleMikmaqSpeech(twinIntroId, twin.subtitle)}
+                />
+              ) : (
+                <SectionAudioButton
+                  pageId="forest-twin"
+                  sectionId="intro"
+                  sectionTitle={twinHeading}
+                  recordings={sectionRecordings}
+                  tone={playingId === twinIntroId ? "forest" : "neutral"}
+                  testId="twin-subtitle-listen"
+                  className="mt-0.5"
+                  noticeClassName="text-xs leading-snug text-neutral-600 dark:text-neutral-400"
+                />
+              )}
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 {twin.subtitle}
               </p>
@@ -1224,9 +1199,7 @@ export default function LivingForestTwin() {
             onJumpToYear={jumpToYear}
             twin={twin}
             metrics={metrics}
-            speakingId={speakingId}
-            onSpeak={handleSpeak}
-            ttsLabels={ttsLabels}
+            recordings={sectionRecordings}
           />
         )}
       </div>

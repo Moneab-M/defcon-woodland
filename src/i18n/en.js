@@ -54,6 +54,11 @@ const en = {
       stop: "Stop image description",
       unavailable: "This picture's audio description is not ready yet.",
     },
+    sectionAudio: {
+      play: "Read aloud",
+      stop: "Stop reading",
+      unavailable: "This section's audio recording is not ready yet.",
+    },
     theme: {
       toggleLabel: "Toggle light and dark mode",
       title: "Light/Dark",
@@ -280,7 +285,7 @@ const en = {
       },
       readAloud: {
         question: "How does the Read Aloud feature work?",
-        answer: "The Read Aloud button uses the browser’s Text-to-Speech engine to speak the text out loud. You can pause or resume using the spacebar.",
+        answer: "On this page, use the speaker buttons to listen to prerecorded narration. Click or tap a button, or focus it and press Enter or Space. Activate the same button again to stop. When you play it again, the recording starts from the beginning. Starting another section stops the current recording.",
       },
       phone: {
         question: "Can I use this site on my phone?",

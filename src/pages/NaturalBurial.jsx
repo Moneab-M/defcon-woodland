@@ -1,7 +1,7 @@
 /**@author Rakhuzuwo
  * @file NaturalBurial.jsx
  * @description React component presenting Natural Burial information, including
- * interactive modals, text-to-speech accessibility, and image-based learning cards,
+ * interactive dialogs, prerecorded narration, and image-based learning cards,
  * recreated in the "Rooted" woodland theme and localized via LanguageContext.
  *
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
@@ -12,99 +12,39 @@ import burialImage from "../assets/use.png";
 import coffinImage from "../assets/coffin.png";
 import markerImage from "../assets/Marker.png";
 import gpsImage from "../assets/Gps.png";
-import React, { useState, useEffect } from "react";
-import { FaVolumeUp, FaPause } from "react-icons/fa";
+import { useState } from "react";
 import { usePageText } from "../context/LanguageContext";
+import { getSectionAudioId } from "../audio/sectionAudio";
+import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
+import { useText } from "../i18n/useText";
+import DetailDialog from "../Components/DetailDialog";
+import DetailTrigger from "../Components/DetailTrigger";
+import NarrationButton from "../Components/NarrationButton";
+import SectionAudioButton from "../Components/SectionAudioButton";
 
-const NaturalBurial = () => {
-  const { pageText, commonText, speechLang } = usePageText("naturalBurial");
+const burialImages = { types: coffinImage, markers: markerImage, locations: gpsImage };
+
+const NaturalBurial = ({ sectionRecordings }) => {
+  const { pageText, commonText, language } = usePageText("naturalBurial");
+  const t = useText();
   const cards = pageText.cards || {};
+  const descriptionHeading = pageText.descriptionHeading || "Description of Natural burial";
+  const hasRecordings = language !== "mic";
+  const [selection, setSelection] = useState(null);
+  const { activeId, toggleMikmaqSpeech } = usePrerecordedAudio();
 
-  const [speakingText, setSpeakingText] = useState("");
-  const [showModal, setShowModal] = useState(false);
-  const [activeModalKey, setActiveModalKey] = useState(null);
-
-  const modalLookup = {
-    types: {
-      img: coffinImage,
-      title: cards.types?.modalTitle || "Types of Natural Burial",
-      description: cards.types?.modalDescription || "",
-    },
-    markers: {
-      img: markerImage,
-      title: cards.markers?.modalTitle || "Burial Markers",
-      description: cards.markers?.modalDescription || "",
-    },
-    locations: {
-      img: gpsImage,
-      title: cards.locations?.modalTitle || "Burial Locations",
-      description: cards.locations?.modalDescription || "",
-    },
-  };
-
-  const openModal = (key) => {
-    setActiveModalKey(key);
-    setShowModal(true);
-  };
-
-  useEffect(() => {
-    if (!window.speechSynthesis) return;
-    const loadVoices = () => {
-      window.speechSynthesis.getVoices();
-    };
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }, []);
-
-  const handleSpeakText = (text) => {
-    if (!window.speechSynthesis || !text) return;
-    if (speakingText === text) {
-      window.speechSynthesis.cancel();
-      setSpeakingText("");
-      return;
+  const narration = (id, text, heading, tone) => {
+    if (hasRecordings) {
+      return <SectionAudioButton pageId="naturalburial" sectionId={id} sectionTitle={heading} recordings={sectionRecordings} tone={tone} />;
     }
-
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const targetLang = speechLang || "en-CA";
-    const standardVoice = voices.find((v) => v.lang === targetLang);
-    if (standardVoice) utterance.voice = standardVoice;
-
-    utterance.rate = 0.95;
-    utterance.pitch = 1.05;
-    utterance.volume = 1.0;
-    utterance.lang = targetLang;
-
-    utterance.onend = () => setSpeakingText("");
-    utterance.onerror = () => setSpeakingText("");
-
-    window.speechSynthesis.speak(utterance);
-    setSpeakingText(text);
+    const speechId = getSectionAudioId("naturalburial", id);
+    const playing = activeId === speechId;
+    const action = playing ? commonText.tts?.pause : commonText.tts?.readOutLoud;
+    return <NarrationButton label={`${action}: ${heading}`} playing={playing} aria-pressed={playing} tone={tone} onClick={() => toggleMikmaqSpeech(speechId, text, { rate: 0.95, pitch: 1.05, matchVoice: true })} />;
   };
 
-  const modalContent = activeModalKey ? modalLookup[activeModalKey] : null;
-
-  const cardItems = [
-    {
-      key: "types",
-      img: coffinImage,
-      alt: cards.types?.title || "Types of Burial",
-      data: cards.types || {},
-    },
-    {
-      key: "markers",
-      img: markerImage,
-      alt: "A wooden heart-shaped grave marker",
-      data: cards.markers || {},
-    },
-    {
-      key: "locations",
-      img: gpsImage,
-      alt: "A handheld GPS device marking a burial location",
-      data: cards.locations || {},
-    },
-  ];
+  const openDetail = (event, id) => setSelection({ id, opener: event.currentTarget });
+  const detail = selection && cards[selection.id];
 
   return (
     <div
@@ -150,66 +90,50 @@ const NaturalBurial = () => {
         <div className="mx-auto max-w-6xl space-y-12">
           {/* Description Box */}
           <section className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10">
-            <div className="flex items-center justify-between gap-4 mb-4">
+            <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 [&>div]:contents [&>div>p]:col-span-2">
               <h2 className="text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white">
-                {pageText.descriptionHeading ||
-                  "Description of Natural burial"}
+                {descriptionHeading}
               </h2>
-              <button
-                type="button"
-                onClick={() => handleSpeakText(pageText.descriptionBody)}
-                className="p-2.5 rounded-full bg-black/5 hover:bg-black/10 text-neutral-950 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition shrink-0"
-                aria-label="Read description out loud"
-                title="Listen to description"
-              >
-                {speakingText === pageText.descriptionBody ? (
-                  <FaPause className="text-sm" />
-                ) : (
-                  <FaVolumeUp className="text-sm" />
-                )}
-              </button>
+              {narration("description", pageText.descriptionBody, descriptionHeading)}
             </div>
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-4xl">
               {pageText.descriptionBody}
             </p>
+            {hasRecordings && (
+              <p className="mt-3 max-w-4xl text-sm text-neutral-700 dark:text-neutral-300">
+                {pageText.scopeNote}
+              </p>
+            )}
           </section>
 
           {/* 3 Cards Grid */}
           <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {cardItems.map((item, idx) => (
+            {Object.entries(cards).map(([id, card], idx) => (
               <div
-                key={item.key}
+                key={id}
                 className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between p-6 hover:border-black/25 dark:hover:border-white/25 transition"
               >
                 <div>
-                  <div className="relative h-48 rounded-xl overflow-hidden mb-5 bg-black/5 dark:bg-black/40">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      onClick={() => openModal(item.key)}
-                      className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleSpeakText(item.data.tts)}
-                      className="absolute top-3 right-3 p-2.5 rounded-full bg-black/70 hover:bg-black text-white transition"
-                      aria-label={
-                        commonText.tts?.readOutLoud || "Read out loud"
-                      }
+                  <div className="relative mb-5 rounded-xl bg-black/5 dark:bg-black/40">
+                    <DetailTrigger
+                      title={card.title}
+                      label={hasRecordings ? undefined : `${pageText.learnMoreBtn}: ${card.title}`}
+                      data-cy="card-image-button"
+                      onClick={(event) => openDetail(event, id)}
+                      className="block h-48 w-full cursor-zoom-in overflow-hidden rounded-xl"
                     >
-                      {speakingText === item.data.tts ? (
-                        <FaPause className="text-xs" />
-                      ) : (
-                        <FaVolumeUp className="text-xs" />
-                      )}
-                    </button>
+                      <img src={burialImages[id]} alt={card.imageAlt || card.title} className="card-image h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+                    </DetailTrigger>
+                    <div className="pointer-events-none absolute inset-x-3 top-3 text-right [&_button]:pointer-events-auto [&_[role=status]:not(.sr-only)]:rounded [&_[role=status]:not(.sr-only)]:bg-black/80 [&_[role=status]:not(.sr-only)]:p-1 [&_[role=status]:not(.sr-only)]:text-white">
+                      {narration(id, card.tts, card.title, "darkImage")}
+                    </div>
                   </div>
 
                   <h3 className="text-xl font-normal text-neutral-950 dark:text-white mb-2">
-                    {item.data.title}
+                    {card.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
-                    {item.data.short}
+                    {card.short}
                   </p>
                 </div>
 
@@ -232,13 +156,14 @@ const NaturalBurial = () => {
                     />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openModal(item.key)}
+                  <DetailTrigger
+                    title={card.title}
+                    label={`${pageText.learnMoreBtn}: ${card.title}`}
+                    onClick={(event) => openDetail(event, id)}
                     className="rounded-full bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-5 py-2 text-xs font-medium transition"
                   >
                     {pageText.learnMoreBtn || "Learn more"}
-                  </button>
+                  </DetailTrigger>
                 </div>
               </div>
             ))}
@@ -246,37 +171,26 @@ const NaturalBurial = () => {
         </div>
       </div>
 
-      {/* Modal */}
-      {showModal && modalContent && (
-        <div
-          className="modal-overlay"
-          onClick={() => setShowModal(false)}
-        >
-          <div
-            className="modal-content bg-white dark:bg-[#151816] text-neutral-900 dark:text-white border border-black/10 dark:border-white/15"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={modalContent.img}
-              alt={modalContent.title}
-              className="modal-image"
+      {detail && (
+        <DetailDialog
+          dialogId="burial-dialog"
+          opener={selection.opener}
+          onClose={() => setSelection(null)}
+          closeLabel={pageText.closeBtn}
+          title={detail.modalTitle}
+          image={burialImages[selection.id]}
+          imageAlt={detail.imageAlt || detail.modalTitle}
+          paragraphs={hasRecordings ? detail.paragraphs : detail.modalDescription.split("\n\n")}
+          note={hasRecordings ? pageText.scopeNote : undefined}
+          narration={hasRecordings && (
+            <SectionAudioButton
+              pageId="naturalburial"
+              sectionId={`modal_${selection.id}`}
+              sectionTitle={detail.modalTitle}
+              recordings={sectionRecordings}
             />
-            <h2 className="text-2xl font-normal mb-3 !text-neutral-950 dark:!text-white">{modalContent.title}</h2>
-            <p
-              className="text-sm !text-neutral-700 dark:!text-neutral-300 leading-relaxed"
-              style={{ whiteSpace: "pre-wrap" }}
-            >
-              {modalContent.description}
-            </p>
-            <button
-              type="button"
-              className="mt-6 w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm font-medium hover:opacity-90 transition"
-              onClick={() => setShowModal(false)}
-            >
-              {pageText.closeBtn || "Close"}
-            </button>
-          </div>
-        </div>
+          )}
+        />
       )}
     </div>
   );

@@ -10,10 +10,11 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { usePageText } from "../context/LanguageContext";
+import SectionAudioButton from "../Components/SectionAudioButton";
 import heroBg from "../assets/Light BG Image.jpg";
 
 const InquiryForm = () => {
-  const { pageText } = usePageText("contact");
+  const { pageText, language } = usePageText("contact");
   const errText = pageText.errors || {};
 
   const [formData, setFormData] = useState({
@@ -275,6 +276,11 @@ const InquiryForm = () => {
           <p className="mt-3 text-sm sm:text-base text-neutral-700 max-w-xl mx-auto">
             {pageText.subtitle}
           </p>
+          {language !== "mic" && (
+            <div className="mt-3 text-neutral-900">
+              <SectionAudioButton pageId="contact" sectionId="intro" sectionTitle={pageText.pageTitle} tone="light" />
+            </div>
+          )}
         </div>
       </section>
 

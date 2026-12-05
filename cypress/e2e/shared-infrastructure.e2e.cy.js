@@ -16,7 +16,7 @@ describe("Rooted shared infrastructure", () => {
   beforeEach(() => {
     cy.viewport(1440, 900);
     cy.intercept("https://*.tile.openstreetmap.org/**", { statusCode: 204 });
-    cy.intercept("http://127.0.0.1:8001/cms-api/v2/images/*", { items: [] });
+    cy.intercept("**/cms-api/v2/images/*", { items: [] });
   });
 
   it("navigates the seven public pages through the Rooted header in both languages", () => {

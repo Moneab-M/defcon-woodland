@@ -113,10 +113,10 @@ describe("Tree audio (SCRUM-57)", () => {
 
   it("button is at least 44 px and labelled in both languages", () => {
     mountTree();
-    cy.get("[data-cy=tree-audio-button]").should("contain.text", en.trees.audio.play)
+    cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-label", `${en.trees.audio.play}: ${en.trees.species[tree.species].name}`)
       .invoke("outerHeight").should("be.gte", 44);
     cy.get("[data-cy=to-fr]").click();
-    cy.get("[data-cy=tree-audio-button]").should("contain.text", fr.trees.audio.play);
+    cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-label", `${fr.trees.audio.play}: ${fr.trees.species[tree.species].name}`);
   });
 
   it("transcript shows the greeting and facts in English and French", () => {

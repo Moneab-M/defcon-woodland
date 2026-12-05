@@ -13,6 +13,7 @@ import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
 import "../../src/index.css";
 import ForestWaiting from "../../src/Components/ForestWaiting.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import MapView from "../../src/pages/MapView.jsx";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
 import { useText } from "../../src/i18n/useText.js";
@@ -37,7 +38,7 @@ function mountMap() {
   mount(
     <MemoryRouter>
       <LanguageProvider>
-        <MapView />
+        <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
       </LanguageProvider>
     </MemoryRouter>
   ).then(() => {

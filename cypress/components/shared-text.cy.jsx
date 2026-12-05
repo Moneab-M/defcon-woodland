@@ -16,6 +16,7 @@ import { MemoryRouter } from "react-router-dom";
 import { Footer } from "../../src/Components/navi.jsx";
 import AccessibilityTab from "../../src/Components/AccessibilityTab.jsx";
 import Weather from "../../src/Components/Weather.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import Gallery from "../../src/pages/Gallery.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
@@ -71,7 +72,7 @@ describe("Footer, accessibility panel, weather and Gallery text", () => {
   });
 
   it("translates the Gallery heading, button, empty message and keeps the language switch live", () => {
-    mountWithLanguage(<Gallery />);
+    mountWithLanguage(<PrerecordedAudioProvider><Gallery /></PrerecordedAudioProvider>);
     cy.contains("h1", "Gallery").should("exist");
     cy.contains("label", "Choose Image(s)").should("exist");
     cy.contains("No images found.").should("exist");

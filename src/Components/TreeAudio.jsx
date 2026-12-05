@@ -17,9 +17,8 @@
  * - The line being spoken is marked with aria-current and an underline (not colour).
  */
 
-import { useEffect, useRef, useState } from "react";
-import { FiVolume2, FiSquare } from "react-icons/fi";
-import { BUTTON_CLASSES } from "./controlStyles";
+import { useEffect, useId, useLayoutEffect } from "react";
+import NarrationButton from "./NarrationButton";
 import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import { useLanguage } from "../context/LanguageContext";
 import { getTreeAudio } from "../talkingTrees/treeAudio";
@@ -36,14 +35,15 @@ import { useText } from "../i18n/useText";
 export default function TreeAudio({ tree, audioOverride, onSpeakingChange }) {
   const t = useText();
   const { language } = useLanguage();
-  const { playingId, unavailableId, currentTime, toggle, stop } = usePrerecordedAudio();
+  const { activeId, playingId, unavailableId, currentTime, toggle, stop } = usePrerecordedAudio();
   const id = `tree:${tree.id}`;
   const playing = playingId === id;
+  const active = activeId === id;
   const audio = audioOverride || getTreeAudio(tree.id, language);
   const showNotice = !audio || unavailableId === id;
-  // Set once the visitor activates the button with no recording, so the notice is announced
-  const [nudged, setNudged] = useState(false);
-  const noticeId = `tree-audio-notice-${tree.id}`;
+  const action = t(active ? "trees.audio.stop" : "trees.audio.play");
+  const treeName = t(`trees.species.${tree.species}.name`);
+  const noticeId = useId();
 
   // Greeting then facts, in the Selected Language (line 0 is the greeting)
   const facts = t(`trees.species.${tree.species}.facts`);
@@ -54,27 +54,7 @@ export default function TreeAudio({ tree, audioOverride, onSpeakingChange }) {
     if (onSpeakingChange) onSpeakingChange(playing);
   }, [playing, onSpeakingChange]);
 
-  // Stop this recording when the Selected Language changes, or when leaving the page
-  const previousLanguage = useRef(language);
-  const playingRef = useRef(playing);
-  playingRef.current = playing;
-  useEffect(() => {
-    if (previousLanguage.current !== language) {
-      previousLanguage.current = language;
-      if (playingRef.current) stop();
-    }
-  }, [language, stop]);
-  useEffect(() => () => { if (playingRef.current) stop(); }, [stop]);
-
-  // Play or stop; with no recording only the notice shows (nothing plays)
-  const handleClick = () => {
-    if (!audio) {
-      // Keep the button focusable but do not try to play; announce the notice instead
-      setNudged(true);
-      return;
-    }
-    toggle(id, audio.src);
-  };
+  useLayoutEffect(() => () => stop(id), [id, audio?.src, stop]);
 
   // Which line is being spoken now (index into lines), or -1
   const cues = audio && Array.isArray(audio.cues) ? audio.cues : null;
@@ -83,18 +63,17 @@ export default function TreeAudio({ tree, audioOverride, onSpeakingChange }) {
 
   return (
     <div className="w-full flex flex-col items-start gap-3" data-cy="tree-audio">
-      <button
-        type="button"
-        className={BUTTON_CLASSES}
-        aria-pressed={playing}
+      <NarrationButton
+        label={`${action}: ${treeName}`}
+        playing={playing}
+        pending={active && !playing}
+        unavailable={showNotice}
+        aria-pressed={active}
         aria-disabled={!audio ? "true" : undefined}
         aria-describedby={showNotice ? noticeId : undefined}
         data-cy="tree-audio-button"
-        onClick={handleClick}
-      >
-        {playing ? <FiSquare aria-hidden="true" /> : <FiVolume2 aria-hidden="true" />}
-        {playing ? t("trees.audio.stop") : t("trees.audio.play")}
-      </button>
+        onClick={() => toggle(id, audio?.src)}
+      />
       {showNotice && (
         <p id={noticeId} className="text-lg leading-[1.2]" data-cy="tree-audio-unavailable">
           {t("trees.audio.unavailable")}
@@ -102,7 +81,7 @@ export default function TreeAudio({ tree, audioOverride, onSpeakingChange }) {
       )}
       {/* Live region: empty until the visitor activates the button, then announces the notice */}
       <p role="status" className="sr-only" data-cy="tree-audio-status">
-        {showNotice && (nudged || unavailableId === id) ? t("trees.audio.unavailable") : ""}
+        {unavailableId === id ? t("trees.audio.unavailable") : ""}
       </p>
       {playing && (
         <div role="group" aria-label={t("trees.audio.captionsLabel")} className="text-lg leading-[1.2]" data-cy="tree-captions">
@@ -117,7 +96,9 @@ export default function TreeAudio({ tree, audioOverride, onSpeakingChange }) {
               ))}
         </div>
       )}
-      <details className="w-full" data-cy="tree-transcript">
+      <details className="w-full" data-cy="tree-transcript" onToggle={(event) => {
+        if (!event.currentTarget.open) stop(id);
+      }}>
         <summary className="cursor-pointer min-h-[44px] flex items-center text-lg leading-[1.2]">
           {t("trees.audio.transcript")}
         </summary>

@@ -19,12 +19,11 @@
  * - The file comes from the Selected Language (see src/audio/imageAudio.js). With no
  *   file for that language (Mi'kmaq has none) the notice shows and nothing plays.
  *   Changing the language stops a description that is playing.
- * - Look comes from BUTTON_CLASSES so every control matches ([ID 317]).
+ * - Uses the shared narration button presentation ([ID 317]).
  */
 
-import { useEffect, useRef } from "react";
-import { FiVolume2, FiSquare } from "react-icons/fi";
-import { BUTTON_CLASSES } from "./controlStyles";
+import { useId, useLayoutEffect } from "react";
+import NarrationButton from "./NarrationButton";
 import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import { useLanguage } from "../context/LanguageContext";
 import { getImageAudioSrc } from "../audio/imageAudio";
@@ -35,28 +34,28 @@ import { useText } from "../i18n/useText";
  *
  * Parameters:
  * - imageId: short id of the Image (string)
+ * - imageTitle: optional localized title for pages with multiple image controls
  * - src: optional path overriding the language lookup (string)
  * - onUnavailable: optional function called if the recording cannot play
  */
-export default function ImageAudioButton({ imageId, src, onUnavailable }) {
+export default function ImageAudioButton({ imageId, imageTitle, src, onUnavailable, localReview = false }) {
   const t = useText();
   const { language } = useLanguage();
-  const { playingId, unavailableId, toggle, stop } = usePrerecordedAudio();
+  const { activeId, playingId, unavailableId, toggle, stop } = usePrerecordedAudio();
   const id = `image:${imageId}`;
+  const noticeId = useId();
   const playing = playingId === id;
+  const active = activeId === id;
   const unavailable = unavailableId === id;
-  const file = src || getImageAudioSrc(imageId, language);
+  const localFile = localReview && typeof __WOODLAND_LOCAL_SECTION_AUDIO__ !== "undefined" && __WOODLAND_LOCAL_SECTION_AUDIO__ &&
+    ["about", "mission", "vision", "gallery-1", "gallery-2", "gallery-3", "gallery-4"].includes(imageId) &&
+    ["en", "fr"].includes(language)
+    ? `/local-audio/images/${imageId}_${language}.mp3`
+    : null;
+  const file = src || localFile || getImageAudioSrc(imageId, language);
+  const action = t(active ? "common.imageAudio.stop" : "common.imageAudio.play");
 
-  // Stop this description when the Selected Language changes
-  const previousLanguage = useRef(language);
-  const playingRef = useRef(playing);
-  playingRef.current = playing;
-  useEffect(() => {
-    if (previousLanguage.current !== language) {
-      previousLanguage.current = language;
-      if (playingRef.current) stop();
-    }
-  }, [language, stop]);
+  useLayoutEffect(() => () => stop(id), [id, file, stop]);
 
   // Play the file, or just show the notice when there is none for this language
   const handleClick = () => {
@@ -65,18 +64,19 @@ export default function ImageAudioButton({ imageId, src, onUnavailable }) {
 
   return (
     <>
-      <button
-        type="button"
-        className={BUTTON_CLASSES}
-        aria-pressed={playing}
+      <NarrationButton
+        label={imageTitle ? `${action}: ${imageTitle}` : action}
+        playing={playing}
+        pending={active && !playing}
+        unavailable={!file || unavailable}
+        aria-disabled={!file || undefined}
+        aria-pressed={active}
+        aria-describedby={unavailable ? noticeId : undefined}
         data-cy={`image-audio-button-${imageId}`}
         onClick={handleClick}
-      >
-        {playing ? <FiSquare aria-hidden="true" /> : <FiVolume2 aria-hidden="true" />}
-        {playing ? t("common.imageAudio.stop") : t("common.imageAudio.play")}
-      </button>
+      />
       {unavailable && (
-        <p role="status" className="text-lg leading-[1.2]" data-cy={`image-audio-unavailable-${imageId}`}>
+        <p id={noticeId} role="status" className="text-lg leading-[1.2]" data-cy={`image-audio-unavailable-${imageId}`}>
           {t("common.imageAudio.unavailable")}
         </p>
       )}

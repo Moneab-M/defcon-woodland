@@ -14,6 +14,7 @@ import { mount } from "cypress/react";
 import Contact from "../../src/pages/Contact.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 
 /**
  * Purpose: Mount the page with the Language Selector beside it.
@@ -24,7 +25,9 @@ function mountPage() {
   return mount(
     <LanguageProvider>
       <LanguageSelector />
-      <Contact />
+      <PrerecordedAudioProvider>
+        <Contact />
+      </PrerecordedAudioProvider>
     </LanguageProvider>
   );
 }

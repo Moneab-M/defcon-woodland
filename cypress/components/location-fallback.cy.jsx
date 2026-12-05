@@ -10,6 +10,7 @@
 import React from "react";
 import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import MapView from "../../src/pages/MapView.jsx";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
 
@@ -26,7 +27,7 @@ function mountMap() {
     <MemoryRouter>
       <LanguageProvider>
         <FrenchButton />
-        <MapView />
+        <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
       </LanguageProvider>
     </MemoryRouter>
   ).then(() => {

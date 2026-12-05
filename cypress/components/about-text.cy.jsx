@@ -42,17 +42,17 @@ describe("About page text", () => {
     mountAbout();
     cy.contains("h1", "About St. Margaret’s Bay Woodland Conservation").should("exist");
     cy.contains("button", "Dyslexia Font").should("exist");
-    cy.get('img[alt="Green ferns in a woodland"]').should("exist");
+    cy.get('img[alt="Slender tree trunks and a woodland floor covered in fallen leaves"]').should("exist");
     cy.contains("h3", "Species Spotlight").should("exist");
   });
 
   it("shows French heading, button and alt text", () => {
     cy.window().then((win) => win.localStorage.setItem("wc_selected_language", "fr"));
     mountAbout();
-    cy.contains("h1", "À propos de la conservation des boisés de St. Margaret’s Bay").should("exist");
-    cy.contains("button", "Police pour la dyslexie").should("exist");
-    cy.get('img[alt="Des fougères vertes dans un boisé"]').should("exist");
-    cy.contains("h3", "Espèces à découvrir").should("exist");
+    cy.contains("h1", "À propos de la conservation boisée de la baie St. Margaret").should("exist");
+    cy.contains("button", "Police dyslexie").should("exist");
+    cy.get('img[alt="Des troncs élancés dans un boisé dont le sol est couvert de feuilles mortes"]').should("exist");
+    cy.contains("h3", "Pleins feux sur les espèces").should("exist");
     cy.contains("About Us").should("not.exist");
   });
 });

@@ -1,7 +1,7 @@
 /**@author Dejuan
  * @file Ecosystem.jsx
  * @description Component displaying ecosystem information through images, text,
- * and text-to-speech, recreated in the "Rooted" woodland theme and localized
+ * and prerecorded narration, recreated in the "Rooted" woodland theme and localized
  * via LanguageContext.
  *
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
@@ -11,8 +11,15 @@ import { useState } from "react";
 import { IoPaw } from "react-icons/io5";
 import { PiPlantFill } from "react-icons/pi";
 import { TbMushroomFilled, TbTrees } from "react-icons/tb";
-import { FaVolumeUp, FaPause } from "react-icons/fa";
 import { usePageText } from "../context/LanguageContext";
+import { getSectionAudioId } from "../audio/sectionAudio";
+import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
+import { reviewPhotos } from "../content/reviewPhotos";
+import { useText } from "../i18n/useText";
+import DetailDialog from "../Components/DetailDialog";
+import DetailTrigger from "../Components/DetailTrigger";
+import NarrationButton from "../Components/NarrationButton";
+import SectionAudioButton from "../Components/SectionAudioButton";
 
 import deer from "../assets/deer.jpg";
 import fern from "../assets/fern.png";
@@ -20,30 +27,28 @@ import lake from "../assets/lake.jpg";
 import heron from "../assets/heron.jpg";
 import coyote from "../assets/coyote.jpg";
 
-const Ecosystem = () => {
-  const { pageText, commonText, speechLang } = usePageText("ecosystem");
-  const [speakingText, setSpeakingText] = useState("");
+const featureIds = ["birch", "wetlands", "artifacts"];
+const pillarImages = { flora: fern, fauna: deer, fungi: reviewPhotos.fungi };
 
-  const handleSpeakText = (text) => {
-    if (!window.speechSynthesis || !text) return;
-    if (speakingText === text) {
-      window.speechSynthesis.pause();
-      window.speechSynthesis.cancel();
-      setSpeakingText("");
-    } else {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = speechLang || "en-CA";
-      utterance.onend = () => {
-        setSpeakingText("");
-      };
-      window.speechSynthesis.speak(utterance);
-      setSpeakingText(text);
-    }
-  };
+const Ecosystem = ({ sectionRecordings }) => {
+  const { pageText, commonText, language, getPageText } = usePageText("ecosystem");
+  const t = useText();
+  const [selection, setSelection] = useState(null);
+  const hasRecordings = language !== "mic";
+  const { activeId, toggleMikmaqSpeech } = usePrerecordedAudio();
 
   const features = pageText.features || [];
   const pillars = pageText.pillars || [];
+  const title = pageText.title || "Ecosystem";
+  const narration = (id, text, heading, tone) => {
+    if (hasRecordings) {
+      return <SectionAudioButton pageId="ecosystem" sectionId={id} sectionTitle={heading} recordings={sectionRecordings} tone={tone} />;
+    }
+    const speechId = getSectionAudioId("ecosystem", id);
+    const playing = activeId === speechId;
+    const action = playing ? commonText.tts?.pause : commonText.tts?.readOutLoud;
+    return <NarrationButton label={`${action}: ${heading}`} playing={playing} aria-pressed={playing} tone={tone} onClick={() => toggleMikmaqSpeech(speechId, text)} />;
+  };
   const pillarIcons = {
     flora: <PiPlantFill className="text-emerald-700 dark:text-emerald-400 text-4xl" />,
     fauna: <IoPaw className="text-amber-600 dark:text-amber-400 text-4xl" />,
@@ -70,6 +75,10 @@ const Ecosystem = () => {
       text: pageText.coyoteText,
     },
   ];
+  const selectedSpecies = speciesCards.find((item) => item.id === selection?.id);
+  const selectedPillar = pillars.find((item) => item.id === selection?.id);
+  const selectedDeer = selection?.id === "deer" ? getPageText("about").speciesDetails?.["spotlight-deer"] : null;
+  const detailTitle = selectedDeer?.title || selectedSpecies?.title || selectedPillar?.title;
 
   return (
     <div
@@ -99,23 +108,12 @@ const Ecosystem = () => {
           <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-700 mb-2">
             {pageText.badge || "BIODIVERSITÉ & HABITATS"}
           </p>
-          <div className="inline-flex items-center justify-center gap-3">
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 text-neutral-900">
             <TbTrees className="text-emerald-900 text-4xl sm:text-5xl" />
             <h1 className="text-4xl sm:text-6xl font-normal tracking-tight text-neutral-950">
-              {pageText.title || "Ecosystem"}
+              {title}
             </h1>
-            <button
-              type="button"
-              onClick={() => handleSpeakText(pageText.intro)}
-              className="p-2.5 rounded-full bg-black/10 hover:bg-black/20 text-neutral-900 transition"
-              aria-label={commonText.tts?.readOutLoud || "Read out loud"}
-            >
-              {speakingText === pageText.intro ? (
-                <FaPause className="text-base" />
-              ) : (
-                <FaVolumeUp className="text-base" />
-              )}
-            </button>
+            {narration("intro", pageText.intro, title, "light")}
           </div>
           <p className="mt-4 text-sm sm:text-lg text-neutral-800 max-w-3xl mx-auto leading-relaxed">
             {pageText.intro}
@@ -130,7 +128,7 @@ const Ecosystem = () => {
             <div className="lg:col-span-6">
               <img
                 src={lake}
-                alt="Lake"
+                alt={pageText.lakeAlt || "Lake"}
                 className="w-full h-72 sm:h-96 object-cover rounded-2xl border border-black/10 dark:border-white/10 shadow-xl"
               />
             </div>
@@ -144,32 +142,17 @@ const Ecosystem = () => {
               <ul className="space-y-4 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 {features.map((feat, idx) => (
                   <li
-                    key={idx}
+                    key={feat.id || idx}
                     className="p-4 rounded-xl bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10"
                   >
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 [&>div:nth-child(2)]:contents [&>div:nth-child(2)>p]:col-span-2">
                       <div>
                         <strong className="text-neutral-950 dark:text-white font-medium">
                           {feat.label}
                         </strong>{" "}
                         <span>{feat.text}</span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleSpeakText(`${feat.label} ${feat.text}`)
-                        }
-                        className="p-2 rounded-full bg-black/[0.04] hover:bg-black/10 text-neutral-700 dark:bg-white/5 dark:hover:bg-white/15 dark:text-neutral-300 shrink-0"
-                        aria-label={
-                          commonText.tts?.readOutLoud || "Read out loud"
-                        }
-                      >
-                        {speakingText === `${feat.label} ${feat.text}` ? (
-                          <FaPause className="text-xs" />
-                        ) : (
-                          <FaVolumeUp className="text-xs" />
-                        )}
-                      </button>
+                      {narration(feat.id || featureIds[idx], `${feat.label} ${feat.text}`, feat.label.replace(/\s*:\s*$/, ""))}
                     </div>
                   </li>
                 ))}
@@ -182,31 +165,27 @@ const Ecosystem = () => {
             {speciesCards.map((sp) => (
               <div
                 key={sp.id}
-                className="group relative h-80 rounded-2xl overflow-hidden border border-black/15 dark:border-white/15 shadow-lg flex flex-col justify-between p-5"
+                className="group relative min-h-80 rounded-2xl overflow-hidden border border-black/15 dark:border-white/15 shadow-lg flex flex-col justify-between gap-4 p-5"
               >
-                <img
-                  src={sp.img}
-                  alt={sp.title}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
-
-                <div className="relative z-10 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => handleSpeakText(sp.text)}
-                    className="p-2.5 rounded-full bg-white/90 text-black hover:bg-white shadow transition"
-                    aria-label={commonText.tts?.readOutLoud || "Read out loud"}
+                {hasRecordings ? (
+                  <DetailTrigger
+                    title={sp.title}
+                    data-cy={`detail-open-${sp.id}`}
+                    onClick={(event) => setSelection({ id: sp.id, opener: event.currentTarget })}
+                    className="absolute inset-0 cursor-zoom-in rounded-2xl focus-visible:-outline-offset-4"
                   >
-                    {speakingText === sp.text ? (
-                      <FaPause className="text-xs" />
-                    ) : (
-                      <FaVolumeUp className="text-xs" />
-                    )}
-                  </button>
+                    <img src={sp.img} alt={pageText.detailImageAlts?.[sp.id] || sp.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </DetailTrigger>
+                ) : (
+                  <img src={sp.img} alt={pageText.detailImageAlts?.[sp.id] || sp.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
+
+                <div className="pointer-events-none relative z-10 flex justify-end text-right text-white [&_button]:pointer-events-auto">
+                  {narration(sp.id, sp.text, sp.title, "lightImage")}
                 </div>
 
-                <div className="relative z-10">
+                <div className="pointer-events-none relative z-10">
                   <h3 className="text-xl font-medium text-white mb-1.5">
                     {sp.title}
                   </h3>
@@ -229,22 +208,23 @@ const Ecosystem = () => {
               className="bg-white text-neutral-950 dark:bg-[#151816] dark:text-white p-8 rounded-2xl border border-black/10 dark:border-white/10 shadow-md flex flex-col justify-between min-h-[240px]"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  {pillarIcons[pillar.id] || (
-                    <PiPlantFill className="text-emerald-700 dark:text-emerald-400 text-4xl" />
+                <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 [&>div]:contents [&>div>p]:col-span-2">
+                  {hasRecordings ? (
+                    <DetailTrigger
+                      title={pillar.title}
+                      data-cy={`detail-open-${pillar.id}`}
+                      onClick={(event) => setSelection({ id: pillar.id, opener: event.currentTarget })}
+                      className="inline-flex items-center gap-2 justify-self-start rounded-lg px-1.5 hover:bg-black/5 dark:hover:bg-white/10"
+                    >
+                      <span aria-hidden="true">{pillarIcons[pillar.id]}</span>
+                      {pillarImages[pillar.id] && (
+                        <img src={pillarImages[pillar.id]} alt={pageText.detailImageAlts[pillar.id]} className="h-11 w-14 rounded object-cover" />
+                      )}
+                    </DetailTrigger>
+                  ) : (
+                    pillarIcons[pillar.id]
                   )}
-                  <button
-                    type="button"
-                    onClick={() => handleSpeakText(pillar.text)}
-                    className="p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-950 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
-                    aria-label={commonText.tts?.readOutLoud || "Read out loud"}
-                  >
-                    {speakingText === pillar.text ? (
-                      <FaPause className="text-xs" />
-                    ) : (
-                      <FaVolumeUp className="text-xs" />
-                    )}
-                  </button>
+                  {narration(pillar.id, pillar.text, pillar.title)}
                 </div>
                 <h3 className="text-2xl font-normal text-neutral-950 dark:text-white mb-3">
                   {pillar.title}
@@ -275,6 +255,28 @@ const Ecosystem = () => {
           ))}
         </div>
       </section>
+      {hasRecordings && selection && detailTitle && (
+        <DetailDialog
+          dialogId="ecosystem-detail-dialog"
+          opener={selection.opener}
+          onClose={() => setSelection(null)}
+          closeLabel={t("common.tts.close")}
+          title={detailTitle}
+          category={selectedDeer?.category}
+          image={selectedSpecies?.img || pillarImages[selection.id]}
+          imageAlt={pageText.detailImageAlts[selection.id]}
+          imageUnavailable={t("common.detail.imageUnavailable")}
+          paragraphs={selectedDeer?.paragraphs || pageText.details[selection.id]}
+          narration={(
+            <SectionAudioButton
+              pageId={selectedDeer ? "about" : "ecosystem"}
+              sectionId={selectedDeer ? "spotlight-deer-detail" : `${selection.id}-detail`}
+              sectionTitle={detailTitle}
+              recordings={sectionRecordings}
+            />
+          )}
+        />
+      )}
     </div>
   );
 };

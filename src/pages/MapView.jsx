@@ -10,7 +10,7 @@
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   MapContainer,
@@ -25,6 +25,10 @@ import L from "leaflet";
 import { defaultIcon } from "../leaflet-icon";
 import { usePageText } from "../context/LanguageContext";
 import { useText } from "../i18n/useText";
+import NarrationButton from "../Components/NarrationButton";
+import SectionAudioButton from "../Components/SectionAudioButton";
+import { getSectionAudioId } from "../audio/sectionAudio";
+import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 
 const COORDS = {
   dock: [44.620807, -63.914325],
@@ -122,14 +126,15 @@ function distanceInMeters(a, b) {
 }
 
 export default function MapView() {
-  const { pageText, getTreeText, speechLang } = usePageText("map");
+  const { pageText, getTreeText, language } = usePageText("map");
   const t = useText();
 
   const [map, setMap] = useState(null);
   const [userLocation, setUserLocation] = useState(null);
   const [statusKey, setStatusKey] = useState("defaultStatus");
   const [nearestPoi, setNearestPoi] = useState(null);
-  const [, setSpeechActiveId] = useState(null);
+  const { activeId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
+  const poiAudioId = nearestPoi && getSectionAudioId("map", nearestPoi.id);
   const gpsIntervalRef = useRef(null);
   const gpsStartedRef = useRef(false);
   const siteBoundsRef = useRef(null);
@@ -141,7 +146,6 @@ export default function MapView() {
   useEffect(() => {
     return () => {
       if (gpsIntervalRef.current) clearInterval(gpsIntervalRef.current);
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
     };
   }, []);
 
@@ -224,27 +228,9 @@ export default function MapView() {
     }
   };
 
-  const handlePlayAudio = () => {
-    if (!nearestPoi?.id) return;
-    const treeInfo = getTreeText(nearestPoi.id);
-    if (!treeInfo?.tts) return;
-
-    const synth = window.speechSynthesis;
-    if (!synth) {
-      alert("Text-to-Speech is not supported in this browser.");
-      return;
-    }
-
-    synth.cancel();
-    const utter = new SpeechSynthesisUtterance(treeInfo.tts);
-    utter.lang = speechLang || "en-CA";
-    utter.rate = 1.0;
-
-    utter.onstart = () => setSpeechActiveId(nearestPoi.id);
-    utter.onend = () => setSpeechActiveId(null);
-
-    synth.speak(utter);
-  };
+  useLayoutEffect(() => () => {
+    if (poiAudioId) stop(poiAudioId);
+  }, [poiAudioId, stop]);
 
   const siteBounds = siteBoundsRef.current || L.latLngBounds(SITE_BOUNDS_COORDS);
   const initialCenter = [44.6255, -63.9222];
@@ -456,15 +442,28 @@ export default function MapView() {
       </div>
 
       {nearestPoi && nearestTreeText && (
-        <div className="fixed bottom-6 right-20 z-40">
-          <button
-            type="button"
-            onClick={handlePlayAudio}
-            className="px-5 py-3 rounded-full shadow-xl bg-black text-white font-medium text-xs sm:text-sm hover:bg-neutral-800 transition"
-          >
-            {pageText.playAudioPrefix || "Play Audio —"} {nearestTreeText.name} (
-            {nearestPoi.distance.toFixed(1)} m)
-          </button>
+        <div className="fixed bottom-6 right-20 z-40 flex max-w-[calc(100vw-6rem)] items-center gap-2 rounded-2xl bg-black px-3 text-xs font-medium text-white shadow-xl sm:text-sm">
+          <span aria-hidden="true">{nearestTreeText.name} ({nearestPoi.distance.toFixed(1)} m)</span>
+          {language === "mic" ? (
+            <NarrationButton
+              data-cy="map-poi-narration"
+              tone="lightImage"
+              playing={activeId === poiAudioId}
+              aria-pressed={activeId === poiAudioId}
+              label={`${pageText.playAudioPrefix} ${nearestTreeText.name} (${nearestPoi.distance.toFixed(1)} m)`}
+              onClick={() => toggleMikmaqSpeech(poiAudioId, nearestTreeText.tts, { restart: true })}
+            />
+          ) : (
+            <SectionAudioButton
+              pageId="map"
+              sectionId={nearestPoi.id}
+              sectionTitle={nearestTreeText.name}
+              readLabel={`${pageText.playAudioPrefix} ${nearestTreeText.name} (${nearestPoi.distance.toFixed(1)} m)`}
+              testId="map-poi-narration"
+              tone="lightImage"
+              noticeClassName="text-xs pb-2"
+            />
+          )}
         </div>
       )}
 

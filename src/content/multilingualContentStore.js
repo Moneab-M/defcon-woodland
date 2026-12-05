@@ -61,6 +61,10 @@ export const MULTILINGUAL_CONTENT_STORE = {
         learnMore: "Learn More",
         readMore: "Read More",
       },
+      detail: {
+        open: "More about {title}",
+        imageUnavailable: "Photo unavailable.",
+      },
       footer: {
         stayConnected: "Stay connected to the earth.",
         newsletterSub:
@@ -192,13 +196,21 @@ export const MULTILINGUAL_CONTENT_STORE = {
         wind: "Wind",
         timezone: "Timezone",
       },
+      woodlandImageAlts: [
+        "Flat shoreline rocks beside calm water under grey clouds",
+        "Roots crossing a narrow path between trees",
+        "Evergreen branches and fallen limbs in a dense thicket",
+      ],
       featuredSpecies: {
+        imageAlt: "Thin, curled strips peeling from the trunk of a yellow birch",
         sectionTitle: "Featured Species",
         name: "Yellow Birch",
         shortDesc:
           "The Yellow Birch is an important species in the area, known for its distinctive yellow bark.",
-        modalDesc:
-          "The Yellow Birch is an important species in the area, known for its distinctive yellow bark and role in local biodiversity. It thrives in woodland areas, providing shelter for various wildlife.",
+        modalParagraphs: [
+          "The Yellow Birch is an important species in the area, known for its distinctive yellow bark and role in local biodiversity.",
+          "It thrives in woodland areas, providing shelter for various wildlife.",
+        ],
         learnMore: "Learn More",
         close: "Close",
       },
@@ -350,16 +362,27 @@ export const MULTILINGUAL_CONTENT_STORE = {
       share: "Share",
       playForestSound: "Play Forest Sound",
       stopForestSound: "Stop Forest Sound",
+      forestSoundUnavailable: "The forest sound recording is unavailable.",
       imageAudio: "🔊 Image Audio",
       readAloud: "🗣️ Read Aloud",
+      spotlightImageAlts: {
+        "spotlight-red-maple": "Red and orange maple leaves on branches",
+        "spotlight-chickadee": "A black-capped chickadee perched on a bare branch",
+        "spotlight-deer": "A white-tailed deer looking through green foliage",
+        "spotlight-fern": "Green and golden bracken fronds on the forest floor",
+      },
       sections: [
         {
           id: "about",
           title: "About Us",
           text: "We care for the woodlands around St. Margaret’s Bay. We work with neighbours to protect trees, clean water, and wildlife. We share simple steps that anyone can take to help nature.",
           imgSrc: "fern-leaves.jpg",
-          imgAlt: "Green ferns in a woodland",
-          caption: "Ferns along a shaded woodland trail",
+          imgAlt: "Close-up of bright green fern leaflets",
+          caption: "Green fern leaflets",
+          reviewImage: {
+            alt: "Slender tree trunks and a woodland floor covered in fallen leaves",
+            caption: "Woodland in autumn",
+          },
           audioDescSrc: "/audio/about-desc.mp3",
           ttsFallback:
             "A photo showing green ferns along a shaded woodland trail near St. Margaret’s Bay.",
@@ -369,8 +392,10 @@ export const MULTILINGUAL_CONTENT_STORE = {
           title: "Mission",
           text: "Our mission is to protect local habitats and support a healthy forest. We plant trees, remove waste, and invite people to join events. Small actions add up when we work together.",
           imgSrc: "ferns.jpg",
-          imgAlt: "Volunteers planting trees",
-          caption: "Volunteers planting small trees along a trail",
+          reviewImage: {
+            alt: "Young trees and shrubs on an open slope between stands of evergreens",
+            caption: "Natural woodland regeneration near Loch Fyne, Scotland",
+          },
           audioDescSrc: "/audio/mission-desc.mp3",
           ttsFallback:
             "A photo of volunteers planting small trees along a forest trail.",
@@ -380,8 +405,12 @@ export const MULTILINGUAL_CONTENT_STORE = {
           title: "Vision",
           text: "We see a future where our woodlands thrive. Trails are safe, streams run clean, and animals have space to live. Families can learn and enjoy nature for many years.",
           imgSrc: "red-maple.jpg",
-          imgAlt: "Red maple leaves",
-          caption: "Red maple leaves lit by autumn sunlight",
+          imgAlt: "Red and orange leaves on branches",
+          caption: "Autumn foliage",
+          reviewImage: {
+            alt: "Forested hills and clouds reflected in still lake water",
+            caption: "Reflection on a wooded lake",
+          },
           audioDescSrc: "/audio/vision-desc.mp3",
           ttsFallback:
             "A photo showing red maple leaves lit by autumn sunlight.",
@@ -394,37 +423,82 @@ export const MULTILINGUAL_CONTENT_STORE = {
       speciesTitle: "Species Spotlight",
       species: [
         {
+          sectionId: "spotlight-red-maple",
           name: "Red Maple",
           type: "Tree",
           note: "A hardy tree known for bright red leaves in autumn.",
         },
         {
+          sectionId: "spotlight-chickadee",
           name: "Black-Capped Chickadee",
           type: "Bird",
           note: "A small songbird often found in mixed woodlands.",
         },
         {
+          sectionId: "spotlight-deer",
           name: "White-Tailed Deer",
           type: "Mammal",
           note: "Common in forest edges where they browse on plants.",
         },
         {
+          sectionId: "spotlight-fern",
           name: "Bracken Fern",
           type: "Plant",
           note: "A fern that grows in sunny clearings and paths.",
         },
       ],
+      speciesDetails: {
+        "spotlight-red-maple": {
+          title: "Red Maple",
+          category: "Tree",
+          paragraphs: [
+            "Look at the outline of a red maple leaf. It has three to five points, with tiny teeth along the edges. A young tree has smooth, pale grey bark. As the tree grows older, the bark darkens and begins to flake.",
+            "Where to look\nRed maples grow well in damp soil. They can also grow on drier ground.\nLife in the woods\nSquirrels eat the seeds. Deer and rabbits feed on the leaves and young shoots.",
+            "Did you know?\nLook for flowers before you look for leaves. Red maples bloom in little clusters early in the year.",
+          ],
+        },
+        "spotlight-chickadee": {
+          title: "Black-Capped Chickadee",
+          category: "Bird",
+          paragraphs: [
+            "A black cap and a patch of black feathers under the beak frame this little bird’s white cheeks. A chickadee pair can peck out a nest hole in soft, rotting wood. The female lines the nest with soft materials such as moss and fur.",
+            "Where to look\nLook among the branches in mixed woods or in parks with trees.\nLife in the woods\nChickadees search leaves and twigs for insects. Insects are an important part of their diet.",
+            "Did you know?\nA chickadee can tuck seeds into different hiding places and remember where to find them later.",
+          ],
+        },
+        "spotlight-deer": {
+          title: "White-Tailed Deer",
+          category: "Mammal",
+          paragraphs: [
+            "A white-tailed deer takes its name from a part that can be hard to see when it stands still. Watch what happens when a startled deer lifts its tail. The bright white underside comes into view as it bounds away.",
+            "Where to look\nDeer often stay near the edge of the woods, where open feeding areas meet the shelter of trees.\nLife in the woods\nDeer nibble the growing tips of young trees and shrubs. This shapes which plants grow within their reach.",
+            "Did you know?\nA young deer is called a fawn. Its first coat is reddish brown with white spots.",
+          ],
+        },
+        "spotlight-fern": {
+          title: "Bracken Fern",
+          category: "Plant",
+          paragraphs: [
+            "Trace the outline of a bracken leaf and you can see a large triangle. Each leaf, called a frond, divides again and again into smaller parts. The fronds rise from stems that grow sideways underground. Several fronds that look like separate plants can be joined below the soil.",
+            "Where to look\nBracken grows in open woods and sunny clearings.\nLife in the woods\nIts arching fronds give small animals cover as they move across the ground.",
+            "Did you know?\nLook along the edges underneath a mature frond. This is where bracken makes tiny spores that help new ferns grow.",
+          ],
+        },
+      },
       timelineTitle: "Woodland Timeline",
       timeline: [
         {
+          sectionId: "timeline-early",
           year: "Early 2000s",
           text: "Local residents begin organizing clean-ups and informal trail care.",
         },
         {
+          sectionId: "timeline-growth",
           year: "2010s",
           text: "Formal volunteer groups form to support woodland stewardship and education.",
         },
         {
+          sectionId: "timeline-today",
           year: "Today",
           text: "The area is used for walking, learning, and small conservation projects.",
         },
@@ -432,21 +506,25 @@ export const MULTILINGUAL_CONTENT_STORE = {
       faqTitle: "Questions & Answers",
       faqs: [
         {
+          id: "faq-protect-woodlands",
           question: "How can I help protect woodlands?",
           answer:
             "Small actions like staying on marked trails, taking litter home, joining clean-ups, and planting native species all make a difference.",
         },
         {
+          id: "faq-website-purpose",
           question: "What is the purpose of this website?",
           answer:
             "The site shares simple information about the woodland, highlights key features, and shows ways people can support conservation.",
         },
         {
+          id: "faq-read-aloud",
           question: "How does the Read Aloud feature work?",
           answer:
-            "The Read Aloud button uses the browser’s Text-to-Speech engine to speak the text out loud. You can pause or resume using the spacebar.",
+            "On this page, use the speaker buttons to listen to prerecorded narration. Click or tap a button, or focus it and press Enter or Space. Activate the same button again to stop. When you play it again, the recording starts from the beginning. Starting another section stops the current recording.",
         },
         {
+          id: "faq-mobile",
           question: "Can I use this site on my phone?",
           answer:
             "Yes. The layout is responsive, so the cards, buttons, and text all adjust to smaller screens.",
@@ -461,6 +539,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
     ecosystem: {
       badge: "BIODIVERSITY & HABITATS",
       title: "Ecosystem",
+      lakeAlt: "Wooded hills, clouds and sky reflected in calm lake water",
       intro:
         "This woodland conservation site is home to a diverse and vibrant ecosystem, teeming with life and natural beauty. Our woodlands are characterized by a rich variety of flora and fauna, each playing a crucial role in maintaining the ecological balance.",
       heronTitle: "Great Blue Heron",
@@ -475,18 +554,51 @@ export const MULTILINGUAL_CONTENT_STORE = {
       keyFeaturesHeading: "Key features of our ecosystem:",
       features: [
         {
+          id: "birch",
           label: "Yellow Birch Trees:",
           text: "These majestic trees are a hallmark of our woodland, providing habitat and food for numerous species. Their distinctive yellow bark and graceful form make them a standout feature.",
         },
         {
+          id: "wetlands",
           label: "Wetlands:",
           text: "Our wetlands are vital for water purification, flood control, and providing a habitat for a wide range of wildlife. They are a haven for birds, amphibians, and aquatic plants.",
         },
         {
+          id: "artifacts",
           label: "Historical Artifacts:",
           text: "Scattered throughout the woodland are remnants of the past, providing insight into how people lived in a time long forgotten.",
         },
       ],
+      detailImageAlts: {
+        fungi: "Orange mushrooms with exposed gills growing along a decaying log",
+        heron: "A great blue heron standing in shallow water",
+        deer: "A white-tailed deer among woodland foliage",
+        coyote: "A coyote standing among grasses",
+        flora: "Sunlit ferns growing beneath woodland trees",
+        fauna: "A white-tailed deer among woodland foliage",
+      },
+      details: {
+        heron: [
+          "The Great Blue Heron uses its long legs to wade through shallow water at the edges of ponds, marshes, and shorelines. It often stands still or takes slow steps while watching for prey.",
+          "Its long neck and pointed bill let it strike quickly at fish. It also eats other animals, including amphibians and insects. In flight, look for its neck folded back and its long legs trailing behind.",
+        ],
+        coyote: [
+          "The Eastern Coyote is an adaptable, opportunistic predator. Its diet changes with what is available and can include small mammals such as voles and snowshoe hares, as well as fruit and carrion.",
+          "By hunting small mammals, coyotes can influence their numbers. Eastern coyotes are often most active at night and generally avoid people.",
+        ],
+        flora: [
+          "Woodland plants grow in layers. Yellow birches can rise into the canopy, while wildflowers and ferns grow below. The amount of light reaching the ground varies with the canopy and affects which plants grow there.",
+          "Yellow birch provides food as well as habitat. Birds such as chickadees eat its seeds, and white-tailed deer browse young trees. Its peeling yellow-bronze bark can help you recognize it.",
+        ],
+        fauna: [
+          "The animals of a woodland can include white-tailed deer, red foxes, and many kinds of birds. Deer often browse at forest edges, where open feeding areas meet the shelter of trees.",
+          "Different animals use different parts of the forest. Tree cavities can provide shelter for birds, while foxes hunt prey such as small mammals. Both food and shelter shape where animals spend time.",
+        ],
+        fungi: [
+          "Some woodland fungi break down fallen wood and leaf litter. As that material decays, nutrients become available to other organisms in the forest.",
+          "Other fungi form partnerships with plant roots, called mycorrhizae. These fungi can help plants take up water and nutrients from the soil. In return, the plants supply sugars to the fungi.",
+        ],
+      },
       pillars: [
         {
           id: "flora",
@@ -513,22 +625,29 @@ export const MULTILINGUAL_CONTENT_STORE = {
         "Explore moments captured across the trails, canopy, and coastal waters of the St. Margaret's Bay woodland.",
       captions: [
         {
-          title: "Old-Growth Canopy",
-          subtitle: "Sunlight filtering through coastal birch and spruce",
+          title: "Autumn Woodland",
+          subtitle: "Slender trees above a carpet of fallen leaves",
+          alt: "Slender tree trunks with golden foliage and a leaf-covered forest floor",
         },
         {
-          title: "Woodland Streams",
-          subtitle: "Freshwater habitats supporting local amphibians and birds",
+          title: "Rocky Shore",
+          subtitle: "A grey sky over still water",
+          alt: "Flat rocks at the edge of calm water beneath grey clouds",
         },
         {
-          title: "Seasonal Renewal",
-          subtitle: "Native flora flourishing along protected paths",
+          title: "Woodland Path",
+          subtitle: "Exposed roots cross a narrow forest path",
+          alt: "Narrow path crossed by tree roots between tall trees",
         },
         {
-          title: "Community Stewardship",
-          subtitle: "Preserving natural heritage for future generations",
+          title: "Evergreen Thicket",
+          subtitle: "Green branches above fallen wood",
+          alt: "Dense evergreen branches with broken and fallen limbs below",
         },
       ],
+      featuredPhotoNote: "The featured photo locations are awaiting verification.",
+      uploadedImageAlt: "Uploaded image {n}",
+      imageUnavailable: "This photo is unavailable.",
       addImageTitle: "Add Your Own Image",
       addImageSubtitle: "Uploaded images are stored on the backend.",
       uploadingBtn: "Uploading…",
@@ -541,46 +660,45 @@ export const MULTILINGUAL_CONTENT_STORE = {
       badge: "SUSTAINABLE REMEMBRANCE",
       pageTitle: "Natural Burial",
       headerAlt:
-        "A burial mound covered in wildflowers and moss in a forest clearing",
+        "A low mound with flowers and ground cover between woodland trees",
       descriptionHeading: "Description of Natural burial",
       descriptionBody:
         "Natural burial is an eco-friendly alternative to conventional burial methods that emphasizes the conservation of natural resources and the reduction of environmental impact. This practice involves the interment of the body in a biodegradable coffin, shroud, or directly in the soil, without the use of embalming fluids or non-biodegradable materials.",
+      scopeNote: "This section describes general practices. The services and options available at St. Margaret’s Bay have yet to be confirmed.",
       learnMoreBtn: "Learn more",
       closeBtn: "Close",
       footerText: "© 2025 Woodland Conservation. All rights reserved.",
       cards: {
         types: {
           title: "Types of Burial",
-          short: "Biodegradable coffins, shrouds, and natural burial options",
-          tts: "Kinds of burial include biodegradable coffins made from natural materials like wood or bamboo, burial shrouds made from natural fibers, and direct earth burial where the body is placed directly in contact with the soil.",
+          short: "Biodegradable coffins, shrouds, and natural burial options.",
+          imageAlt: "A simple wooden coffin resting on grass",
           modalTitle: "Types of Natural Burial",
-          modalDescription: `Natural burial (or green burial) focuses on environmentally sustainable ways of returning a body to the earth.
-
-I. Traditional Natural Burial Sites
-1. Conservation Burial Grounds - Highest standard, land is protected forever.
-2. Natural Burial Grounds - Managed woodland/meadow habitats.
-3. Hybrid Cemeteries - Conventional cemeteries with natural burial sections.
-
-II. Alternative Eco-Friendly Methods
-1. Natural Organic Reduction (Human Composting)
-2. Alkaline Hydrolysis (Water Cremation)
-3. Tree Pod Burial (Concept)`,
+          paragraphs: [
+            "Natural burial (or green burial) focuses on environmentally sustainable ways of returning a body to the earth.",
+            "Part one: Traditional Natural Burial Sites.\nOne: Conservation Burial Grounds - Highest standard, land is protected forever.\nTwo: Natural Burial Grounds - Managed woodland/meadow habitats.\nThree: Hybrid Cemeteries - Conventional cemeteries with natural burial sections.",
+            "Part two: Alternative Eco-Friendly Methods.\nOne: Natural Organic Reduction (Human Composting).\nTwo: Alkaline Hydrolysis (Water Cremation).\nThree: Tree Pod Burial (Concept).",
+          ],
         },
         markers: {
-          title: "🌿 Burial Markers",
-          short: "Natural markers like trees, stones, or plants",
-          tts: "Burial markers in natural burials use environmentally friendly options like native trees, shrubs, natural stones, wooden posts, or GPS coordinates instead of traditional headstones made from non-biodegradable materials.",
+          title: "Burial Markers",
+          short: "Natural markers like trees, stones, or plants.",
+          imageAlt: "A heart-shaped marker in a grassy clearing",
           modalTitle: "Burial Markers",
-          modalDescription:
-            "Traditional and Natural Burial Markers Physical markers range from the traditional to the environmentally sensitive. Upright Headstones are common in conventional cemeteries but are generally avoided in natural settings. Flat Markers (plaques set flush with the ground) are often used in hybrid cemeteries for simple identification. In strict natural burial grounds, the preferred markers are a Natural Stone/Fieldstone or a Living Marker, such as a native tree or shrub, ensuring the memorial blends into and supports the natural landscape.",
+          paragraphs: [
+            "Traditional and Natural Burial Markers.\nPhysical markers range from the traditional to the environmentally sensitive.",
+            "Upright Headstones are common in conventional cemeteries but are generally avoided in natural settings. Flat Markers (plaques set flush with the ground) are often used in hybrid cemeteries for simple identification.",
+            "In strict natural burial grounds, the preferred markers are a Natural Stone/Fieldstone or a Living Marker, such as a native tree or shrub, ensuring the memorial blends into and supports the natural landscape.",
+          ],
         },
         locations: {
-          title: "📍 Burial Locations",
-          short: "Natural burial grounds and conservation areas",
-          tts: "Natural burials take place in designated natural burial grounds, conservation areas, woodlands, meadows, or green cemeteries that are specifically dedicated to environmentally friendly burial practices and habitat preservation.",
+          title: "Burial Locations",
+          short: "Natural burial grounds and conservation areas.",
+          imageAlt: "A handheld GPS device resting on the ground",
           modalTitle: "Burial Locations",
-          modalDescription:
+          paragraphs: [
             "Natural burials take place in natural burial grounds, conservation areas, woodlands, meadows, or green cemeteries.",
+          ],
         },
       },
     },
@@ -717,6 +835,10 @@ II. Alternative Eco-Friendly Methods
         learnMore: "En savoir plus",
         readMore: "Lire la suite",
       },
+      detail: {
+        open: "En savoir plus sur : {title}",
+        imageUnavailable: "Photo indisponible.",
+      },
       footer: {
         stayConnected: "Restez connectés à la terre.",
         newsletterSub:
@@ -752,10 +874,10 @@ II. Alternative Eco-Friendly Methods
     home: {
       heroBadge: "INTENDANCE DE LA BAIE ST. MARGARET",
       heroHeadline: "Enracinés dans l'action,\ncultiver demain.",
-      welcomePrefix: "Bienvenue au",
-      welcomeHighlight: "Site de conservation boisé",
+      welcomePrefix: "Bienvenue sur le",
+      welcomeHighlight: "Site de conservation Woodland",
       heroSubtitle:
-        "Explorez la sérénité de la nature et contribuez à préserver l'équilibre délicat de notre écosystème.",
+        "Découvre le calme de la nature et aide à protéger l'équilibre fragile de notre écosystème.",
       joinCommunityBtn: "Rejoindre la communauté",
       seeImpactBtn: "Voir notre impact",
       aboutLabel: "À PROPOS • CE QUE NOUS FAISONS",
@@ -770,21 +892,21 @@ II. Alternative Eco-Friendly Methods
           title: "Projets de conservation",
           subtitle: "Restaurer la biodiversité",
           description:
-            "Nous nous concentrons sur la préservation des habitats naturels et de la faune afin d'assurer un écosystème sain pour les générations futures.",
+            "Nous protégeons les habitats naturels et la faune pour garder un écosystème en santé pour les générations futures.",
         },
         {
           id: "sustainable",
           title: "Pratiques durables",
           subtitle: "Encourager l'action",
           description:
-            "Découvrez des pratiques écologiques qui aident à réduire notre empreinte carbone et contribuent à une planète plus verte.",
+            "Apprends des gestes écologiques qui réduisent notre empreinte carbone et aident à bâtir une planète plus verte.",
         },
         {
           id: "wildlife",
           title: "Protection de la faune",
           subtitle: "Bâtir la communauté",
           description:
-            "Nous nous engageons à protéger les espèces menacées et à restaurer la biodiversité dans notre environnement naturel.",
+            "Nous nous engageons à protéger les espèces en voie de disparition et à rendre la biodiversité à notre milieu naturel.",
         },
       ],
       quoteText:
@@ -848,13 +970,21 @@ II. Alternative Eco-Friendly Methods
         wind: "Vent",
         timezone: "Fuseau horaire",
       },
+      woodlandImageAlts: [
+        "Des rochers plats au bord d’une eau calme sous un ciel gris",
+        "Des racines traversent un sentier étroit entre les arbres",
+        "Des branches de conifères et du bois mort dans un fourré dense",
+      ],
       featuredSpecies: {
+        imageAlt: "De fines lanières d’écorce s’enroulent en se détachant du tronc d’un bouleau jaune",
         sectionTitle: "Espèce vedette",
         name: "Bouleau jaune",
         shortDesc:
           "Le bouleau jaune est une espèce importante de la région, reconnue pour son écorce jaune distinctive.",
-        modalDesc:
-          "Le bouleau jaune est une espèce importante de la région, reconnue pour son écorce jaune distinctive et son rôle dans la biodiversité locale. Il prospère dans les zones boisées et offre un abri à de nombreuses espèces sauvages.",
+        modalParagraphs: [
+          "Le bouleau jaune est une espèce importante de la région, reconnue pour son écorce jaune distinctive et son rôle dans la biodiversité locale.",
+          "Il prospère dans les zones boisées et offre un abri à de nombreuses espèces sauvages.",
+        ],
         learnMore: "En savoir plus",
         close: "Fermer",
       },
@@ -1006,16 +1136,27 @@ II. Alternative Eco-Friendly Methods
       share: "Partager",
       playForestSound: "Jouer le son de la forêt",
       stopForestSound: "Arrêter le son de la forêt",
+      forestSoundUnavailable: "L’enregistrement des sons de la forêt est indisponible.",
       imageAudio: "🔊 Audio de l'image",
       readAloud: "🗣️ Lire à haute voix",
+      spotlightImageAlts: {
+        "spotlight-red-maple": "Des feuilles d’érable rouges et orangées sur des branches",
+        "spotlight-chickadee": "Une mésange à tête noire perchée sur une branche nue",
+        "spotlight-deer": "Un cerf de Virginie regarde à travers le feuillage vert",
+        "spotlight-fern": "Des frondes vertes et dorées de fougère-aigle sur le sol du boisé",
+      },
       sections: [
         {
           id: "about",
           title: "À propos de nous",
-          text: "Nous prenons soin des forêts entourant la baie St. Margaret. Nous travaillons avec les voisins pour protéger les arbres, l'eau propre et la faune. Nous partageons des gestes simples que chacun peut poser pour aider la nature.",
+          text: "Nous prenons soin des boisés autour de St. Margaret’s Bay. Nous travaillons avec nos voisins pour protéger les arbres, l'eau propre et la faune. Nous partageons des gestes simples que tout le monde peut faire pour aider la nature.",
           imgSrc: "fern-leaves.jpg",
-          imgAlt: "Fougères vertes dans un boisé",
-          caption: "Fougères le long d'un sentier boisé ombragé",
+          imgAlt: "Gros plan sur des folioles de fougère vert vif",
+          caption: "Folioles de fougère vertes",
+          reviewImage: {
+            alt: "Des troncs élancés dans un boisé dont le sol est couvert de feuilles mortes",
+            caption: "Un boisé en automne",
+          },
           audioDescSrc: "/audio/about-desc.mp3",
           ttsFallback:
             "Une photo montrant des fougères vertes le long d'un sentier boisé ombragé près de la baie St. Margaret.",
@@ -1023,10 +1164,12 @@ II. Alternative Eco-Friendly Methods
         {
           id: "mission",
           title: "Mission",
-          text: "Notre mission est de protéger les habitats locaux et de soutenir une forêt en santé. Nous plantons des arbres, retirons les déchets et invitons les gens à participer à nos activités. Les petits gestes comptent lorsque nous travaillons ensemble.",
+          text: "Notre mission est de protéger les habitats d'ici et de garder la forêt en santé. Nous plantons des arbres, nous ramassons les déchets et nous invitons les gens à se joindre à nos activités. Les petits gestes comptent quand on travaille ensemble.",
           imgSrc: "ferns.jpg",
-          imgAlt: "Bénévoles plantant des arbres",
-          caption: "Bénévoles plantant de jeunes arbres le long d'un sentier",
+          reviewImage: {
+            alt: "De jeunes arbres et arbustes sur une pente dégagée entre des peuplements de conifères",
+            caption: "Régénération naturelle d’un boisé près du Loch Fyne, en Écosse",
+          },
           audioDescSrc: "/audio/mission-desc.mp3",
           ttsFallback:
             "Une photo de bénévoles plantant de jeunes arbres le long d'un sentier forestier.",
@@ -1034,10 +1177,14 @@ II. Alternative Eco-Friendly Methods
         {
           id: "vision",
           title: "Vision",
-          text: "Nous envisageons un avenir où nos forêts prospèrent. Les sentiers sont sécuritaires, les ruisseaux sont propres et les animaux ont de l'espace pour vivre. Les familles peuvent apprendre et profiter de la nature pendant de nombreuses années.",
+          text: "Nous voyons un avenir où nos boisés sont en pleine santé. Les sentiers sont sécuritaires, les ruisseaux sont propres et les animaux ont de la place pour vivre. Les familles peuvent apprendre et profiter de la nature pendant de nombreuses années.",
           imgSrc: "red-maple.jpg",
-          imgAlt: "Feuilles d'érable rouge",
-          caption: "Feuilles d'érable rouge éclairées par le soleil d'automne",
+          imgAlt: "Des feuilles rouges et orangées sur des branches",
+          caption: "Feuillage d’automne",
+          reviewImage: {
+            alt: "Des collines boisées et des nuages se reflètent dans l’eau calme d’un lac",
+            caption: "Reflets sur un lac bordé d’arbres",
+          },
           audioDescSrc: "/audio/vision-desc.mp3",
           ttsFallback:
             "Une photo montrant des feuilles d'érable rouge éclairées par la lumière d'automne.",
@@ -1050,59 +1197,108 @@ II. Alternative Eco-Friendly Methods
       speciesTitle: "Pleins feux sur les espèces",
       species: [
         {
+          sectionId: "spotlight-red-maple",
           name: "Érable rouge",
           type: "Arbre",
-          note: "Un arbre robuste reconnu pour ses feuilles rouge vif à l'automne.",
+          note: "Un arbre robuste connu pour ses feuilles d'un rouge éclatant à l'automne.",
         },
         {
+          sectionId: "spotlight-chickadee",
           name: "Mésange à tête noire",
           type: "Oiseau",
-          note: "Un petit oiseau chanteur souvent observé dans les forêts mixtes.",
+          note: "Un petit oiseau chanteur qu'on trouve souvent dans les boisés mixtes.",
         },
         {
+          sectionId: "spotlight-deer",
           name: "Cerf de Virginie",
           type: "Mammifère",
-          note: "Commun à l'orée des forêts où il broute les plantes.",
+          note: "Fréquent en bordure de forêt, où il broute les plantes.",
         },
         {
-          name: "Fougère-aigle",
+          sectionId: "spotlight-fern",
+          name: "Fougère aigle",
           type: "Plante",
           note: "Une fougère qui pousse dans les clairières ensoleillées et le long des sentiers.",
         },
       ],
+      speciesDetails: {
+        "spotlight-red-maple": {
+          title: "Érable rouge",
+          category: "Arbre",
+          paragraphs: [
+            "Regardez le contour d’une feuille d’érable rouge. Elle a de trois à cinq pointes et de petites dents le long du bord. Quand l’arbre est jeune, son écorce est lisse et gris pâle. Avec le temps, elle devient plus foncée et se détache par plaques.",
+            "Où chercher\nL’érable rouge pousse bien dans les sols humides. Il peut aussi pousser dans des endroits plus secs.\nLa vie dans le bois\nLes écureuils mangent ses graines. Les cerfs et les lapins se nourrissent de ses feuilles et de ses jeunes pousses.",
+            "Le saviez-vous?\nLes premières fleurs arrivent avant les feuilles. Elles poussent en petits bouquets au début de l’année.",
+          ],
+        },
+        "spotlight-chickadee": {
+          title: "Mésange à tête noire",
+          category: "Oiseau",
+          paragraphs: [
+            "Un capuchon noir et une tache noire sous le bec encadrent les joues blanches de ce petit oiseau. Un couple de mésanges peut creuser un trou dans du bois pourri pour y faire son nid. La femelle garnit le nid de matières douces comme de la mousse et des poils.",
+            "Où chercher\nCherchez la mésange dans les branches des forêts mixtes ou dans les parcs boisés.\nLa vie dans le bois\nLa mésange cherche des insectes sur les feuilles et les brindilles. Ils forment une part importante de sa nourriture.",
+            "Le saviez-vous?\nLa mésange peut cacher ses graines à plusieurs endroits et se rappeler où les retrouver.",
+          ],
+        },
+        "spotlight-deer": {
+          title: "Cerf de Virginie",
+          category: "Mammifère",
+          paragraphs: [
+            "La queue du cerf de Virginie cache un détail qu’on voit mal quand il reste immobile. Quand un cerf surpris relève la queue, on aperçoit le dessous tout blanc tandis qu’il s’éloigne par bonds.",
+            "Où chercher\nLes cerfs restent souvent à la lisière du bois. Ils y trouvent des espaces ouverts pour manger et des arbres pour se mettre à couvert.\nLa vie dans le bois\nLes cerfs grignotent les pousses des jeunes arbres et des arbustes. Cela influence les plantes qui poussent à leur portée.",
+            "Le saviez-vous?\nLe petit du cerf s’appelle un faon. Son premier pelage est brun roux avec des taches blanches.",
+          ],
+        },
+        "spotlight-fern": {
+          title: "Fougère aigle",
+          category: "Plante",
+          paragraphs: [
+            "Suivez du regard le contour d’une feuille de fougère aigle. Elle forme un grand triangle. Cette feuille, appelée fronde, se divise en parties de plus en plus petites. Les frondes sortent de tiges qui poussent à l’horizontale sous terre. Plusieurs frondes qui semblent séparées peuvent être reliées sous le sol.",
+            "Où chercher\nLa fougère aigle pousse dans les bois ouverts et les clairières ensoleillées.\nLa vie dans le bois\nSes frondes courbées offrent un abri aux petits animaux qui se déplacent au sol.",
+            "Le saviez-vous?\nRegardez sous une fronde adulte, le long des bords. C’est là que se forment de minuscules spores qui permettent à de nouvelles fougères de pousser.",
+          ],
+        },
+      },
       timelineTitle: "Chronologie du boisé",
       timeline: [
         {
+          sectionId: "timeline-early",
           year: "Début des années 2000",
-          text: "Les résidents locaux commencent à organiser des corvées de nettoyage et l'entretien informel des sentiers.",
+          text: "Des résidents commencent à organiser des nettoyages et à entretenir les sentiers de façon informelle.",
         },
         {
+          sectionId: "timeline-growth",
           year: "Années 2010",
-          text: "Des groupes de bénévoles officiels se forment pour soutenir l'intendance et l'éducation forestières.",
+          text: "Des groupes de bénévoles se forment pour prendre soin du boisé et pour sensibiliser les gens.",
         },
         {
+          sectionId: "timeline-today",
           year: "Aujourd'hui",
-          text: "Le site est utilisé pour la marche, l'apprentissage et des projets de conservation communautaires.",
+          text: "L'endroit sert à la marche, à l'apprentissage et à de petits projets de conservation.",
         },
       ],
       faqTitle: "Questions et réponses",
       faqs: [
         {
+          id: "faq-protect-woodlands",
           question: "Comment puis-je aider à protéger les boisés ?",
           answer:
             "De petits gestes comme rester sur les sentiers balisés, rapporter ses déchets, participer aux nettoyages et planter des espèces indigènes font toute la différence.",
         },
         {
+          id: "faq-website-purpose",
           question: "Quel est l'objectif de ce site Web ?",
           answer:
             "Le site partage des informations simples sur le boisé, met en valeur ses caractéristiques clés et présente des façons d'appuyer la conservation.",
         },
         {
+          id: "faq-read-aloud",
           question: "Comment fonctionne la lecture à haute voix ?",
           answer:
-            "Le bouton Lire à haute voix utilise le moteur de synthèse vocale du navigateur. Vous pouvez mettre en pause ou reprendre avec la barre d'espace.",
+            "Sur cette page, utilisez les boutons avec une icône de haut-parleur pour écouter une narration préenregistrée. Cliquez ou touchez un bouton, ou placez-y le focus et appuyez sur Entrée ou sur la barre d’espace. Activez de nouveau le même bouton pour arrêter la lecture. Si vous relancez la lecture, l’enregistrement reprend depuis le début. Le lancement d’une autre section arrête l’enregistrement en cours.",
         },
         {
+          id: "faq-mobile",
           question: "Puis-je utiliser ce site sur mon téléphone ?",
           answer:
             "Oui. La mise en page est adaptative, de sorte que les cartes, les boutons et le texte s'ajustent aux petits écrans.",
@@ -1117,47 +1313,77 @@ II. Alternative Eco-Friendly Methods
     ecosystem: {
       badge: "BIODIVERSITÉ ET HABITATS",
       title: "Écosystème",
-      intro:
-        "Ce site de conservation boisé abrite un écosystème diversifié et dynamique, débordant de vie et de beauté naturelle. Nos forêts se caractérisent par une riche variété de flore et de faune, chacune jouant un rôle essentiel dans le maintien de l'équilibre écologique.",
+      lakeAlt: "Des collines boisées et des nuages se reflètent dans l’eau calme d’un lac",
+      intro: "Ce site de conservation du boisé abrite un écosystème riche et vivant, rempli de vie et de beauté naturelle. Nos boisés comptent une grande variété de plantes et d'animaux, et chacun joue un rôle important pour garder l'équilibre de la nature.",
       heronTitle: "Grand héron",
-      heronText:
-        "Les hérons sont des oiseaux échassiers reconnus pour leurs longues pattes et leur long cou, souvent observés près des plans d'eau.",
+      heronText: "Les hérons sont des oiseaux échassiers qui ont de longues pattes et un long cou. On les voit souvent près de l'eau.",
       deerTitle: "Cerf de Virginie",
-      deerText:
-        "Les cerfs sont de gracieux herbivores que l'on retrouve fréquemment dans les forêts et les prairies.",
+      deerText: "Les cerfs sont des herbivores gracieux. On les trouve souvent dans les forêts et les prairies.",
       coyoteTitle: "Coyote de l'Est",
-      coyoteText:
-        "Le coyote est un prédateur opportuniste très adaptable, jouant un rôle clé dans le maintien de l'équilibre des écosystèmes locaux en régulant les populations de petits mammifères.",
+      coyoteText: "Le coyote est un prédateur très adaptable. Il aide à garder l'équilibre des écosystèmes de la région en contrôlant le nombre de petits mammifères.",
       keyFeaturesHeading: "Caractéristiques clés de notre écosystème :",
       features: [
         {
+          id: "birch",
           label: "Bouleaux jaunes :",
-          text: "Ces arbres majestueux sont l'emblème de notre boisé, offrant habitat et nourriture à de nombreuses espèces. Leur écorce jaune distinctive et leur port gracieux en font un élément remarquable.",
+          text: "Ces arbres majestueux sont un symbole de notre boisé. Ils offrent un abri et de la nourriture à de nombreuses espèces. Leur écorce jaune et leur belle forme les font remarquer.",
         },
         {
+          id: "wetlands",
           label: "Milieux humides :",
-          text: "Nos milieux humides sont essentiels à la purification de l'eau, à la prévention des inondations et à l'hébergement d'une faune variée. Ils constituent un refuge pour les oiseaux, les amphibiens et les plantes aquatiques.",
+          text: "Nos milieux humides sont importants pour nettoyer l'eau, limiter les inondations et abriter toutes sortes d'animaux. Ce sont des refuges pour les oiseaux, les amphibiens et les plantes aquatiques.",
         },
         {
-          label: "Artefacts historiques :",
-          text: "Dispersés à travers le boisé, des vestiges du passé témoignent de la façon dont les habitants vivaient autrefois dans cette région.",
+          id: "artifacts",
+          label: "Objets historiques :",
+          text: "Dans le boisé, on trouve des traces du passé. Elles nous montrent comment les gens vivaient il y a très longtemps.",
         },
       ],
+      detailImageAlts: {
+        fungi: "Des champignons orangés aux lamelles visibles poussent sur un tronc en décomposition",
+        heron: "Un grand héron dans une eau peu profonde",
+        deer: "Un cerf de Virginie au milieu du feuillage",
+        coyote: "Un coyote debout parmi les herbes",
+        flora: "Des fougères au soleil sous les arbres du boisé",
+        fauna: "Un cerf de Virginie au milieu du feuillage",
+      },
+      details: {
+        heron: [
+          "Grâce à ses longues pattes, le grand héron peut marcher dans les eaux peu profondes au bord des étangs, des marais et du littoral. Il reste souvent immobile ou avance lentement en guettant ses proies.",
+          "Son long cou et son bec pointu lui permettent de saisir rapidement des poissons. Il mange aussi d’autres animaux, dont des amphibiens et des insectes. En vol, on le reconnaît à son cou replié et à ses longues pattes tendues vers l’arrière.",
+        ],
+        coyote: [
+          "Le coyote de l’Est est un prédateur opportuniste qui s’adapte facilement. Son alimentation varie selon ce qu’il trouve. Il peut manger de petits mammifères comme des campagnols et des lièvres d’Amérique, ainsi que des fruits et des charognes.",
+          "En chassant les petits mammifères, il peut avoir un effet sur leurs populations. Le coyote de l’Est est souvent plus actif la nuit et évite généralement les gens.",
+        ],
+        flora: [
+          "Les plantes du boisé poussent à différentes hauteurs. Les bouleaux jaunes peuvent atteindre la canopée. Plus bas poussent des fleurs sauvages et des fougères. La quantité de lumière qui atteint le sol dépend du couvert forestier et influence les plantes qui s’y installent.",
+          "Le bouleau jaune fournit un abri et de la nourriture. Des oiseaux comme les mésanges mangent ses graines, et le cerf de Virginie broute les jeunes arbres. Son écorce jaune bronze, qui se détache en fines lamelles, aide à le reconnaître.",
+        ],
+        fauna: [
+          "On peut trouver dans les boisés des cerfs de Virginie, des renards roux et de nombreuses espèces d’oiseaux. Les cerfs broutent souvent en lisière, où les espaces ouverts rejoignent l’abri des arbres.",
+          "Les animaux utilisent différentes parties du boisé. Les cavités des arbres peuvent abriter des oiseaux, tandis que les renards chassent notamment de petits mammifères. La nourriture et les abris influencent les endroits qu’ils fréquentent.",
+        ],
+        fungi: [
+          "Certains champignons du boisé décomposent le bois mort et les feuilles tombées au sol. Cette décomposition rend des éléments nutritifs accessibles à d’autres organismes de la forêt.",
+          "D’autres champignons s’associent aux racines des plantes. On appelle ces associations des mycorhizes. Ces champignons peuvent aider les plantes à absorber l’eau et les éléments nutritifs du sol. En retour, les plantes leur fournissent des sucres.",
+        ],
+      },
       pillars: [
         {
           id: "flora",
           title: "Flore",
-          text: "Nos forêts sont ornées d'une grande variété d'espèces végétales, notamment d'imposants bouleaux jaunes, de délicates fleurs sauvages et de luxuriantes fougères.",
+          text: "Nos boisés sont ornés de nombreuses espèces de plantes, dont de grands bouleaux jaunes, de délicates fleurs sauvages et de belles fougères.",
         },
         {
           id: "fauna",
           title: "Faune",
-          text: "Parmi la faune, vous pourrez observer des cerfs gracieux, des renards joueurs et une multitude d'espèces d'oiseaux qui enrichissent cet écosystème vibrant.",
+          text: "Parmi les animaux, on peut voir des cerfs gracieux, des renards joueurs et une foule d'espèces d'oiseaux. Tous contribuent à la vie de l'écosystème.",
         },
         {
           id: "fungi",
           title: "Champignons",
-          text: "Les champignons forestiers jouent un rôle vital dans l'écosystème en décomposant la matière organique et en formant des relations symbiotiques avec les arbres et les plantes.",
+          text: "Les champignons du boisé sont très utiles. Ils transforment la matière morte et s'associent aux arbres et aux plantes pour s'entraider.",
         },
       ],
     },
@@ -1169,22 +1395,29 @@ II. Alternative Eco-Friendly Methods
         "Explorez des moments capturés le long des sentiers, sous la canopée et près des eaux côtières du boisé de la baie St. Margaret.",
       captions: [
         {
-          title: "Canopée ancienne",
-          subtitle: "Lumière filtrant à travers les bouleaux et les épinettes côtières",
+          title: "Boisé en automne",
+          subtitle: "Des arbres élancés au-dessus d’un tapis de feuilles mortes",
+          alt: "Des troncs élancés, un feuillage doré et un sol couvert de feuilles mortes",
         },
         {
-          title: "Ruisseaux forestiers",
-          subtitle: "Habitats d'eau douce soutenant les amphibiens et les oiseaux locaux",
+          title: "Rive rocheuse",
+          subtitle: "Un ciel gris au-dessus d’une eau tranquille",
+          alt: "Des rochers plats au bord d’une eau calme sous un ciel gris",
         },
         {
-          title: "Renouveau saisonnier",
-          subtitle: "Flore indigène s'épanouissant le long des sentiers protégés",
+          title: "Sentier boisé",
+          subtitle: "Des racines apparentes traversent un sentier étroit",
+          alt: "Des racines traversent un sentier étroit entre de grands arbres",
         },
         {
-          title: "Intendance communautaire",
-          subtitle: "Préserver le patrimoine naturel pour les générations futures",
+          title: "Fourré de conifères",
+          subtitle: "Des branches vertes au-dessus du bois mort",
+          alt: "Un enchevêtrement de branches de conifères et de bois mort",
         },
       ],
+      featuredPhotoNote: "Les lieux où les photos vedettes ont été prises restent à confirmer.",
+      uploadedImageAlt: "Image téléversée {n}",
+      imageUnavailable: "Cette photo est indisponible.",
       addImageTitle: "Ajouter votre propre image",
       addImageSubtitle: "Les images téléversées sont conservées sur le serveur.",
       uploadingBtn: "Téléversement…",
@@ -1197,46 +1430,44 @@ II. Alternative Eco-Friendly Methods
       badge: "MÉMOIRE DURABLE",
       pageTitle: "Inhumation naturelle",
       headerAlt:
-        "Un tertre funéraire recouvert de fleurs sauvages et de mousse dans une clairière forestière",
+        "Un monticule bas couvert de fleurs et de végétation entre les arbres d’un boisé",
       descriptionHeading: "Description de l'inhumation naturelle",
-      descriptionBody:
-        "L'inhumation naturelle est une alternative écologique aux méthodes funéraires conventionnelles qui met l'accent sur la conservation des ressources naturelles et la réduction de l'impact environnemental. Cette pratique consiste à inhumer le corps dans un cercueil biodégradable, un linceul ou directement dans la terre, sans fluides d'embaumement ni matériaux non biodégradables.",
+      descriptionBody: "L'inhumation naturelle est une façon respectueuse de la nature de mettre un défunt en terre. Elle protège les ressources naturelles et réduit l'effet sur l'environnement. Le corps est déposé dans un cercueil biodégradable, dans un linceul ou directement dans le sol, sans produit d'embaumement ni matériau qui ne se décompose pas.",
+      scopeNote: "Cette section présente des pratiques générales. Les services et les options offerts à la baie St. Margaret restent à confirmer.",
       learnMoreBtn: "En savoir plus",
       closeBtn: "Fermer",
       footerText: "© 2025 Conservation boisée. Tous droits réservés.",
       cards: {
         types: {
           title: "Types d'inhumation",
-          short: "Cercueils biodégradables, linceuls et options d'inhumation naturelle",
-          tts: "Les types d'inhumation comprennent les cercueils biodégradables fabriqués à partir de matériaux naturels comme le bois ou le bambou, les linceuls en fibres naturelles et l'inhumation directe en pleine terre.",
+          short: "Cercueils biodégradables, linceuls et autres choix d'inhumation naturelle.",
+          imageAlt: "Un cercueil en bois simple posé dans l’herbe",
           modalTitle: "Types d'inhumation naturelle",
-          modalDescription: `L'inhumation naturelle (ou écologique) privilégie des façons durables de rendre le corps à la terre.
-
-I. Sites d'inhumation naturelle traditionnels
-1. Cimetières de conservation - Norme la plus élevée, la terre est protégée à perpétuité.
-2. Cimetières naturels - Habitats boisés ou prés gérés de façon écologique.
-3. Cimetières hybrides - Cimetières conventionnels comportant une section naturelle.
-
-II. Méthodes écologiques alternatives
-1. Réduction organique naturelle (compostage humain)
-2. Hydrolyse alcaline (aquamation)
-3. Capsules d'arbre funéraires`,
+          paragraphs: [
+            "L'inhumation naturelle (ou inhumation verte) cherche des façons de remettre un corps à la terre qui respectent l'environnement.",
+            "Première partie : Sites d'inhumation naturelle traditionnels.\nUn : Terrains de conservation - Le plus haut niveau de protection, la terre est protégée pour toujours.\nDeux : Terrains d'inhumation naturelle - Milieux de boisés ou de prés bien entretenus.\nTrois : Cimetières hybrides - Cimetières habituels qui ont une section d'inhumation naturelle.",
+            "Deuxième partie : Autres méthodes respectueuses de la nature.\nUn : Réduction organique naturelle (compostage humain).\nDeux : Hydrolyse alcaline (crémation par l'eau).\nTrois : Inhumation dans une capsule d'arbre (idée à l'étude).",
+          ],
         },
         markers: {
-          title: "🌿 Repères funéraires",
-          short: "Repères naturels comme des arbres, des pierres ou des plantes",
-          tts: "Les repères funéraires dans les inhumations naturelles utilisent des options respectueuses de l'environnement comme des arbres indigènes, des arbustes, des pierres naturelles, des poteaux de bois ou des coordonnées GPS.",
-          modalTitle: "Repères funéraires",
-          modalDescription:
-            "Les repères physiques vont du traditionnel à l'écologique. Dans les sites d'inhumation naturelle stricts, on privilégie une pierre des champs naturelle ou un repère vivant, tel qu'un arbre ou un arbuste indigène, afin que le mémorial s'intègre harmonieusement au paysage.",
+          title: "Marqueurs de sépulture",
+          short: "Des marqueurs naturels comme des arbres, des pierres ou des plantes.",
+          imageAlt: "Un marqueur en forme de cœur dans une clairière herbeuse",
+          modalTitle: "Marqueurs de sépulture",
+          paragraphs: [
+            "Marqueurs de sépulture traditionnels et naturels.\nLes marqueurs vont des plus traditionnels aux plus respectueux de l'environnement.",
+            "Les pierres tombales debout sont courantes dans les cimetières habituels, mais on les évite en général dans un cadre naturel. Les marqueurs plats (plaques posées au ras du sol) servent souvent dans les cimetières hybrides pour identifier simplement une tombe.",
+            "Dans les terrains d'inhumation naturelle stricts, on préfère une pierre naturelle ou un marqueur vivant, comme un arbre ou un arbuste de la région. Ainsi, le souvenir se fond dans le paysage naturel et l'appuie.",
+          ],
         },
         locations: {
-          title: "📍 Lieux d'inhumation",
-          short: "Sites d'inhumation naturelle et aires de conservation",
-          tts: "Les inhumations naturelles ont lieu dans des cimetières naturels désignés, des aires de conservation, des boisés ou des prairies dédiés à la préservation des habitats.",
-          modalTitle: "Lieux d'inhumation",
-          modalDescription:
-            "Les inhumations naturelles se déroulent dans des sites d'inhumation naturelle, des aires de conservation, des forêts, des prairies ou des cimetières écologiques.",
+          title: "Lieux de sépulture",
+          short: "Terrains d'inhumation naturelle et aires de conservation.",
+          imageAlt: "Un GPS portatif posé au sol",
+          modalTitle: "Lieux de sépulture",
+          paragraphs: [
+            "Les inhumations naturelles ont lieu dans des terrains d'inhumation naturelle, des aires de conservation, des boisés, des prés ou des cimetières verts.",
+          ],
         },
       },
     },

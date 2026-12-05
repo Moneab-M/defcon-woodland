@@ -64,6 +64,11 @@ const fr = {
       stop: "Arrêter la description de l'image",
       unavailable: "La description audio de cette image n'est pas encore prête.",
     },
+    sectionAudio: {
+      play: "Écouter cette section",
+      stop: "Arrêter la lecture",
+      unavailable: "L'enregistrement audio de cette section n'est pas encore prêt.",
+    },
     theme: {
       toggleLabel: "Passer du mode clair au mode sombre",
       title: "Clair/Sombre",
@@ -291,7 +296,7 @@ const fr = {
       },
       readAloud: {
         question: "Comment fonctionne la lecture à voix haute?",
-        answer: "Le bouton de lecture à voix haute utilise la synthèse vocale du navigateur pour dire le texte à voix haute. Tu peux mettre en pause ou reprendre avec la barre d'espace.",
+        answer: "Sur cette page, utilisez les boutons avec une icône de haut-parleur pour écouter une narration préenregistrée. Cliquez ou touchez un bouton, ou placez-y le focus et appuyez sur Entrée ou sur la barre d’espace. Activez de nouveau le même bouton pour arrêter la lecture. Si vous relancez la lecture, l’enregistrement reprend depuis le début. Le lancement d’une autre section arrête l’enregistrement en cours.",
       },
       phone: {
         question: "Puis-je utiliser ce site sur mon téléphone?",

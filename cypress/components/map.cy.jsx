@@ -1,6 +1,7 @@
 import React from "react";
 import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import MapView from "../../src/pages/MapView.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 
@@ -9,7 +10,7 @@ describe("Map Page Component", () => {
     mount(
       <MemoryRouter>
         <LanguageProvider>
-          <MapView />
+          <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
         </LanguageProvider>
       </MemoryRouter>
     );
@@ -19,7 +20,7 @@ describe("Map Page Component", () => {
     mount(
       <MemoryRouter>
         <LanguageProvider>
-          <MapView />
+          <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
         </LanguageProvider>
       </MemoryRouter>
     );

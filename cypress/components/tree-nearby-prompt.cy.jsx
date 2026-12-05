@@ -10,6 +10,7 @@
 import React from "react";
 import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import MapView from "../../src/pages/MapView.jsx";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
 
@@ -26,7 +27,7 @@ function mountMap(lat, lng) {
     <MemoryRouter>
       <LanguageProvider>
         <FrenchButton />
-        <MapView />
+        <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
       </LanguageProvider>
     </MemoryRouter>
   ).then(() => {
@@ -79,8 +80,8 @@ describe("Tree nearby prompt (SCRUM-59)", () => {
 
   it("shows nothing at an in-range point that is not a Talking Tree", () => {
     mountMap(44.626556, -63.923382);
-    cy.contains("button", "Show where I am").click();
-    cy.contains("Play Audio").should("exist");
+    cy.contains("button", "YOU ARE HERE").click();
+    cy.get('[data-cy="map-poi-narration"]').should("have.attr", "aria-label", "Play Audio — Trailhead (0.0 m)");
     cy.get("[data-cy=tree-nearby-prompt]").should("not.exist");
   });
 });

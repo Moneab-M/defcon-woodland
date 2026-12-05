@@ -1,152 +1,150 @@
 /**
- * @file PrerecordedAudioContext.jsx
- * @description The one Prerecorded Audio Player for the whole website. It plays a
- * prerecorded MP3 and makes sure only one recording plays at a time. Used by the
- * Image Audio Button now, and reusable for Section Text audio.
- *
- * Author: Moneab Milad (DEFCON)
+ * Shared playback for section, image and tree narration.
  * Jira: SCRUM-9 | SRS: [ID 103], [ID 307]
- *
- * COTS (Commercial Off-The-Shelf Software):
- * - React Context: https://react.dev/reference/react/createContext
- * - HTMLAudioElement: https://developer.mozilla.org/docs/Web/API/HTMLAudioElement
- *
- * API: const { playingId, unavailableId, currentTime, toggle, stop } = usePrerecordedAudio();
- * - currentTime:   seconds played so far in the current recording (0 when nothing
- *                  plays), updated on the audio element's "timeupdate" event. Used
- *                  for captions (SCRUM-57).
- * - playingId:     id of the recording playing now, or null.
- * - unavailableId: id of the last recording that failed to load or play, or null
- *                  (cleared on the next toggle).
- * - toggle(id, src, { onUnavailable }): if `id` is playing, stop it; otherwise stop
- *                  whatever is playing and play `src` for `id`. The optional third
- *                  argument may hold an onUnavailable callback, called if it fails.
- *                  If `src` is empty nothing plays and `id` is marked unavailable.
- * - stop():        stop whatever is playing.
- * Use an id that names the kind of audio, e.g. "image:about" or "section:about".
- *
- * Notes:
- * - Nothing auto-plays: playback starts only when toggle() is called.
- * - Playback stops when the provider unmounts.
  */
-
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useInRouterContext, useLocation } from "react-router-dom";
+import { useLanguage } from "./LanguageContext";
 
 const PrerecordedAudioContext = createContext(null);
+export const NARRATION_AMBIENT_MULTIPLIER = 0.2;
 
-/**
- * Purpose: Provide the shared Prerecorded Audio Player to every component inside it.
- *
- * Parameters:
- * - children: the components to wrap (the whole App)
- *
- * Pseudo-code:
- * 1. Keep one Audio element and the id of what is playing.
- * 2. toggle(): stop the current recording, then play the new one unless it was the same id.
- * 3. On "ended" go back to not playing; on an error also mark the id unavailable.
- */
+function StopOnNavigation({ stop }) {
+  const location = useLocation();
+  useLayoutEffect(() => () => stop(), [location, stop]);
+  return null;
+}
+
 export function PrerecordedAudioProvider({ children }) {
-  const audioRef = useRef(null);
-  const playingIdRef = useRef(null);
-  const tokenRef = useRef(0); // changes on every toggle/stop so late events from an older play are ignored
-  const [playingId, setPlayingIdState] = useState(null);
+  const { language, speechLang } = useLanguage();
+  const inRouter = useInRouterContext();
+  const active = useRef(null);
+  const [activeId, setActiveId] = useState(null);
+  const [playingId, setPlayingId] = useState(null);
   const [unavailableId, setUnavailableId] = useState(null);
   const [currentTime, setCurrentTime] = useState(0);
 
-  // Keep the ref and the state in step
-  const setPlayingId = useCallback((id) => {
-    playingIdRef.current = id;
-    setPlayingIdState(id);
+  // Scoped cleanup lets dialogs and changing content release only their own audio.
+  const stop = useCallback((id) => {
+    const attempt = active.current;
+    if (attempt && (id === undefined || attempt.id === id)) {
+      active.current = null;
+      attempt.release?.();
+      setActiveId(null);
+      setPlayingId(null);
+      setCurrentTime(0);
+    }
+    setUnavailableId((previous) => (id === undefined || previous === id ? null : previous));
   }, []);
 
-  // Stop whatever is playing
-  const stop = useCallback(() => {
-    tokenRef.current += 1;
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.onended = null;
-      audio.onerror = null;
-      audio.ontimeupdate = null;
+  const start = useCallback((id, play, { onUnavailable, restart = false } = {}) => {
+    const sameAttempt = active.current?.id === id;
+    stop();
+    if (sameAttempt && !restart) return;
+
+    const markUnavailable = () => {
+      setUnavailableId(id);
+      onUnavailable?.();
+    };
+    if (!play) {
+      markUnavailable();
+      return;
     }
-    setCurrentTime(0);
-    setPlayingId(null);
-  }, [setPlayingId]);
 
-  // Play `src` for `id`, or stop it if `id` is already playing
-  const toggle = useCallback(
-    (id, src, options = {}) => {
-      setUnavailableId(null);
-      if (playingIdRef.current === id) {
-        stop();
-        return;
-      }
-      stop();
-      if (!src) {
-        // No recording for this request: show it as unavailable, play nothing
-        setUnavailableId(id);
-        if (typeof options.onUnavailable === "function") options.onUnavailable();
-        return;
-      }
-      const token = tokenRef.current; // this play's token
-      if (!audioRef.current) audioRef.current = new Audio();
-      const audio = audioRef.current;
+    const attempt = { id };
+    active.current = attempt;
+    setActiveId(id);
+    const started = () => {
+      if (active.current === attempt) setPlayingId(id);
+    };
+    const suspended = () => {
+      if (active.current === attempt) setPlayingId(null);
+    };
+    const finish = (failed) => {
+      if (active.current !== attempt) return;
+      stop(id);
+      if (failed) markUnavailable();
+    };
 
-      // Back to not playing, remembering the failure if there was one
-      const finish = (failed) => {
-        if (tokenRef.current !== token || playingIdRef.current !== id) return; // a newer play or stop took over
-        audio.onended = null;
-        audio.onerror = null;
-        audio.ontimeupdate = null;
-        setCurrentTime(0);
-        setPlayingId(null);
-        if (failed) {
-          setUnavailableId(id);
-          if (typeof options.onUnavailable === "function") options.onUnavailable();
-        }
+    try {
+      play(attempt, started, suspended, finish);
+    } catch {
+      finish(true);
+    }
+  }, [stop]);
+
+  const toggle = useCallback((id, src, options) => {
+    start(id, src ? (attempt, started, suspended, finish) => {
+      // A media element belongs to a single attempt, including across retries.
+      const audio = new Audio();
+      attempt.release = () => {
+        audio.onended = audio.onerror = audio.onplaying = audio.onwaiting = audio.onpause = audio.ontimeupdate = null;
+        audio.pause();
+        audio.removeAttribute?.("src");
+        audio.load?.();
       };
-
       audio.onended = () => finish(false);
       audio.onerror = () => finish(true);
+      audio.onplaying = started;
+      audio.onwaiting = audio.onpause = suspended;
       audio.ontimeupdate = () => {
-        if (tokenRef.current === token) setCurrentTime(audio.currentTime || 0);
+        if (active.current === attempt) setCurrentTime(audio.currentTime || 0);
       };
       audio.src = src;
-      setPlayingId(id);
-      try {
-        const started = audio.play();
-        if (started && typeof started.catch === "function") {
-          started.catch(() => finish(true));
-        }
-      } catch {
-        finish(true);
-      }
-    },
-    [stop, setPlayingId]
-  );
+      audio.play()?.then(started, () => finish(true));
+    } : null, options);
+  }, [start]);
 
-  // Stop playback when the provider goes away
-  useEffect(() => () => stop(), [stop]);
+  // Preserve only the existing Mi'kmaq browser speech. It shares ownership
+  // and cleanup with recordings, but never supplies an EN/FR fallback.
+  const toggleMikmaqSpeech = useCallback((id, text, { rate = 1, pitch = 1, matchVoice = false, restart = false } = {}) => {
+    if (language !== "mic" || !window.speechSynthesis || !text) return;
+    start(id, (attempt, started, suspended, finish) => {
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = speechLang;
+      utterance.rate = rate;
+      utterance.pitch = pitch;
+      if (matchVoice) {
+        const voice = synth.getVoices().find((entry) => entry.lang === speechLang);
+        if (voice) utterance.voice = voice;
+      }
+      attempt.synth = synth;
+      attempt.release = () => {
+        utterance.onstart = utterance.onpause = utterance.onresume = utterance.onend = utterance.onerror = null;
+        synth.cancel();
+      };
+      utterance.onstart = utterance.onresume = started;
+      utterance.onpause = suspended;
+      utterance.onend = utterance.onerror = () => finish(false);
+      if (synth.paused) synth.resume();
+      synth.speak(utterance);
+    }, { restart });
+  }, [language, speechLang, start]);
+
+  const toggleMikmaqPause = useCallback((id) => {
+    const attempt = active.current;
+    if (attempt?.id !== id || !attempt.synth) return false;
+    if (attempt.synth.paused) attempt.synth.resume();
+    else if (attempt.synth.speaking) attempt.synth.pause();
+    return true;
+  }, []);
+
+  useLayoutEffect(() => () => stop(), [language, stop]);
 
   const value = useMemo(
-    () => ({ playingId, unavailableId, currentTime, toggle, stop }),
-    [playingId, unavailableId, currentTime, toggle, stop]
+    () => ({ activeId, playingId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause }),
+    [activeId, playingId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause]
   );
 
   return (
     <PrerecordedAudioContext.Provider value={value}>
+      {inRouter && <StopOnNavigation stop={stop} />}
       {children}
     </PrerecordedAudioContext.Provider>
   );
 }
 
-/**
- * Purpose: Let any component play, stop or check the shared recording.
- *
- * Usage: const { playingId, unavailableId, currentTime, toggle, stop } = usePrerecordedAudio();
- *
- * Returns: { playingId, unavailableId, currentTime, toggle, stop }
- */
 export function usePrerecordedAudio() {
   const context = useContext(PrerecordedAudioContext);
   if (!context) {

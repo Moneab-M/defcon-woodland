@@ -12,7 +12,7 @@
  *   <div role="dialog" aria-modal="true" tabIndex={-1} ref={dialogRef}>...</div>
  */
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -23,19 +23,23 @@ const FOCUSABLE =
  * Parameters:
  * - isOpen: true while the dialog is showing
  * - onClose: function that closes the dialog
+ * - options: native modal mode, opener override and optional initial focus ref
  *
  * Returns: a ref to put on the dialog container (give it tabIndex={-1})
  */
-export default function useDialogFocus(isOpen, onClose) {
+export default function useDialogFocus(isOpen, onClose, { modal, opener, initialFocusRef } = {}) {
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return undefined;
-    const opener = document.activeElement;
     const dialog = dialogRef.current;
-    if (dialog) dialog.focus();
+    if (!dialog) return undefined;
+    const owner = dialog.ownerDocument;
+    const previousFocus = opener || owner.activeElement;
+    if (modal) dialog.showModal();
+    (initialFocusRef?.current || dialog).focus({ preventScroll: true });
 
     // Escape closes; Tab and Shift+Tab wrap around inside the dialog.
     const onKeyDown = (event) => {
@@ -44,35 +48,36 @@ export default function useDialogFocus(isOpen, onClose) {
         onCloseRef.current();
         return;
       }
-      if (event.key !== "Tab" || !dialogRef.current) return;
-      const items = Array.from(dialogRef.current.querySelectorAll(FOCUSABLE));
+      if (event.key !== "Tab") return;
+      const items = Array.from(dialog.querySelectorAll(FOCUSABLE));
       if (items.length === 0) {
         event.preventDefault();
         return;
       }
       const first = items[0];
       const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (event.shiftKey && (active === first || active === dialogRef.current)) {
+      const active = owner.activeElement;
+      if (event.shiftKey && (active === first || !items.includes(active))) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && active === last) {
         event.preventDefault();
         first.focus();
-      } else if (!dialogRef.current.contains(active)) {
+      } else if (!dialog.contains(active)) {
         event.preventDefault();
         first.focus();
       }
     };
-    document.addEventListener("keydown", onKeyDown);
+    owner.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      if (opener && typeof opener.focus === "function" && document.contains(opener)) {
-        opener.focus();
+      owner.removeEventListener("keydown", onKeyDown);
+      if (modal) dialog.close();
+      if (previousFocus?.isConnected && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
       }
     };
-  }, [isOpen]);
+  }, [isOpen, modal, opener, initialFocusRef]);
 
   return dialogRef;
 }

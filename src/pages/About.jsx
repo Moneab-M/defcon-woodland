@@ -10,27 +10,55 @@
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 401]–[ID 410]
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { getSectionAudioId } from "../audio/sectionAudio";
 import { usePageText } from "../context/LanguageContext";
+import { NARRATION_AMBIENT_MULTIPLIER, usePrerecordedAudio } from "../context/PrerecordedAudioContext";
+import { reviewPhotos } from "../content/reviewPhotos";
+import { useText } from "../i18n/useText";
+import DetailDialog from "../Components/DetailDialog";
+import DetailTrigger from "../Components/DetailTrigger";
+import ImageAudioButton from "../Components/ImageAudioButton";
+import NarrationButton from "../Components/NarrationButton";
+import SectionAudioButton from "../Components/SectionAudioButton";
 import usePrefersReducedMotion from "../Components/usePrefersReducedMotion";
 import heroBg from "../assets/Light BG Image.jpg";
+import deerPhoto from "../assets/deer.jpg";
+import woodlandPhoto from "../assets/woodland/image1.jpg";
+import lakePhoto from "../assets/lake.jpg";
+
+const panelReviewImages = {
+  about: import.meta.env.DEV ? woodlandPhoto : undefined,
+  mission: reviewPhotos.mission,
+  vision: import.meta.env.DEV ? lakePhoto : undefined,
+};
+
+const spotlightImages = {
+  "spotlight-red-maple": "/red-maple.jpg",
+  "spotlight-deer": deerPhoto,
+  "spotlight-chickadee": reviewPhotos.chickadee,
+  "spotlight-fern": reviewPhotos.brackenFern,
+};
+
+const ambientVolume = 0.15;
 
 const pillBtn =
   "relative overflow-hidden inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium border transition-colors " +
   "bg-white text-neutral-900 border-black/15 hover:bg-neutral-100 " +
   "dark:bg-[#171a18] dark:text-white dark:border-white/20 dark:hover:bg-white/10 " +
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500";
-
-export default function About() {
-  const { pageText, speechLang } = usePageText("about");
+export default function About({ sectionRecordings }) {
+  const { language, pageText } = usePageText("about");
+  const t = useText();
+  const { activeId, playingId, toggleMikmaqSpeech, toggleMikmaqPause } = usePrerecordedAudio();
+  const effectiveAmbientVolume = ambientVolume * (playingId ? NARRATION_AMBIENT_MULTIPLIER : 1);
   const scrollBehavior = usePrefersReducedMotion() ? "auto" : "smooth";
   const sections = pageText.sections || [];
   const species = pageText.species || [];
   const timeline = pageText.timeline || [];
   const faqs = pageText.faqs || [];
-
-  const [activeId, setActiveId] = useState(null);
-  const speechRef = useRef({ utter: null, speakingFor: null });
+  const hasStoryNarration = language === "en" || language === "fr";
+  const imageAction = (language === "mic" && pageText.imageAudio?.replace(/^🔊 /u, "")) || t("common.imageAudio.play");
 
   const [textSize, setTextSize] = useState("text-base sm:text-lg");
   const [dyslexic, setDyslexic] = useState(false);
@@ -40,7 +68,9 @@ export default function About() {
   const [progress, setProgress] = useState(0);
   const [visibleSection, setVisibleSection] = useState(null);
   const [faqOpenIndex, setFaqOpenIndex] = useState(null);
+  const [spotlight, setSpotlight] = useState(null);
   const [ambientOn, setAmbientOn] = useState(false);
+  const [ambientUnavailable, setAmbientUnavailable] = useState(false);
   const ambientRef = useRef(null);
 
   const increaseText = () => setTextSize("text-lg sm:text-xl");
@@ -73,25 +103,50 @@ export default function About() {
     setTimeout(() => leaf.remove(), 1300);
   };
 
+  const stopAmbient = () => {
+    const audio = ambientRef.current;
+    if (!audio) return;
+    ambientRef.current = null;
+    audio.onerror = null;
+    audio.pause();
+    audio.removeAttribute?.("src");
+    audio.load?.();
+  };
+
   const toggleAmbient = () => {
+    if (ambientRef.current) {
+      stopAmbient();
+      setAmbientOn(false);
+      return;
+    }
+
+    setAmbientUnavailable(false);
     try {
-      if (!ambientRef.current) {
-        const audio = new Audio("/audio/forest-ambient.mp3");
-        audio.loop = true;
-        audio.volume = 0.15;
-        ambientRef.current = audio;
-      }
-      if (!ambientOn) {
-        ambientRef.current.play().catch(() => {});
-        setAmbientOn(true);
-      } else {
-        ambientRef.current.pause();
+      const audio = new Audio("/audio/forest-ambient.mp3");
+      ambientRef.current = audio;
+      audio.loop = true;
+      audio.volume = effectiveAmbientVolume;
+      const failed = () => {
+        if (ambientRef.current !== audio) return;
+        stopAmbient();
         setAmbientOn(false);
-      }
+        setAmbientUnavailable(true);
+      };
+      audio.onerror = failed;
+      Promise.resolve(audio.play()).catch(failed);
+      setAmbientOn(true);
     } catch {
-      // fail silently if audio not available
+      stopAmbient();
+      setAmbientOn(false);
+      setAmbientUnavailable(true);
     }
   };
+
+  useLayoutEffect(() => {
+    if (ambientRef.current) ambientRef.current.volume = effectiveAmbientVolume;
+  }, [effectiveAmbientVolume]);
+
+  useLayoutEffect(() => stopAmbient, []);
 
   const addRipple = (event) => {
     const target = event.currentTarget;
@@ -164,75 +219,22 @@ export default function About() {
     return () => observer.disconnect();
   }, [sections]);
 
-  // Spacebar TTS control
+  // Preserve the Mi'kmaq image description pause/resume shortcut.
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.code !== "Space") return;
-      const synth = window.speechSynthesis;
-      if (!synth || !speechRef.current.utter) return;
-      e.preventDefault();
-
-      if (synth.speaking && !synth.paused) synth.pause();
-      else if (synth.paused) synth.resume();
+    if (language !== "mic" || !activeId?.startsWith("about-image:")) return;
+    const onKey = (event) => {
+      if (event.code !== "Space" || event.target?.closest?.("button")) return;
+      if (toggleMikmaqPause(activeId)) event.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      window.speechSynthesis?.cancel();
-      if (ambientRef.current) {
-        ambientRef.current.pause();
-      }
-    };
-  }, []);
-
-  const speak = (sectionId, text) => {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
-
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = speechLang || "en-CA";
-    utter.rate = 1.0;
-    utter.onend = () => {
-      speechRef.current.utter = null;
-      speechRef.current.speakingFor = null;
-      setActiveId(null);
-    };
-
-    speechRef.current.utter = utter;
-    speechRef.current.speakingFor = sectionId;
-    setActiveId(sectionId);
-
-    synth.speak(utter);
-  };
-
-  const handleRead = (sectionId, text) => {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    if (speechRef.current.speakingFor === sectionId) {
-      if (synth.speaking && !synth.paused) synth.pause();
-      else if (synth.paused) synth.resume();
-      else speak(sectionId, text);
-      return;
-    }
-    speak(sectionId, text);
-  };
-
-  const playImageAudio = async (sec) => {
-    if (sec.audioDescSrc) {
-      const audio = new Audio(sec.audioDescSrc);
-      audio.play().catch(() => speak(`${sec.id}-image`, sec.ttsFallback));
-      return;
-    }
-    speak(`${sec.id}-image`, sec.ttsFallback);
-  };
+  }, [language, activeId, toggleMikmaqPause]);
 
   const toggleFaq = (index) => {
     setFaqOpenIndex((prev) => (prev === index ? null : index));
   };
+
+  const detail = pageText.speciesDetails?.[spotlight?.id];
 
   return (
     <div
@@ -281,6 +283,11 @@ export default function About() {
           <p className="mt-4 text-sm sm:text-base text-neutral-800 max-w-2xl mx-auto leading-relaxed">
             {pageText.heroLead}
           </p>
+          {hasStoryNarration && (
+            <div className="mt-3 text-neutral-900">
+              <SectionAudioButton pageId="about" sectionId="intro" sectionTitle={pageText.pageTitle} recordings={sectionRecordings} tone="light" />
+            </div>
+          )}
         </div>
       </section>
 
@@ -362,101 +369,117 @@ export default function About() {
             <button
               type="button"
               onClick={handleButtonClick(toggleAmbient)}
+              aria-pressed={ambientOn}
               className={pillBtn}
             >
               {ambientOn
                 ? pageText.stopForestSound || "Stop Forest Sound"
                 : pageText.playForestSound || "Play Forest Sound"}
             </button>
+            {ambientUnavailable && <p role="status" className="text-sm">{pageText.forestSoundUnavailable || "The forest sound recording is unavailable."}</p>}
           </div>
 
           {/* MAIN CONTENT CARDS (Rooted Dark Card Grid) */}
           <div className="space-y-6">
-            {sections.map((sec, index) => (
-              <article
-                key={sec.id || index}
-                id={sec.id}
-                className={
-                  "grid grid-cols-1 md:grid-cols-[240px,1fr] gap-6 p-6 sm:p-8 rounded-xl " +
-                  "bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 transition-all " +
-                  (visibleSection === sec.id || activeId === sec.id
-                    ? "border-emerald-700/50 dark:border-emerald-400/50 shadow-lg"
-                    : "hover:border-black/25 dark:hover:border-white/25")
-                }
-              >
-                {/* IMAGE */}
-                <div className="flex flex-col items-start gap-2.5">
-                  <img
-                    src={sec.imgSrc}
-                    alt={sec.imgAlt}
-                    loading="lazy"
-                    className="w-full md:w-[240px] h-[165px] object-cover rounded-lg border border-black/10 dark:border-white/10"
-                  />
-                  <p className="text-xs italic text-neutral-600 dark:text-neutral-400">
-                    {sec.caption}
-                  </p>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-black/5 hover:bg-black/10 text-neutral-950 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white px-3.5 py-1 text-xs transition"
-                    onClick={handleButtonClick(() => playImageAudio(sec))}
-                  >
-                    {pageText.imageAudio || "🔊 Image Audio"}
-                  </button>
-                </div>
-
-                {/* TEXT */}
-                <div className="flex flex-col justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <h2 className="text-xl sm:text-2xl font-normal text-neutral-950 dark:text-white">
-                        {sec.title}
-                      </h2>
-                      <span className="h-[1px] flex-1 bg-black/15 dark:bg-white/15" />
-                    </div>
-
-                    <p
-                      className={
-                        textSize +
-                        " text-neutral-700 dark:text-neutral-300 " +
-                        (relaxedLines ? "leading-relaxed" : "leading-normal")
-                      }
-                    >
-                      {sec.text}
-                    </p>
+            {sections.map((sec, index) => {
+              const reviewImage = hasStoryNarration && panelReviewImages[sec.id];
+              const image = reviewImage || (hasStoryNarration && sec.id === "mission" ? undefined : `/${sec.imgSrc}`);
+              return (
+                <article
+                  key={sec.id || index}
+                  id={sec.id}
+                  className={
+                    "grid grid-cols-1 md:grid-cols-[240px,1fr] gap-6 p-6 sm:p-8 rounded-xl " +
+                    "bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 transition-all " +
+                    (visibleSection === sec.id || playingId === getSectionAudioId("about", sec.id)
+                      ? "border-emerald-700/50 dark:border-emerald-400/50 shadow-lg"
+                      : "hover:border-black/25 dark:hover:border-white/25")
+                  }
+                >
+                  {/* IMAGE */}
+                  <div className="flex flex-col items-start gap-2.5">
+                    {image ? (
+                      <>
+                        <img
+                          src={image}
+                          alt={reviewImage ? sec.reviewImage.alt : sec.imgAlt}
+                          loading="lazy"
+                          className="w-full md:w-[240px] h-[165px] object-cover rounded-lg border border-black/10 dark:border-white/10"
+                        />
+                        <p className="text-xs italic text-neutral-600 dark:text-neutral-400">
+                          {reviewImage ? sec.reviewImage.caption : sec.caption}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-sm">{t("common.detail.imageUnavailable")}</p>
+                    )}
+                    {language === "mic" ? (
+                      <NarrationButton
+                        label={`${imageAction}: ${sec.title}`}
+                        data-cy={`about-image-narration-${sec.id}`}
+                        playing={playingId === `about-image:${sec.id}`}
+                        aria-pressed={activeId === `about-image:${sec.id}`}
+                        className="relative overflow-hidden"
+                        onClick={handleButtonClick(() => toggleMikmaqSpeech(`about-image:${sec.id}`, sec.ttsFallback, { restart: true }))}
+                      />
+                    ) : (
+                      <ImageAudioButton imageId={sec.id} imageTitle={sec.title} localReview={Boolean(reviewImage)} />
+                    )}
                   </div>
 
-                  <div className="flex items-center justify-between pt-2">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span
-                        className={`w-1.5 h-1.5 ${
-                          index === 0 ? "bg-neutral-900 dark:bg-white" : "bg-black/20 dark:bg-white/30"
-                        }`}
-                      />
-                      <span
-                        className={`w-1.5 h-1.5 ${
-                          index === 1 ? "bg-neutral-900 dark:bg-white" : "bg-black/20 dark:bg-white/30"
-                        }`}
-                      />
-                      <span
-                        className={`w-1.5 h-1.5 ${
-                          index === 2 ? "bg-neutral-900 dark:bg-white" : "bg-black/20 dark:bg-white/30"
-                        }`}
-                      />
+                  {/* TEXT */}
+                  <div className="flex flex-col justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-3 mb-3">
+                        <h2 className="text-xl sm:text-2xl font-normal text-neutral-950 dark:text-white">
+                          {sec.title}
+                        </h2>
+                        <span className="h-[1px] flex-1 bg-black/15 dark:bg-white/15" />
+                      </div>
+
+                      <p
+                        data-cy="about-section-text"
+                        className={
+                          textSize +
+                          " text-neutral-700 dark:text-neutral-300 " +
+                          (relaxedLines ? "leading-relaxed" : "leading-normal")
+                        }
+                      >
+                        {sec.text}
+                      </p>
                     </div>
 
-                    <button
-                      type="button"
-                      className="inline-flex items-center gap-2 rounded-full bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-4 py-1.5 text-xs sm:text-sm font-medium transition"
-                      onClick={handleButtonClick(() =>
-                        handleRead(sec.id, sec.text)
-                      )}
-                    >
-                      {pageText.readAloud || "🗣️ Read Aloud"}
-                    </button>
+                    <div className="flex items-center justify-between gap-3 pt-2 text-right">
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        <span
+                          className={`w-1.5 h-1.5 ${
+                            index === 0 ? "bg-neutral-900 dark:bg-white" : "bg-black/20 dark:bg-white/30"
+                          }`}
+                        />
+                        <span
+                          className={`w-1.5 h-1.5 ${
+                            index === 1 ? "bg-neutral-900 dark:bg-white" : "bg-black/20 dark:bg-white/30"
+                          }`}
+                        />
+                        <span
+                          className={`w-1.5 h-1.5 ${
+                            index === 2 ? "bg-neutral-900 dark:bg-white" : "bg-black/20 dark:bg-white/30"
+                          }`}
+                        />
+                      </div>
+
+                      <SectionAudioButton
+                        pageId="about"
+                        sectionId={sec.id}
+                        sectionTitle={sec.title}
+                        recordings={sectionRecordings}
+                        tone="inverse"
+                      />
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -489,9 +512,20 @@ export default function About() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {species.map((sp, i) => (
               <div
-                key={sp.name || i}
+                key={hasStoryNarration ? sp.sectionId : i}
+                data-cy={hasStoryNarration ? `about-story-${sp.sectionId}` : undefined}
                 className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 rounded-xl p-5 text-sm shadow-sm hover:shadow-md transition"
               >
+                {hasStoryNarration && spotlightImages[sp.sectionId] && (
+                  <DetailTrigger
+                    title={sp.name}
+                    data-cy={`detail-open-${sp.sectionId}`}
+                    onClick={(event) => setSpotlight({ id: sp.sectionId, opener: event.currentTarget })}
+                    className="mb-3 block w-full cursor-zoom-in rounded-lg"
+                  >
+                    <img src={spotlightImages[sp.sectionId]} alt={pageText.spotlightImageAlts[sp.sectionId]} loading="lazy" className="h-36 w-full rounded-lg object-cover" />
+                  </DetailTrigger>
+                )}
                 <div className="text-base font-semibold">{sp.name}</div>
                 <div className="text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mt-0.5 mb-2">
                   {sp.type}
@@ -499,6 +533,22 @@ export default function About() {
                 <div className="text-neutral-600 dark:text-neutral-300">
                   {sp.note}
                 </div>
+                {hasStoryNarration && (
+                  <div className="mt-3 flex flex-wrap items-start gap-3">
+                    <SectionAudioButton pageId="about" sectionId={sp.sectionId} sectionTitle={sp.name} recordings={sectionRecordings} tone="inverse" />
+                    {!spotlightImages[sp.sectionId] && (
+                      <DetailTrigger
+                        title={sp.name}
+                        label={`${pageText.learnMore}: ${sp.name}`}
+                        data-cy={`detail-open-${sp.sectionId}`}
+                        onClick={(event) => setSpotlight({ id: sp.sectionId, opener: event.currentTarget })}
+                        className="rounded-full border border-black/15 px-4 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
+                      >
+                        {pageText.learnMore}
+                      </DetailTrigger>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -512,13 +562,24 @@ export default function About() {
           <div className="space-y-4 text-sm">
             {timeline.map((item, i) => (
               <div
-                key={item.year || i}
+                key={hasStoryNarration ? item.sectionId : i}
+                data-cy={hasStoryNarration ? `about-story-${item.sectionId}` : undefined}
                 className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 border-l-4 border-l-emerald-700 dark:border-l-emerald-400 rounded-r-xl p-4"
               >
                 <div className="font-semibold text-base">{item.year}</div>
                 <div className="text-neutral-600 dark:text-neutral-300 mt-1">
                   {item.text}
                 </div>
+                {hasStoryNarration && (
+                  <SectionAudioButton
+                    pageId="about"
+                    sectionId={item.sectionId}
+                    sectionTitle={item.year}
+                    recordings={sectionRecordings}
+                    tone="inverse"
+                    className="mt-3"
+                  />
+                )}
               </div>
             ))}
           </div>
@@ -534,24 +595,27 @@ export default function About() {
               const open = faqOpenIndex === index;
               return (
                 <div
-                  key={index}
+                  key={faq.id || index}
                   className="border border-black/10 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-[#151816]"
                 >
                   <button
                     type="button"
-                    className="w-full text-left px-5 py-3.5 flex justify-between items-center hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition"
+                    aria-expanded={open}
+                    aria-controls={`about-faq-answer-${index}`}
+                    className="w-full text-left px-5 py-3.5 flex justify-between items-center hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition focus-visible:-outline-offset-4"
                     onClick={handleButtonClick(() => toggleFaq(index))}
                   >
                     <span className="font-medium text-sm sm:text-base">
                       {faq.question}
                     </span>
-                    <span className="text-lg">{open ? "−" : "+"}</span>
+                    <span className="text-lg" aria-hidden="true">{open ? "−" : "+"}</span>
                   </button>
-                  {open && (
-                    <div className="px-5 py-3.5 text-sm text-neutral-600 dark:text-neutral-300 border-t border-black/5 dark:border-white/5">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <div id={`about-faq-answer-${index}`} hidden={!open} className="px-5 py-3.5 text-sm text-neutral-600 dark:text-neutral-300 border-t border-black/5 dark:border-white/5">
+                    <p>{faq.answer}</p>
+                    {open && hasStoryNarration && (
+                      <SectionAudioButton pageId="about" sectionId={faq.id} sectionTitle={faq.question} recordings={sectionRecordings} className="mt-3" />
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -580,6 +644,23 @@ export default function About() {
           {pageText.accessibilityStrip}
         </div>
       </div>
+      {detail && (
+        <DetailDialog
+          dialogId="about-species-dialog"
+          opener={spotlight.opener}
+          onClose={() => setSpotlight(null)}
+          closeLabel={t("common.tts.close")}
+          title={detail.title}
+          category={detail.category}
+          image={spotlightImages[spotlight.id]}
+          imageAlt={pageText.spotlightImageAlts[spotlight.id]}
+          imageUnavailable={t("common.detail.imageUnavailable")}
+          paragraphs={detail.paragraphs}
+          narration={(
+            <SectionAudioButton pageId="about" sectionId={`${spotlight.id}-detail`} sectionTitle={detail.title} recordings={sectionRecordings} />
+          )}
+        />
+      )}
     </div>
   );
 }

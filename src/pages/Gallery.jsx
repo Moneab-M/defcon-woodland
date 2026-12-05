@@ -12,37 +12,72 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Gallery.css";
 import { usePageText } from "../context/LanguageContext";
+import SectionAudioButton from "../Components/SectionAudioButton";
 
-import image1 from "../assets/image1.jpg";
-import image2 from "../assets/image2.jpg";
-import image3 from "../assets/image3.jpg";
-import image4 from "../assets/image4.jpg";
+import image1 from "../assets/woodland/image1.jpg";
+import image2 from "../assets/woodland/image2.jpg";
+import image3 from "../assets/woodland/image3.jpg";
+import image4 from "../assets/woodland/image4.jpg";
 
 const SHOWCASE_IMAGES = [image1, image2, image3, image4];
+const CMS_ORIGIN = (import.meta.env.VITE_GALLERY_CMS_ORIGIN || "").replace(/\/+$/, "");
+const GALLERY_IMAGES_URL = `${CMS_ORIGIN}/cms-api/v2/images/?fields=*`;
+
+async function loadGalleryImages() {
+  const { data } = await axios.get(GALLERY_IMAGES_URL);
+  if (!Array.isArray(data?.items)) return [];
+  return data.items.filter((image) => {
+    const tags = image.meta?.tags ?? image.tags;
+    return Array.isArray(tags) && tags.includes("gallery") && tags.includes("allowed");
+  });
+}
+
+function getUploadedImageSrc(image) {
+  const path = image.meta?.download_url;
+  if (typeof path !== "string" || !path.trim()) return null;
+  try {
+    const base = CMS_ORIGIN || window.location.origin;
+    const url = new URL(path, base);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) {
+      return new URL(url.pathname + url.search, base).href;
+    }
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function UploadedImage({ src, alt, unavailable }) {
+  const [failed, setFailed] = useState(false);
+  return src && !failed ? (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="w-full h-52 object-cover rounded-xl transition-all duration-300 transform hover:scale-105"
+    />
+  ) : (
+    <p className="text-sm text-neutral-600 dark:text-neutral-300">{unavailable}</p>
+  );
+}
 
 function Gallery() {
-  const { pageText } = usePageText("gallery");
+  const { pageText, language } = usePageText("gallery");
   const captions = pageText.captions || [];
 
   const [images, setImages] = useState([]);
   const [uploading, setUploading] = useState(false);
 
-  // === Load images from backend ===
   useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8001/cms-api/v2/images/?fields=*")
-      .then((res) => {
-        setImages(
-          res.data?.items?.filter((img) =>
-            ["gallery", "allowed"].every((tag) =>
-              (img.meta?.tags || []).includes(tag)
-            )
-          ) || []
-        );
-      })
-      .catch(() => {
-        // Backend optional in local frontend-only runs
-      });
+    let mounted = true;
+    loadGalleryImages().then((items) => {
+      if (mounted) setImages(items);
+    }).catch(() => {
+      // The built-in gallery remains available when the CMS is offline.
+    });
+    return () => { mounted = false; };
   }, []);
 
   // === Upload to backend ===
@@ -57,15 +92,14 @@ function Gallery() {
       files.forEach((file) => formData.append("file", file));
 
       await axios.post(
-        "http://127.0.0.1:8001/api/upload-gallery-image/",
+        `${CMS_ORIGIN}/api/upload-gallery-image/`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
 
-      const refreshed = await axios.get("/api/media/images");
-      setImages(refreshed.data?.items || []);
+      setImages(await loadGalleryImages());
     } catch (error) {
       console.error("Image upload failed:", error);
     }
@@ -108,6 +142,14 @@ function Gallery() {
           <p className="mt-4 text-sm sm:text-base text-neutral-800 max-w-2xl mx-auto">
             {pageText.subtitle}
           </p>
+          {pageText.featuredPhotoNote && (
+            <p className="mt-2 text-xs text-neutral-700">{pageText.featuredPhotoNote}</p>
+          )}
+          {language !== "mic" && (
+            <div className="mt-3 text-neutral-900">
+              <SectionAudioButton pageId="gallery" sectionId="intro" sectionTitle={pageText.title} tone="light" />
+            </div>
+          )}
         </div>
       </section>
 
@@ -123,7 +165,8 @@ function Gallery() {
               >
                 <img
                   src={src}
-                  alt={cap.title || `Woodland Gallery ${idx + 1}`}
+                  alt={cap.alt || cap.title || ""}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
@@ -179,18 +222,23 @@ function Gallery() {
           </p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {images.map((image, index) => (
-              <div
-                key={index}
-                className="overflow-hidden rounded-2xl shadow-sm bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 p-3"
-              >
-                <img
-                  src={`http://127.0.0.1:8001${image.meta.download_url}`}
-                  alt={`Uploaded ${index}`}
-                  className="w-full h-52 object-cover rounded-xl transition-all duration-300 transform hover:scale-105"
-                />
-              </div>
-            ))}
+            {images.map((image, index) => {
+              const src = getUploadedImageSrc(image);
+              const fallbackAlt = pageText.uploadedImageAlt?.replace("{n}", index + 1) || pageText.uploadedImagesTitle;
+              return (
+                <div
+                  key={image.id ?? index}
+                  className="overflow-hidden rounded-2xl shadow-sm bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 p-3"
+                >
+                  <UploadedImage
+                    key={src}
+                    src={src}
+                    alt={image.alt || fallbackAlt}
+                    unavailable={pageText.imageUnavailable || pageText.noImagesFound}
+                  />
+                </div>
+              );
+            })}
           </div>
         )}
       </section>

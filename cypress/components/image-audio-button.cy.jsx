@@ -67,15 +67,15 @@ describe("Image Audio Button", () => {
     mountButtons();
     cy.get('[data-cy="image-audio-button-one"]')
       .should("have.attr", "aria-pressed", "false")
-      .and("contain.text", "Play image description")
+      .and("have.attr", "aria-label", "Play image description")
       .click()
       .should("have.attr", "aria-pressed", "true")
-      .and("contain.text", "Stop image description");
+      .and("have.attr", "aria-label", "Stop image description");
     cy.window().its("__played").should("deep.equal", ["/audio/one.mp3"]);
     cy.get('[data-cy="image-audio-button-one"]')
       .click()
       .should("have.attr", "aria-pressed", "false")
-      .and("contain.text", "Play image description");
+      .and("have.attr", "aria-label", "Play image description");
     cy.window().its("__paused").should("be.gte", 1);
   });
 
@@ -172,7 +172,7 @@ describe("Image Audio Button", () => {
   it("shows French labels", () => {
     cy.window().then((win) => win.localStorage.setItem("wc_selected_language", "fr"));
     mountButtons();
-    cy.get('[data-cy="image-audio-button-one"]').should("contain.text", "Écouter la description de l'image");
+    cy.get('[data-cy="image-audio-button-one"]').should("have.attr", "aria-label", "Écouter la description de l'image");
   });
 
   // ---------- SCRUM-11: language-aware lookup ----------

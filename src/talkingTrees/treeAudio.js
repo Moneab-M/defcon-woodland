@@ -60,6 +60,11 @@ export function getTreeAudio(treeId, language) {
   const languages = TREE_AUDIO[treeId];
   if (!has(languages, language)) return null;
   const entry = languages[language];
-  if (!entry || entry.recorded !== true) return null;
+  if (!entry) return null;
+  // Provisional recordings are available only in opt-in local-audio development.
+  if (typeof __WOODLAND_LOCAL_SECTION_AUDIO__ !== "undefined" && __WOODLAND_LOCAL_SECTION_AUDIO__ && (language === "en" || language === "fr")) {
+    return { src: `/local-audio/trees/${treeId}_${language}.mp3`, cues: null };
+  }
+  if (entry.recorded !== true) return null;
   return { src: `${TREE_AUDIO_FOLDER}/${treeId}_${language}.mp3`, cues: entry.cues || null };
 }
