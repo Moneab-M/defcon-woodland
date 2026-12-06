@@ -8,6 +8,15 @@
  * Architecture: Page Text & UI View -> Localized Page & Tree Text Lookup -> Multilingual Content Store
  */
 
+import {
+  CHAPTER_START_YEARS, MID_CENTURY_YEAR, RANGE_END, REFERENCE_YEAR, getEcologicalMetrics,
+} from "./woodlandModel";
+
+const earlyCanopy = getEcologicalMetrics(CHAPTER_START_YEARS.early).canopyPct;
+const referenceCanopy = getEcologicalMetrics(REFERENCE_YEAR).canopyPct;
+const midCenturyWater = getEcologicalMetrics(MID_CENTURY_YEAR).waterMillions;
+const finalMetrics = getEcologicalMetrics(RANGE_END);
+
 // [ID 410]: Mi'kmaq St. Margaret's Bay dialect verification flag.
 // Set to true so full Mi'kmaq (L'nui'suti) translations display across all pages;
 // can also be toggled via setMikmaqDialectVerified(false) to demonstrate the [ID 410] gate.
@@ -227,17 +236,25 @@ export const MULTILINGUAL_CONTENT_STORE = {
         subtitle:
           "Scrub across 80 years of woodland restoration (1995–2075) to watch the Acadian forest regenerate and hear the live wind-synced soundscape.",
         yearLabel: "SIMULATION YEAR",
+        timeline: {
+          calendarYear: "Current calendar year",
+          quickSelection: "Jump to a simulation year",
+          chapterYears: "Years in this chapter",
+          chapterTopics: "Chapter topics",
+          modelNote: "Illustrative ecological model. Site data and historical details are pending verification.",
+          waterUnit: "{value}M L",
+        },
         soundOff: "🔊 Listen to Live Forest Wind",
         soundOn: "⏸ Mute Forest Soundscape",
         windLabel: "Bay Wind",
         eras: {
-          past: "1995 • Post-Clearcut Recovery",
-          early: "2010 • Community Trail Care",
-          stewardship: "2015 • Volunteer Stewardship & Birch Recovery",
-          today: "2026 • Active Stewardship Today",
+          past: "Post-Clearcut Recovery",
+          early: "Community Trail Care",
+          stewardship: "Volunteer Stewardship & Birch Recovery",
+          reference: "Active Stewardship",
           livingWoodland: "Living Woodland Stewardship",
-          future: "2050 • Thriving Mixed Canopy",
-          climax: "2075 • Old-Growth Acadian Sanctuary",
+          future: "Thriving Mixed Canopy",
+          climax: "Old-Growth Acadian Sanctuary",
         },
         metrics: {
           co2Label: "Carbon Sequestered",
@@ -245,14 +262,6 @@ export const MULTILINGUAL_CONTENT_STORE = {
           waterLabel: "Groundwater Filtered / Yr",
           speciesLabel: "Returning Wildlife",
         },
-        speciesList: [
-          { year: 1995, name: "Bracken Fern" },
-          { year: 2005, name: "Red Maple" },
-          { year: 2015, name: "Coastal Yellow Birch" },
-          { year: 2022, name: "Black-Capped Chickadee" },
-          { year: 2035, name: "White-Tailed Deer" },
-          { year: 2055, name: "Great Blue Heron" },
-        ],
         autoPlayStart: "▶ Auto-Play 80-Year Story",
         autoPlayStop: "⏸ Pause Timeline",
         chronicleBadge: "THE WOODLAND CHRONICLE",
@@ -268,10 +277,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
         nextChapter: "Next chapter",
         chapters: [
           {
-            startYear: 1995,
-            endYear: 2004,
-            tag: "CHAPTER 1 • INCEPTION (1995–2004)",
+            tag: "CHAPTER • INCEPTION",
             title: "Post-Disturbance & The Pioneer Awakening",
+            speciesName: "Bracken Fern",
             keySpecies: "Bracken Fern (Pteridium aquilinum)",
             summary:
               "At the simulation's inception in 1995, the land is recovering from historical timber clearing. With only 18% canopy cover, direct sunlight bakes the exposed soil and rainwater runs off rapidly.",
@@ -281,23 +289,21 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Neighbours around St. Margaret's Bay begin walking the old logging tracks, recognizing that if this coastal land is protected from development, the native Acadian forest can heal itself.",
           },
           {
-            startYear: 2005,
-            endYear: 2014,
-            tag: "CHAPTER 2 • EARLY RECOVERY (2005–2014)",
+            tag: "CHAPTER • EARLY RECOVERY",
             title: "The First Shade Canopy & Trail Clean-Ups",
+            speciesName: "Red Maple",
             keySpecies: "Acadian Red Maple (Acer rubrum)",
             summary:
-              "Ten years into recovery, hardy young hardwood saplings rise above the fern layer. Canopy cover doubles toward 35%, cooling the forest floor and slowing spring snowmelt.",
+              `Ten years into the simulation, hardy young hardwood saplings rise above the fern layer. The model estimates ${earlyCanopy}% canopy cover in ${CHAPTER_START_YEARS.early}. The growing canopy cools the forest floor and slows spring snowmelt.`,
             ecologicalProcess:
               "Fast-growing Red Maples form the woodland's first true shade canopy. Every autumn, their vibrant red leaves carpet the ground, decomposing into rich forest humus that feeds earthworms, beetles, and beneficial soil microbes.",
             humanConnection:
               "Matches our site's Early 2000s history: local residents organize informal clean-ups, remove old waste from streams, and clear walking paths past the historic farmhouse foundation and stone well.",
           },
           {
-            startYear: 2015,
-            endYear: 2021,
-            tag: "CHAPTER 3 • STEWARDSHIP FORMATION (2015–2021)",
+            tag: "CHAPTER • STEWARDSHIP FORMATION",
             title: "Coastal Yellow Birch & Underground Fungal Networks",
+            speciesName: "Coastal Yellow Birch",
             keySpecies: "Coastal Yellow Birch (Betula alleghaniensis)",
             summary:
               "With moist, shaded soil now established, the flagship tree of St. Margaret's Bay—the Coastal Yellow Birch—takes root across the rewilding zone.",
@@ -307,39 +313,36 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Matches our 2010s milestone: formal volunteer stewardship groups form to plant native saplings, protect wetland buffers, and host outdoor nature education for local families.",
           },
           {
-            startYear: 2022,
-            endYear: 2034,
-            tag: "CHAPTER 4 • TODAY'S LIVING WOODLAND (2022–2034)",
+            tag: "CHAPTER • TODAY'S LIVING WOODLAND",
             title: "4,200+ Trees Protected & Returning Songbirds",
+            speciesName: "Black-Capped Chickadee",
             keySpecies: "Black-Capped Chickadee (Poecile atricapillus)",
             summary:
-              "In our current era (2026), the woodland reaches 64% canopy coverage with over 4,200 trees planted and protected across 75+ restored hectares.",
+              `In the ${REFERENCE_YEAR} simulation, canopy coverage reaches ${referenceCanopy}%.`,
             ecologicalProcess:
               "A multi-layered mixed forest now thrives. Black-Capped Chickadees and songbirds excavate nests in maturing birches, keeping leaf-eating caterpillars in check and dispersing berry seeds throughout the sanctuary.",
             humanConnection:
               "Visitors explore the Labyrinth trail, listen to GPS Talking Trees on the interactive site map, embrace eco-friendly natural burial remembrance, and join weekend stewardship days.",
           },
           {
-            startYear: 2035,
-            endYear: 2054,
-            tag: "CHAPTER 5 • WILDLIFE CORRIDOR (2035–2054)",
+            tag: "CHAPTER • WILDLIFE CORRIDOR",
             title: "Deep Forest Shelter & Connected Habitats",
+            speciesName: "White-Tailed Deer",
             keySpecies: "White-Tailed Deer (Odocoileus virginianus)",
             summary:
               "By mid-century, saplings planted in the 2020s stand 18 metres tall. The rewilding polygon merges seamlessly into the surrounding St. Margaret's Bay watershed.",
             ecologicalProcess:
-              "Dense evergreen stands of Balsam Fir and spruce interlock with Yellow Birch to form winter thermal shelter ('deer yards'). White-Tailed Deer, red foxes, and eastern coyotes travel safely through the connected corridor while deep roots filter over 50 million litres of groundwater annually.",
+              `Dense evergreen stands of Balsam Fir and spruce interlock with Yellow Birch to form winter thermal shelter ('deer yards'). White-Tailed Deer, red foxes, and eastern coyotes travel safely through the connected corridor. In ${MID_CENTURY_YEAR}, the model estimates that the forest filters ${midCenturyWater} million litres of groundwater per year.`,
             humanConnection:
               "The seedlings planted by today's students and volunteers now form a towering living monument, teaching a new generation how patient conservation transforms a landscape.",
           },
           {
-            startYear: 2055,
-            endYear: 2075,
-            tag: "CHAPTER 6 • CLIMAX SANCTUARY (2055–2075)",
+            tag: "CHAPTER • CLIMAX SANCTUARY",
             title: "Old-Growth Acadian Forest & Wetland Harmony",
+            speciesName: "Great Blue Heron",
             keySpecies: "Great Blue Heron (Ardea herodias)",
             summary:
-              "Eighty years after inception, the site reaches a 96% old-growth climax canopy storing over 9,400 tonnes of CO₂ and filtering 84 million litres of clean water every year.",
+              `In the simulated old-growth woodland in ${RANGE_END}, the model estimates ${finalMetrics.canopyPct}% canopy coverage, ${finalMetrics.co2Tonnes.toLocaleString("en-CA")} tonnes of CO₂ sequestered, and ${finalMetrics.waterMillions} million litres of groundwater filtered per year.`,
             ecologicalProcess:
               "Majestic 80-to-100-year-old Yellow Birches and Red Maples create a self-sustaining cathedral canopy. Sensitive indicator species like the Great Blue Heron nest high in the undisturbed crowns overlooking crystal-clear wetlands.",
             humanConnection:
@@ -1001,17 +1004,25 @@ export const MULTILINGUAL_CONTENT_STORE = {
         subtitle:
           "Parcourez 80 ans de restauration forestière (1995–2075) pour observer la régénération de la forêt acadienne et écouter l'ambiance sonore liée au vent.",
         yearLabel: "ANNÉE DE SIMULATION",
+        timeline: {
+          calendarYear: "Année civile en cours",
+          quickSelection: "Aller à une année de simulation",
+          chapterYears: "Années de ce chapitre",
+          chapterTopics: "Sujets du chapitre",
+          modelNote: "Modèle écologique illustratif. Les données du site et les détails historiques restent à vérifier.",
+          waterUnit: "{value} M L",
+        },
         soundOff: "🔊 Écouter le vent de la forêt",
         soundOn: "⏸ Couper l'ambiance sonore",
         windLabel: "Vent côtier",
         eras: {
-          past: "1995 • Régénération initiale",
-          early: "2010 • Entretien communautaire",
-          stewardship: "2015 • Intendance bénévole et bouleaux jaunes",
-          today: "2026 • Intendance active aujourd'hui",
+          past: "Régénération initiale",
+          early: "Entretien communautaire",
+          stewardship: "Intendance bénévole et bouleaux jaunes",
+          reference: "Intendance active",
           livingWoodland: "Intendance forestière active",
-          future: "2050 • Canopée mixte florissante",
-          climax: "2075 • Sanctuaire acadien ancien",
+          future: "Canopée mixte florissante",
+          climax: "Sanctuaire acadien ancien",
         },
         metrics: {
           co2Label: "Carbone séquestré",
@@ -1019,14 +1030,6 @@ export const MULTILINGUAL_CONTENT_STORE = {
           waterLabel: "Eau filtrée / an",
           speciesLabel: "Espèces présentes",
         },
-        speciesList: [
-          { year: 1995, name: "Fougère-aigle" },
-          { year: 2005, name: "Érable rouge" },
-          { year: 2015, name: "Bouleau jaune côtier" },
-          { year: 2022, name: "Mésange à tête noire" },
-          { year: 2035, name: "Cerf de Virginie" },
-          { year: 2055, name: "Grand héron" },
-        ],
         autoPlayStart: "▶ Lecture auto (80 ans)",
         autoPlayStop: "⏸ Pause",
         chronicleBadge: "LA CHRONIQUE FORESTIÈRE",
@@ -1042,10 +1045,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
         nextChapter: "Chapitre suivant",
         chapters: [
           {
-            startYear: 1995,
-            endYear: 2004,
-            tag: "CHAPITRE 1 • ORIGINE (1995–2004)",
+            tag: "CHAPITRE • ORIGINE",
             title: "Après la coupe et l'éveil des plantes pionnières",
+            speciesName: "Fougère-aigle",
             keySpecies: "Fougère-aigle (Pteridium aquilinum)",
             summary:
               "Au début de la simulation en 1995, le terrain se remet d'anciennes coupes forestières. Avec seulement 18 % de canopée, le soleil réchauffe le sol à nu et l'eau de pluie ruisselle rapidement.",
@@ -1055,23 +1057,21 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Les voisins de la baie St. Margaret parcourent les anciens sentiers et réalisent que si ce terrain côtier est protégé, la forêt acadienne indigène peut renaître.",
           },
           {
-            startYear: 2005,
-            endYear: 2014,
-            tag: "CHAPITRE 2 • PREMIÈRE REPRISE (2005–2014)",
+            tag: "CHAPITRE • PREMIÈRE REPRISE",
             title: "La première voûte d'ombre et l'entretien des sentiers",
+            speciesName: "Érable rouge",
             keySpecies: "Érable rouge acadien (Acer rubrum)",
             summary:
-              "Dix ans plus tard, de jeunes feuillus robustes dépassent les fougères. La couverture forestière double vers 35 %, rafraîchissant le sol forestier.",
+              `Dix ans après le début de la simulation, de jeunes feuillus robustes dépassent les fougères. Le modèle estime la couverture forestière à ${earlyCanopy} % en ${CHAPTER_START_YEARS.early}. La canopée grandissante rafraîchit le sol forestier.`,
             ecologicalProcess:
               "Les érables rouges à croissance rapide forment la première voûte d'ombre. Chaque automne, leurs feuilles rouges se décomposent en un humus fertile qui nourrit les micro-organismes du sol.",
             humanConnection:
               "Correspond au début des années 2000 : les résidents locaux organisent des corvées de nettoyage, retirent les déchets des ruisseaux et balisent les sentiers près de l'ancienne fondation de ferme et du puits.",
           },
           {
-            startYear: 2015,
-            endYear: 2021,
-            tag: "CHAPITRE 3 • INTENDANCE ORGANISÉE (2015–2021)",
+            tag: "CHAPITRE • INTENDANCE ORGANISÉE",
             title: "Le bouleau jaune côtier et le réseau mycorhizien",
+            speciesName: "Bouleau jaune côtier",
             keySpecies: "Bouleau jaune côtier (Betula alleghaniensis)",
             summary:
               "Grâce au sol humide et ombragé, l'arbre emblématique de la baie St. Margaret — le bouleau jaune côtier — s'enracine dans la zone de réensauvagement.",
@@ -1081,39 +1081,36 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Correspond aux années 2010 : des groupes de bénévoles officiels se forment pour planter des arbres indigènes, protéger les milieux humides et éduquer les familles.",
           },
           {
-            startYear: 2022,
-            endYear: 2034,
-            tag: "CHAPITRE 4 • LE BOISÉ AUJOURD'HUI (2022–2034)",
+            tag: "CHAPITRE • LE BOISÉ AUJOURD'HUI",
             title: "Plus de 4 200 arbres protégés et le retour des oiseaux chanteurs",
+            speciesName: "Mésange à tête noire",
             keySpecies: "Mésange à tête noire (Poecile atricapillus)",
             summary:
-              "À notre époque actuelle (2026), le boisé atteint 64 % de canopée avec plus de 4 200 arbres plantés et protégés sur 75+ hectares restaurés.",
+              `Dans la simulation, la couverture forestière atteint ${referenceCanopy} % en ${REFERENCE_YEAR}.`,
             ecologicalProcess:
               "Une forêt mixte diversifiée prospère. Les mésanges à tête noire nichent dans les bouleaux en croissance, régulent les insectes foliaires et dispersent les graines à travers le sanctuaire.",
             humanConnection:
               "Les visiteurs marchent sur le sentier du labyrinthe, écoutent les arbres parlants par GPS, découvrent l'inhumation naturelle écologique et participent aux plantations communautaires.",
           },
           {
-            startYear: 2035,
-            endYear: 2054,
-            tag: "CHAPITRE 5 • CORRIDOR FAUNIQUE (2035–2054)",
+            tag: "CHAPITRE • CORRIDOR FAUNIQUE",
             title: "Refuge forestier profond et habitats connectés",
+            speciesName: "Cerf de Virginie",
             keySpecies: "Cerf de Virginie (Odocoileus virginianus)",
             summary:
               "Au milieu du siècle, les jeunes arbres plantés dans les années 2020 atteignent 18 mètres de haut, reliant le site au bassin versant de la baie St. Margaret.",
             ecologicalProcess:
-              "Les sapins baumiers et les bouleaux jaunes forment un abri thermique hivernal. Les cerfs de Virginie, les renards et les coyotes circulent en sécurité tandis que les racines filtrent plus de 50 millions de litres d'eau souterraine par an.",
+              `Les sapins baumiers et les bouleaux jaunes forment un abri thermique hivernal. Les cerfs de Virginie, les renards et les coyotes circulent en sécurité. En ${MID_CENTURY_YEAR}, le modèle estime que la forêt filtre ${midCenturyWater.toLocaleString("fr-CA")} millions de litres d’eau souterraine par an.`,
             humanConnection:
               "Les arbres plantés par les étudiants et bénévoles d'aujourd'hui forment désormais une cathédrale vivante pour la nouvelle génération d'intendants.",
           },
           {
-            startYear: 2055,
-            endYear: 2075,
-            tag: "CHAPITRE 6 • SANCTUAIRE ANCIEN (2055–2075)",
+            tag: "CHAPITRE • SANCTUAIRE ANCIEN",
             title: "Forêt acadienne ancienne et harmonie des milieux humides",
+            speciesName: "Grand héron",
             keySpecies: "Grand héron (Ardea herodias)",
             summary:
-              "Quatre-vingts ans après le début, le site atteint 96 % de canopée ancienne, séquestrant plus de 9 400 tonnes de CO₂ et filtrant 84 millions de litres d'eau pure chaque année.",
+              `En ${RANGE_END}, le modèle estime que la forêt ancienne simulée atteint ${finalMetrics.canopyPct} % de couverture forestière, séquestre ${finalMetrics.co2Tonnes.toLocaleString("fr-CA")} tonnes de CO₂ et filtre ${finalMetrics.waterMillions} millions de litres d’eau souterraine par an.`,
             ecologicalProcess:
               "De majestueux bouleaux jaunes et érables centenaires forment une canopée autonome. Des espèces indicatrices sensibles comme le grand héron nichent au sommet des grands arbres près des milieux humides.",
             humanConnection:
@@ -1765,13 +1762,13 @@ export const MULTILINGUAL_CONTENT_STORE = {
         soundOn: "⏸ Naqa'tu Nuta'q",
         windLabel: "Awju",
         eras: {
-          past: "1995 • Maqmikew Apji-nikwek",
-          early: "2010 • Mawiomi Awti Ankaptmaqn",
-          stewardship: "2015 • Mawiomi aq Nimnoqn Nikwek",
-          today: "2026 • Kiskuk Netukulimk",
+          past: "Maqmikew Apji-nikwek",
+          early: "Mawiomi Awti Ankaptmaqn",
+          stewardship: "Mawiomi aq Nimnoqn Nikwek",
+          reference: "Kiskuk Netukulimk",
           livingWoodland: "Nipuktuk Netukulimk",
-          future: "2050 • Me'kik Kmu'ji'jk",
-          climax: "2075 • Kji-ni'kmaq Nipuktuk",
+          future: "Me'kik Kmu'ji'jk",
+          climax: "Kji-ni'kmaq Nipuktuk",
         },
         metrics: {
           co2Label: "Carbon Ankaptmuk",
@@ -1779,14 +1776,6 @@ export const MULTILINGUAL_CONTENT_STORE = {
           waterLabel: "Samqwan Pekisit / Yr",
           speciesLabel: "Waisisk aq Kmu'jk",
         },
-        speciesList: [
-          { year: 1995, name: "Msiku" },
-          { year: 2005, name: "Snawey" },
-          { year: 2015, name: "Nimnoqn" },
-          { year: 2022, name: "Kji-kikjip" },
-          { year: 2035, name: "Lentukk" },
-          { year: 2055, name: "Tmkwaliknej" },
-        ],
         autoPlayStart: "▶ Nemi'k 80-Te'sipunqek Agnutaqn",
         autoPlayStop: "⏸ Naqa'tu",
         chronicleBadge: "NIPUKTUK AGNUTAQN",
@@ -1802,10 +1791,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
         nextChapter: "Apje'jk agnutaqn",
         chapters: [
           {
-            startYear: 1995,
-            endYear: 2004,
-            tag: "AGNUTAQN 1 • POQJI-NIKWEK (1995–2004)",
+            tag: "AGNUTAQN • POQJI-NIKWEK",
             title: "Maqmikew Apji-nikwek aq Msiku",
+            speciesName: "Msiku",
             keySpecies: "Msiku (Pteridium aquilinum)",
             summary:
               "1995-iktuk, maqmikew poqji-nikwek. 18% kmu'ji'jk khakon eymk, aq nakuset wasetk epetk maqmikek.",
@@ -1815,10 +1803,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Mawiomi St. Margaret's Bay pemi-ankaptmi'tij awti'l aq tel-tlamsltijik nipuktuk kisi-nikwek.",
           },
           {
-            startYear: 2005,
-            endYear: 2014,
-            tag: "AGNUTAQN 2 • SNAWEY NIKWEK (2005–2014)",
+            tag: "AGNUTAQN • SNAWEY NIKWEK",
             title: "Snawey aq Awti Pekisitu'tij",
+            speciesName: "Snawey",
             keySpecies: "Snawey (Acer rubrum)",
             summary:
               "Newtiska'q te'sipunqek, Snawey kmu'jk nikwekl. 35% khakon iknmuetu'n kmu'ji'jk.",
@@ -1828,10 +1815,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "2000s-iktuk: witapik pekisitu'tij awti'l, samqwan, aq sa'qewe'k wenji'kuom kundew.",
           },
           {
-            startYear: 2015,
-            endYear: 2021,
-            tag: "AGNUTAQN 3 • MAWIOMI (2015–2021)",
+            tag: "AGNUTAQN • MAWIOMI",
             title: "Nimnoqn aq Mti'skw Ktji-ksikn",
+            speciesName: "Nimnoqn",
             keySpecies: "Nimnoqn (Betula alleghaniensis)",
             summary:
               "Kelu'lk maqmikek, Nimnoqn — kji-kmu'j St. Margaret's Bay — ktji-ksikn ika'tu'n.",
@@ -1841,10 +1827,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "2010s-iktuk: mawiomi ika'taq L'nu-kmu'jk, ankaptmi'tij banqwek, aq kekina'mua'tij mijua'ji'jk.",
           },
           {
-            startYear: 2022,
-            endYear: 2034,
-            tag: "AGNUTAQN 4 • KISKUK NIPUKTUK (2022–2034)",
+            tag: "AGNUTAQN • KISKUK NIPUKTUK",
             title: "4,200+ Kmu'jk aq Kji-kikjip",
+            speciesName: "Kji-kikjip",
             keySpecies: "Kji-kikjip (Poecile atricapillus)",
             summary:
               "Kiskuk (2026), nipuktuk eymk 64% khakon, 4,200+ kmu'jk ika'taq aq 75+ maqmikew ankaptmuk.",
@@ -1854,10 +1839,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Mawiomi pemi-ika'tij Labyrinth awtik, nuta'tij kmu'jk awti'l-iktuk, aq kepmite'tmi'tij utqutaqn maqmikek.",
           },
           {
-            startYear: 2035,
-            endYear: 2054,
-            tag: "AGNUTAQN 5 • WAISISK AWTI (2035–2054)",
+            tag: "AGNUTAQN • WAISISK AWTI",
             title: "Me'kik Kmu'ji'jk aq Lentukk",
+            speciesName: "Lentukk",
             keySpecies: "Lentukk (Odocoileus virginianus)",
             summary:
               "2035–2054-iktuk, kmu'jk me'kikl. Nipuktuk mawi-piskwa'q St. Margaret's Bay maqmikek.",
@@ -1867,10 +1851,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
               "Kmu'jk ta'n kiskuk ika'tmk me'kikl wjit knek knijannaq.",
           },
           {
-            startYear: 2055,
-            endYear: 2075,
-            tag: "AGNUTAQN 6 • KJI-NI'KMAQ NIPUKTUK (2055–2075)",
+            tag: "AGNUTAQN • KJI-NI'KMAQ NIPUKTUK",
             title: "Kji-ni'kmaq Mi'kma'ki Nipuktuk aq Tmkwaliknej",
+            speciesName: "Tmkwaliknej",
             keySpecies: "Tmkwaliknej (Ardea herodias)",
             summary:
               "80 te'sipunqek, nipuktuk eymk 96% khakon, ankaptmu'n 9,400 tonnes CO₂ aq 84M litres pekisit samqwan.",

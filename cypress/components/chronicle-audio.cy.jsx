@@ -12,11 +12,14 @@ const chapterTabs = `${chronicle} [role=tablist]`;
 const control = (id) => `[data-section-audio-id="section:chronicle:${id}"]`;
 const years = [1995, 2005, 2015, 2022, 2035, 2055];
 const passages = ["title", "species", "overview", "land", "people"];
+const heldSections = [
+  "chapter-2005-overview", "chapter-2022-overview", "chapter-2035-land", "chapter-2055-overview",
+];
 const available = {
   home: { hero: ["en", "fr"] },
   about: { intro: ["en"] },
   chronicle: {
-    "chapter-2022-overview": ["en", "fr"],
+    "chapter-2022-people": ["en", "fr"],
     "chapter-2022-title": ["en"],
     "chapter-2022-land": ["en"],
   },
@@ -68,15 +71,18 @@ beforeEach(() => {
   cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
 });
 
-it("maps all 62 reserved Chronicle files to independently selectable passages", () => {
+it("maps all Chronicle passages and holds both recordings where the script has changed", () => {
   const sections = ["intro", ...years.flatMap((year) => passages.map((part) => getChronicleSectionId(year, part)))];
   const requested = Object.fromEntries(sections.map((id) => [id, ["en", "fr"]]));
   const files = sections.flatMap((id) => ["en", "fr"].map((language) => {
     expect(getSectionAudioSrc("chronicle", id, language)).to.equal(null);
-    return getSectionAudioSrc("chronicle", id, language, { chronicle: requested });
+    const src = getSectionAudioSrc("chronicle", id, language, { chronicle: requested });
+    if (heldSections.includes(id)) expect(src).to.equal(null);
+    else expect(src).to.equal(`/audio/sections/chronicle_${id}_${language}.mp3`);
+    return src;
   }));
-  expect(new Set(files).size).to.equal(62);
-  expect(files).not.to.include(null);
+  expect(new Set(files.filter(Boolean)).size).to.equal(54);
+  expect(files.filter((file) => file === null)).to.have.length(8);
   expect(getSectionAudioSrc("forest-twin", "intro", "fr", { "forest-twin": { intro: ["fr"] } }))
     .to.equal("/audio/sections/forest-twin_intro_fr.mp3");
 
@@ -107,11 +113,12 @@ it("switches between Home and Chronicle and pauses the timeline when playback re
   cy.clock(0, ["setInterval", "clearInterval"]);
   let resolvePlay;
   cy.then(() => {
-    media.play = ({ src }) => src.endsWith("chapter-2022-overview_en.mp3")
+    media.play = ({ src }) => src.endsWith("chapter-2022-people_en.mp3")
       ? new Promise((resolve) => { resolvePlay = resolve; })
       : Promise.resolve();
   });
   mountPage(Home, available);
+  cy.contains(`${chronicle} [role=tab]`, "In the community").click();
   cy.get(homeHero).click().should("have.attr", "data-narration-state", "playing");
   cy.contains("button", "Auto-Play 80-Year Story").click();
   cy.get(subsection).click().should("have.attr", "data-narration-state", "loading");
@@ -119,7 +126,7 @@ it("switches between Home and Chronicle and pauses the timeline when playback re
   cy.contains("button", "Pause Timeline").should("be.visible");
   cy.then(() => {
     expect(media.instances[0]).to.include({ paused: true, src: "" });
-    expect(media.instances[1].src).to.equal("/audio/sections/chronicle_chapter-2022-overview_en.mp3");
+    expect(media.instances[1].src).to.equal("/audio/sections/chronicle_chapter-2022-people_en.mp3");
     resolvePlay();
   });
   cy.get(subsection).should("have.attr", "data-narration-state", "playing");
@@ -150,6 +157,7 @@ it("releases the correct attempt on tab, same-chapter year, chapter and language
     };
   });
   mountPage(Home, available);
+  cy.contains(`${chronicle} [role=tab]`, "In the community").click();
   cy.get(subsection).click().should("have.attr", "data-narration-state", "loading");
   cy.contains(`${chronicle} [role=tab]`, "On the land").click();
   cy.get(subsection).click().should("have.attr", "data-narration-state", "playing");
@@ -164,7 +172,7 @@ it("releases the correct attempt on tab, same-chapter year, chapter and language
   cy.then(() => expect(media.instances[1]).to.include({ paused: true, src: "" }));
 
   cy.get(control("chapter-2022-title")).click().should("have.attr", "data-narration-state", "playing");
-  cy.contains(`${chronicle} [role=tab]`, "At a glance").click();
+  cy.contains(`${chronicle} [role=tab]`, "In the community").click();
   cy.get(control("chapter-2022-title")).should("have.attr", "data-narration-state", "ready").click();
   cy.contains(`${chronicle} button`, "2035").click();
   cy.then(() => expect(media.instances[3]).to.include({ paused: true, src: "" }));
@@ -174,7 +182,7 @@ it("releases the correct attempt on tab, same-chapter year, chapter and language
   cy.get(subsection).should("have.attr", "data-narration-state", "ready");
   cy.then(() => expect(media.instances[4]).to.include({ paused: true, src: "" }));
   cy.get(subsection).click().should("have.attr", "data-narration-state", "playing");
-  cy.then(() => expect(media.instances[5].src).to.equal("/audio/sections/chronicle_chapter-2022-overview_fr.mp3"));
+  cy.then(() => expect(media.instances[5].src).to.equal("/audio/sections/chronicle_chapter-2022-people_fr.mp3"));
   cy.get("@speak").should("not.have.been.called");
 });
 

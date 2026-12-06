@@ -15,6 +15,7 @@ import { mount } from "cypress/react";
 import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import Home from "../../src/pages/Home.jsx";
 import AccessibilityButton from "../../src/Components/AccessibilityButton.jsx";
+import LivingForestTwin from "../../src/Components/LivingForestTwin.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 
 // Purpose: index of the slide that is currently visible (opacity-100).
@@ -149,6 +150,24 @@ describe("Reduced motion and slideshow pause control", () => {
     cy.readFile("src/index.css").then((css) => {
       expect(css).to.match(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\*,\s*\*::before,\s*\*::after/);
       expect(css).to.include("transition-duration: 0.001ms !important");
+    });
+  });
+
+  it("draws the twin for a newly selected year without scheduling animation in reduced motion", () => {
+    cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
+    cy.window().then((win) => {
+      stubMatchMedia(win, true);
+      cy.spy(win.CanvasRenderingContext2D.prototype, "fillRect").as("paint");
+      cy.spy(win, "requestAnimationFrame").as("frames");
+    });
+    mount(<PrerecordedAudioProvider><LivingForestTwin sectionRecordings={{}} /></PrerecordedAudioProvider>);
+    cy.get("@paint").should("have.been.called");
+    cy.get("@paint").then((paint) => paint.resetHistory());
+    cy.contains('[aria-label="Jump to a simulation year"] button', "2055").click();
+    cy.get('[data-cy="simulation-year"]').should("have.value", "2055");
+    cy.get("@paint").should("have.been.called");
+    cy.get("@frames").should((frames) => {
+      expect(frames.getCalls().some(({ args }) => args[0].name === "render")).to.equal(false);
     });
   });
 });

@@ -6,6 +6,8 @@ The Chronicle has 31 passages and 62 proposed files. The six titles, six key-spe
 
 Each entry gives the shared-player ID and the two filenames planned under `public/audio/sections/`. Use the passage verbatim after client copy and pronunciation approval. The introduction recordings cover the visible subtitle body. Titles cover the visible chapter title. Key-species passages include the common and scientific names shown together on screen. Subsection recordings cover the selected tab's body. The timeline labels, tab labels and telemetry overlays sit outside these recordings.
 
+The [timeline audit](../woodland-timeline-audit.md#proposed-replacement-narration) provides the proposed scripts for the 2005 overview, 2022 overview, 2035 land and 2055 overview. Their entries below preserve the legacy scripts for reference. The player holds these eight English and French files until the replacement recordings are approved.
+
 The passage source is `MULTILINGUAL_CONTENT_STORE.<language>.home.digitalTwin`. Its rendering and passage selection are in [LivingForestTwin.jsx](../../src/Components/LivingForestTwin.jsx). Review the current simulation figures, dates, local history and service references with the client before recording. Formal Canadian French verification remains deferred.
 
 ## Chronicle introduction

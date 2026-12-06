@@ -1,5 +1,5 @@
 describe("Batch 2A with native local audio", () => {
-  it("releases a playing Home MP3 when an unavailable Chronicle passage is requested", () => {
+  it("holds the legacy Chronicle MP3 and keeps an unchanged passage playable", () => {
     cy.viewport(390, 844);
     cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
     cy.visit("/", {
@@ -28,6 +28,17 @@ describe("Batch 2A with native local audio", () => {
       expect(spy.firstCall.thisValue.paused).to.equal(true);
       expect(spy.firstCall.thisValue.getAttribute("src")).to.equal(null);
     });
+    cy.contains('[data-cy="year-chronicle-spotlight"] [role="tab"]', "Dans la communauté").click();
+    cy.get(subsection).click().should("have.attr", "data-narration-state", "playing");
+    cy.get("@nativePlay", { timeout: 10000 }).should((spy) => {
+      expect(spy).to.have.been.calledTwice;
+      const media = spy.secondCall.thisValue;
+      expect(media.currentSrc).to.include("/local-audio/sections/chronicle_chapter-2022-people_fr.mp3");
+      expect(media.currentTime).to.be.greaterThan(0.15);
+    });
+    cy.get('[data-cy="year-chronicle-spotlight"] button[aria-label="2027"]').click();
+    cy.get(subsection).should("have.attr", "data-narration-state", "ready");
+    cy.get("@nativePlay").then((spy) => expect(spy.secondCall.thisValue.paused).to.equal(true));
     cy.get("@speak").should("not.have.been.called");
     cy.document().its("documentElement").should((html) => {
       expect(html.scrollWidth).to.be.at.most(html.clientWidth);

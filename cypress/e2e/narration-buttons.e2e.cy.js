@@ -24,8 +24,8 @@ function checkIconButtons(selector, count) {
 
 describe("Website narration buttons", () => {
   for (const [width, theme, focusColor, textColor] of [
-    [1440, "light", "rgb(37, 99, 235)", "rgb(38, 38, 38)"],
-    [320, "dark", "rgb(147, 197, 253)", "rgb(245, 245, 245)"],
+    [1440, "light", "rgb(37, 99, 235)", "rgb(0, 0, 0)"],
+    [320, "dark", "rgb(147, 197, 253)", "rgb(255, 244, 176)"],
   ]) {
     it(`preserves the selected Chronicle narration at ${width}px in ${theme} mode`, () => {
       cy.viewport(width, 900);
@@ -125,23 +125,29 @@ describe("Website narration buttons", () => {
     cy.get(`main ${narration}`).should("not.exist");
   });
 
-  it("keeps the nearby Map point and distance visible and shows the shared unavailable feedback", () => {
+  it("keeps the nearby Map point visible and shows the shared unavailable feedback", () => {
     cy.viewport(390, 844);
     cy.intercept("https://*.tile.openstreetmap.org/**", { statusCode: 204 });
     cy.visit("/map", {
       onBeforeLoad(win) {
         win.localStorage.setItem("wc_selected_language", "en");
-        cy.stub(win.navigator.geolocation, "getCurrentPosition").callsFake((success) => {
+        cy.stub(win.navigator.geolocation, "watchPosition").callsFake((success) => {
           success({ coords: { latitude: 44.626556, longitude: -63.923382 } });
-        });
+          return 1;
+        }).as("gpsWatch");
+        cy.stub(win.navigator.geolocation, "clearWatch").as("clearGps");
         cy.stub(win.speechSynthesis, "speak").as("speak");
       },
     });
     cy.get(`main ${narration}`).should("not.exist");
     cy.contains("button", "YOU ARE HERE").click({ scrollBehavior: "center" });
     checkIconButtons(`main ${narration}`, 1);
-    cy.contains("main span", "Trailhead (0.0 m)").should("be.visible");
-    cy.get('[data-cy="map-poi-narration"]').should("have.attr", "aria-label", "Play Audio — Trailhead (0.0 m)")
+    cy.get("@gpsWatch").should("have.been.calledOnce");
+    cy.get('[data-cy="map-nearby-info"]')
+      .should("be.visible")
+      .find("h2")
+      .should("have.text", "Trailhead");
+    cy.get('[data-cy="map-poi-narration"]').should("have.attr", "aria-label", "Read aloud: Trailhead")
       .click();
     cy.get('[data-cy="map-poi-narration"]').should("have.attr", "data-narration-state", "unavailable")
       .parent().find("[role=status]").should("have.text", "This section's audio recording is not ready yet.");

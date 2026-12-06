@@ -1,11 +1,21 @@
+import { CHAPTER_START_YEARS, CHRONICLE_CHAPTERS } from "../content/woodlandModel";
+
 export const SECTION_AUDIO_FOLDER = "/audio/sections";
 
-const CHRONICLE_CHAPTERS = [1995, 2005, 2015, 2022, 2035, 2055];
 const CHRONICLE_PASSAGES = ["title", "species", "overview", "land", "people"];
 
 export function getChronicleSectionId(startYear, passage) {
   return `chapter-${startYear}-${passage}`;
 }
+
+// These scripts changed with the model alignment. Re-enable each passage only
+// after its matching recordings are approved. See docs/woodland-timeline-audit.md.
+const CHRONICLE_RECORDINGS_ON_HOLD = new Set([
+  getChronicleSectionId(CHAPTER_START_YEARS.early, "overview"),
+  getChronicleSectionId(CHAPTER_START_YEARS.livingWoodland, "overview"),
+  getChronicleSectionId(CHAPTER_START_YEARS.future, "land"),
+  getChronicleSectionId(CHAPTER_START_YEARS.climax, "overview"),
+]);
 
 const SECTION_IDS = {
   home: [
@@ -35,8 +45,8 @@ const SECTION_IDS = {
   "forest-twin": ["intro"],
   chronicle: [
     "intro",
-    ...CHRONICLE_CHAPTERS.flatMap((year) =>
-      CHRONICLE_PASSAGES.map((passage) => getChronicleSectionId(year, passage))
+    ...CHRONICLE_CHAPTERS.flatMap(({ startYear }) =>
+      CHRONICLE_PASSAGES.map((passage) => getChronicleSectionId(startYear, passage))
     ),
   ],
   map: ["trailhead", "farmhouse", "well", "sittingArea", "yellowBirch"],
@@ -117,9 +127,9 @@ const LOCAL_SECTION_AUDIO = {
   chronicle: {
     intro: BILINGUAL,
     ...Object.fromEntries(
-      CHRONICLE_CHAPTERS.flatMap(year =>
+      CHRONICLE_CHAPTERS.flatMap(({ startYear }) =>
         CHRONICLE_PASSAGES.map(passage => [
-          getChronicleSectionId(year, passage),
+          getChronicleSectionId(startYear, passage),
           BILINGUAL,
         ])
       )
@@ -147,6 +157,7 @@ export function getLocalSectionAudioSrc(pageId, sectionId, language) {
 
 function getRegisteredSrc(pageId, sectionId, language, recordings, folder) {
   if (language !== "en" && language !== "fr") return null;
+  if (pageId === "chronicle" && CHRONICLE_RECORDINGS_ON_HOLD.has(sectionId)) return null;
   if (!Object.hasOwn(SECTION_IDS, pageId) || !SECTION_IDS[pageId].includes(sectionId)) return null;
   if (!Object.hasOwn(recordings, pageId)) return null;
   if (!recordings[pageId][sectionId]?.includes(language)) return null;

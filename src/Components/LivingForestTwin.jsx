@@ -15,14 +15,20 @@
  * 5. Light / dark theme aware (the simulation canvas itself is always a night scene).
  */
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { usePageText } from "../context/LanguageContext";
 import { createForestSoundscape } from "../audio/forestSoundscape";
 import { getChronicleSectionId, getSectionAudioId } from "../audio/sectionAudio";
+import { MULTILINGUAL_CONTENT_STORE } from "../content/multilingualContentStore";
+import {
+  CHRONICLE_CHAPTERS, CO2_MAX, QUICK_SELECTION_YEARS, RANGE_END, RANGE_START,
+  REFERENCE_YEAR, TIMELINE_MILESTONE_YEARS, getEcologicalMetrics, progressFor,
+} from "../content/woodlandModel";
 import { NARRATION_AMBIENT_MULTIPLIER, usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import NarrationButton from "./NarrationButton";
 import SectionAudioButton from "./SectionAudioButton";
+import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
 const twinIntroId = getSectionAudioId("forest-twin", "intro");
 const chronicleIntroId = getSectionAudioId("chronicle", "intro");
@@ -35,7 +41,7 @@ const BASE_TREES = Array.from({ length: 46 }, (_, i) => {
   return {
     id: i,
     x: 0.03 + ((i / 45) * 0.94 + (norm - 0.5) * 0.02),
-    appearYear: 1995 + Math.floor(norm * 72), // Appears between 1995 and 2067
+    appearYear: RANGE_START + Math.floor(norm * 72),
     maxHeight: 55 + (i % 5) * 22 + norm * 35,
     layer: i % 3, // 0 = back mist, 1 = mid forest, 2 = foreground
     isBirch: i % 4 === 0,
@@ -43,103 +49,10 @@ const BASE_TREES = Array.from({ length: 46 }, (_, i) => {
   };
 });
 
-const DEFAULT_CHAPTERS = [
-  {
-    startYear: 1995,
-    endYear: 2004,
-    tag: "CHAPTER 1 • INCEPTION (1995–2004)",
-    title: "Post-Disturbance & The Pioneer Awakening",
-    keySpecies: "Bracken Fern (Pteridium aquilinum)",
-    summary:
-      "At the simulation's inception in 1995, the land is recovering from historical timber clearing. With only 18% canopy cover, direct sunlight bakes the exposed soil and rainwater runs off rapidly.",
-    ecologicalProcess:
-      "Bracken Ferns are the first ecological heroes to colonize the sunny clearings. Their underground rhizomes weave a living net that stops soil erosion, traps moisture, and gathers fallen organic matter—creating the cool, shaded micro-climate that future tree seeds need to germinate.",
-    humanConnection:
-      "Neighbours around St. Margaret's Bay begin walking the old logging tracks, recognizing that if this coastal land is protected from development, the native Acadian forest can heal itself.",
-  },
-  {
-    startYear: 2005,
-    endYear: 2014,
-    tag: "CHAPTER 2 • EARLY RECOVERY (2005–2014)",
-    title: "The First Shade Canopy & Trail Clean-Ups",
-    keySpecies: "Acadian Red Maple (Acer rubrum)",
-    summary:
-      "Ten years into recovery, hardy young hardwood saplings rise above the fern layer. Canopy cover doubles toward 35%, cooling the forest floor and slowing spring snowmelt.",
-    ecologicalProcess:
-      "Fast-growing Red Maples form the woodland's first true shade canopy. Every autumn, their vibrant red leaves carpet the ground, decomposing into rich forest humus that feeds earthworms, beetles, and beneficial soil microbes.",
-    humanConnection:
-      "Matches our site's Early 2000s history: local residents organize informal clean-ups, remove old waste from streams, and clear walking paths past the historic farmhouse foundation and stone well.",
-  },
-  {
-    startYear: 2015,
-    endYear: 2021,
-    tag: "CHAPTER 3 • STEWARDSHIP FORMATION (2015–2021)",
-    title: "Coastal Yellow Birch & Underground Fungal Networks",
-    keySpecies: "Coastal Yellow Birch (Betula alleghaniensis)",
-    summary:
-      "With moist, shaded soil now established, the flagship tree of St. Margaret's Bay—the Coastal Yellow Birch—takes root across the rewilding zone.",
-    ecologicalProcess:
-      "Yellow Birch seedlings sprout on mossy nurse logs. Beneath your feet, mycorrhizal fungi link the roots of birches, maples, and firs into an underground network that shares water and nutrients, causing carbon sequestration to accelerate rapidly.",
-    humanConnection:
-      "Matches our 2010s milestone: formal volunteer stewardship groups form to plant native saplings, protect wetland buffers, and host outdoor nature education for local families.",
-  },
-  {
-    startYear: 2022,
-    endYear: 2034,
-    tag: "CHAPTER 4 • TODAY'S LIVING WOODLAND (2022–2034)",
-    title: "4,200+ Trees Protected & Returning Songbirds",
-    keySpecies: "Black-Capped Chickadee (Poecile atricapillus)",
-    summary:
-      "In our current era (2026), the woodland reaches 64% canopy coverage with over 4,200 trees planted and protected across 75+ restored hectares.",
-    ecologicalProcess:
-      "A multi-layered mixed forest now thrives. Black-Capped Chickadees and songbirds excavate nests in maturing birches, keeping leaf-eating caterpillars in check and dispersing berry seeds throughout the sanctuary.",
-    humanConnection:
-      "Visitors explore the Labyrinth trail, listen to GPS Talking Trees on the interactive site map, embrace eco-friendly natural burial remembrance, and join weekend stewardship days.",
-  },
-  {
-    startYear: 2035,
-    endYear: 2054,
-    tag: "CHAPTER 5 • WILDLIFE CORRIDOR (2035–2054)",
-    title: "Deep Forest Shelter & Connected Habitats",
-    keySpecies: "White-Tailed Deer (Odocoileus virginianus)",
-    summary:
-      "By mid-century, saplings planted in the 2020s stand 18 metres tall. The rewilding polygon merges seamlessly into the surrounding St. Margaret's Bay watershed.",
-    ecologicalProcess:
-      "Dense evergreen stands of Balsam Fir and spruce interlock with Yellow Birch to form winter thermal shelter ('deer yards'). White-Tailed Deer, red foxes, and eastern coyotes travel safely through the connected corridor while deep roots filter over 50 million litres of groundwater annually.",
-    humanConnection:
-      "The seedlings planted by today's students and volunteers now form a towering living monument, teaching a new generation how patient conservation transforms a landscape.",
-  },
-  {
-    startYear: 2055,
-    endYear: 2075,
-    tag: "CHAPTER 6 • CLIMAX SANCTUARY (2055–2075)",
-    title: "Old-Growth Acadian Forest & Wetland Harmony",
-    keySpecies: "Great Blue Heron (Ardea herodias)",
-    summary:
-      "Eighty years after inception, the site reaches a 96% old-growth climax canopy storing over 9,400 tonnes of CO₂ and filtering 84 million litres of clean water every year.",
-    ecologicalProcess:
-      "Majestic 80-to-100-year-old Yellow Birches and Red Maples create a self-sustaining cathedral canopy. Sensitive indicator species like the Great Blue Heron nest high in the undisturbed crowns overlooking crystal-clear wetlands.",
-    humanConnection:
-      "A permanent ecological legacy for St. Margaret's Bay—proving that collective community action can restore nature's balance for generations to come.",
-  },
-];
-
-// Ecological telemetry model (shared by the live metrics and the chronicle snapshots)
-const RANGE_START = 1995;
-const RANGE_END = 2075;
-const progressFor = (y) =>
-  Math.max(0, Math.min(1, (y - RANGE_START) / (RANGE_END - RANGE_START)));
-const canopyFor = (y) => Math.round(18 + Math.pow(progressFor(y), 0.85) * 78);
-const co2For = (y) => Math.round(120 + Math.pow(progressFor(y), 1.55) * 9280);
-
-// "CHAPTER 4 • TODAY'S LIVING WOODLAND (2022–2034)" -> { word: "CHAPTER", era: "TODAY'S LIVING WOODLAND" }
+// The localized tag keeps the heading and era together without repeating years.
 const parseTag = (tag = "") => {
-  const [left, right] = tag.split("•");
-  if (!right) return { word: "", era: tag.replace(/\(.*?\)/g, "").trim() };
-  return {
-    word: left.replace(/\d+/g, "").trim(),
-    era: right.replace(/\(.*?\)/g, "").trim(),
-  };
+  const [word, era] = tag.split("•").map((part) => part.trim());
+  return era ? { word, era } : { word: "", era: word };
 };
 
 const titleCase = (s = "") =>
@@ -147,12 +60,17 @@ const titleCase = (s = "") =>
     .toLowerCase()
     .replace(/(^|[\s'’-])(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
 
+const formatCanopy = (value, language) => `${value}${language === "fr" ? "\u00a0" : ""}%`;
+
 /* -------------------------------------------------------------------------- */
 /*  Woodland Chronicle — interactive chapter rail + tabbed field journal       */
 /* -------------------------------------------------------------------------- */
 function WoodlandChronicle({
   chapters,
+  activeIdx,
   year,
+  telemetry,
+  carbonDisplay,
   onJumpToYear,
   twin,
   metrics,
@@ -162,20 +80,15 @@ function WoodlandChronicle({
   const { activeId, playingId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
   const [tab, setTab] = useState("overview");
 
-  const activeIdx = Math.max(
-    0,
-    chapters.findIndex((c) => year >= c.startYear && year <= c.endYear)
-  );
-  const chapter = chapters[activeIdx] || chapters[chapters.length - 1];
+  const chapter = chapters[activeIdx];
   const { word: chapterWord, era } = parseTag(chapter.tag);
 
   const span = chapter.endYear - chapter.startYear + 1;
   const yearInChapter = Math.min(span, Math.max(1, year - chapter.startYear + 1));
 
-  const canopyStart = canopyFor(chapter.startYear);
-  const canopyEnd = canopyFor(chapter.endYear);
-  const canopyNow = canopyFor(year);
-  const co2Now = co2For(year);
+  const canopyStart = getEcologicalMetrics(chapter.startYear).canopyPct;
+  const canopyEnd = getEcologicalMetrics(chapter.endYear).canopyPct;
+  const { canopyPct, co2Tonnes } = telemetry;
 
   const tabs = [
     {
@@ -215,17 +128,23 @@ function WoodlandChronicle({
   );
 
   const goTo = (idx) => {
-    const next = chapters[Math.max(0, Math.min(chapters.length - 1, idx))];
+    const next = chapters[idx];
     if (next) onJumpToYear(next.startYear);
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      goTo(activeIdx + 1);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      goTo(activeIdx - 1);
+    const chapterByKey = {
+      ArrowRight: Math.min(activeIdx + 1, chapters.length - 1),
+      ArrowLeft: Math.max(activeIdx - 1, 0),
+      Home: 0,
+      End: chapters.length - 1,
+    };
+    if (!Object.hasOwn(chapterByKey, e.key)) return;
+    e.preventDefault();
+    const nextIdx = chapterByKey[e.key];
+    if (nextIdx !== activeIdx) {
+      e.currentTarget.querySelectorAll('[role="tab"]')[nextIdx].focus();
+      goTo(nextIdx);
     }
   };
 
@@ -371,9 +290,9 @@ function WoodlandChronicle({
               <span className="tabular-nums woodland-ink woodland-copy">
                 {year}
               </span>
-              <span>{progressText}</span>
+              <span data-cy="chapter-progress">{progressText}</span>
             </div>
-            <div className="mt-2 flex flex-wrap gap-[3px]" role="group" aria-label={twin.yearLabel || "Year in chapter"}>
+            <div className="mt-2 flex flex-wrap gap-[3px]" role="group" aria-label={twin.timeline?.chapterYears || twin.yearLabel || "Year in chapter"}>
               {Array.from({ length: span }, (_, i) => {
                 const tickYear = chapter.startYear + i;
                 const isExact = i === yearInChapter - 1;
@@ -431,6 +350,7 @@ function WoodlandChronicle({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
+              aria-label={twin.timeline?.chapterTopics}
               className="flex flex-wrap items-center gap-1 bg-black/[0.03] dark:bg-white/[0.05] p-1 rounded-xl border border-black/5 dark:border-white/10 max-w-full overflow-x-auto"
             >
               {tabs.map((t) => (
@@ -476,31 +396,31 @@ function WoodlandChronicle({
 
           {/* Snapshot for the currently selected year within this chapter */}
           <div className="mt-auto pt-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden">
-            <div className="woodland-surface p-5">
+            <div className="woodland-surface p-5" data-cy="chronicle-canopy">
               <div className="woodland-copy woodland-ink ">
                 {metrics.canopyLabel || "Canopy Coverage"} · {year}
               </div>
               <div className="mt-1.5 flex flex-wrap items-baseline gap-2 woodland-ink ">
                 <span className="text-2xl font-normal tabular-nums woodland-ink ">
-                  {canopyNow}%
+                  {formatCanopy(canopyPct, language)}
                 </span>
                 <span className="woodland-copy tabular-nums woodland-ink">
-                  ({canopyStart}%–{canopyEnd}%)
+                  ({formatCanopy(canopyStart, language)}–{formatCanopy(canopyEnd, language)})
                 </span>
               </div>
               <div className="mt-3 h-1 w-full bg-black/[0.06] dark:bg-white/[0.08] relative overflow-hidden rounded-full">
                 <span
                   className="absolute inset-y-0 left-0 woodland-accent-fill transition-all duration-300"
-                  style={{ width: `${canopyNow}%` }}
+                  style={{ width: `${canopyPct}%` }}
                 />
               </div>
             </div>
-            <div className="woodland-surface p-5">
+            <div className="woodland-surface p-5" data-cy="chronicle-carbon">
               <div className="woodland-copy woodland-ink ">
                 {metrics.co2Label || "Carbon Sequestered"} · {year}
               </div>
               <div className="mt-1.5 text-2xl font-normal tabular-nums woodland-ink ">
-                {co2Now.toLocaleString()}
+                {carbonDisplay}
                 <span className="ml-1 woodland-copy woodland-ink ">
                   t CO₂
                 </span>
@@ -508,7 +428,7 @@ function WoodlandChronicle({
               <div className="mt-3 h-1 w-full bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden">
                 <span
                   className="block h-full bg-neutral-950 dark:bg-white transition-all duration-300"
-                  style={{ width: `${Math.round((co2Now / 9400) * 100)}%` }}
+                  style={{ width: `${Math.round((co2Tonnes / CO2_MAX) * 100)}%` }}
                 />
               </div>
             </div>
@@ -523,19 +443,21 @@ export default function LivingForestTwin({ sectionRecordings }) {
   const { pageText, commonText, language } = usePageText("home");
   const { activeId, playingId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
   const ambientMultiplier = playingId ? NARRATION_AMBIENT_MULTIPLIER : 1;
-  const twin = pageText.digitalTwin || {};
+  const twin = pageText.digitalTwin || MULTILINGUAL_CONTENT_STORE.en.home.digitalTwin;
   const twinHeading = twin.heading || "Time-Travel the St. Margaret's Bay Canopy.";
   const metrics = twin.metrics || {};
   const eras = twin.eras || {};
-  const chapters =
-    Array.isArray(twin.chapters) && twin.chapters.length > 0
-      ? twin.chapters
-      : DEFAULT_CHAPTERS;
+  const timeline = twin.timeline || {};
+  const chapters = CHRONICLE_CHAPTERS.map((bounds, index) => ({
+    ...twin.chapters[index],
+    ...bounds,
+  }));
 
-  const [year, setYear] = useState(2026);
+  const [year, setYear] = useState(REFERENCE_YEAR);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [windSpeed, setWindSpeed] = useState(14);
   const [soundOn, setSoundOn] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
   const speakingSubtitle = activeId === twinIntroId;
   const subtitleAction = speakingSubtitle ? commonText.tts?.pause : commonText.tts?.readOutLoud;
 
@@ -547,61 +469,43 @@ export default function LivingForestTwin({ sectionRecordings }) {
 
   const canvasRef = useRef(null);
   const soundscapeRef = useRef(null);
+  const calendarLabelId = useId();
 
-  // Progress ratio 0 (1995) -> 1 (2075)
+  const calendarYear = new Date().getFullYear();
+  const calendarYearOnTimeline = calendarYear >= RANGE_START && calendarYear <= RANGE_END;
   const progress = progressFor(year);
+  const telemetry = getEcologicalMetrics(year);
+  const { co2Tonnes, canopyPct, waterMillions, activeSpeciesCount } = telemetry;
+  const locale = language === "fr" ? "fr-CA" : language === "en" ? "en-CA" : undefined;
+  const carbonDisplay = co2Tonnes.toLocaleString(locale);
+  const waterDisplay = locale
+    ? waterMillions.toLocaleString(locale, { minimumFractionDigits: 1 })
+    : waterMillions.toFixed(1);
 
-  // Ecological telemetry calculations
-  const co2Tonnes = co2For(year);
-  const canopyPct = canopyFor(year);
-  const waterMillions = (4.2 + Math.pow(progress, 1.35) * 79.8).toFixed(1);
-  const activeSpeciesCount = Math.round(6 + progress * 36);
-
-  // Determine the active narrative chapter for the current year
-  const activeChapter =
-    chapters.find((c) => year >= c.startYear && year <= c.endYear) ||
-    chapters[chapters.length - 1];
-
-  const stripEraYear = (label = "") => label.replace(/^\d{4}\s*•\s*/, "").trim();
-
-  const rawEraLabel =
-    year < 2005
-      ? eras.past || "Post-Clearcut Recovery"
-      : year < 2015
-      ? eras.early || "Community Trail Care"
-      : year < 2022
-      ? eras.stewardship || titleCase(parseTag(activeChapter?.tag).era) || "Stewardship Formation"
-      : year <= 2034
-      ? year === 2026
-        ? eras.today || "Active Stewardship Today"
-        : eras.livingWoodland || titleCase(parseTag(activeChapter?.tag).era) || "Today's Living Woodland"
-      : year < 2055
-      ? eras.future || "Thriving Mixed Canopy"
-      : eras.climax || "Old-Growth Acadian Sanctuary";
-
-  const eraDescription = `${year} • ${stripEraYear(rawEraLabel)}`;
+  const activeIdx = chapters.findIndex(({ startYear, endYear }) => year >= startYear && year <= endYear);
+  const activeChapter = chapters[activeIdx];
+  const eraLabel = (year === REFERENCE_YEAR && eras.reference) ||
+    eras[activeChapter.eraKey] || titleCase(parseTag(activeChapter.tag).era);
 
   // Auto-Play 80-Year Timeline Journey
   useEffect(() => {
     if (!isAutoPlaying) return;
     const timer = setInterval(() => {
-      setYear((prev) => {
-        if (prev >= 2075) {
-          setIsAutoPlaying(false);
-          return 2075;
-        }
-        return prev + 1;
-      });
+      setYear((prev) => Math.min(RANGE_END, prev + 1));
     }, 260);
     return () => clearInterval(timer);
   }, [isAutoPlaying]);
+
+  useLayoutEffect(() => {
+    if (year === RANGE_END) setIsAutoPlaying(false);
+  }, [year]);
 
   const handleToggleAutoPlay = () => {
     if (!isAutoPlaying) {
       if (activeId === twinIntroId || activeId === chronicleIntroId || activeId?.startsWith(chapterAudioPrefix)) {
         stop(activeId);
       }
-      if (year >= 2075) setYear(1995);
+      if (year === RANGE_END) setYear(RANGE_START);
     }
     setIsAutoPlaying((prev) => !prev);
   };
@@ -675,7 +579,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
     if (!ctx) return;
 
     let animId;
-    let startTime = performance.now();
+    const startTime = performance.now();
 
     const particles = Array.from({ length: 34 }, (_, i) => ({
       x: (i / 34) * 900,
@@ -833,21 +737,13 @@ export default function LivingForestTwin({ sectionRecordings }) {
       ctx.fillStyle = "#171717";
       ctx.fillRect(0, h * 0.92, w, h * 0.08);
 
-      animId = requestAnimationFrame(render);
+      if (!reducedMotion) animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    if (reducedMotion) render(startTime);
+    else animId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(animId);
-  }, [year, progress, windSpeed]);
-
-  const speciesList = twin.speciesList || [
-    { year: 1995, name: "Bracken Fern" },
-    { year: 2005, name: "Red Maple" },
-    { year: 2015, name: "Coastal Yellow Birch" },
-    { year: 2022, name: "Black-Capped Chickadee" },
-    { year: 2035, name: "White-Tailed Deer" },
-    { year: 2055, name: "Great Blue Heron" },
-  ];
+  }, [year, progress, windSpeed, reducedMotion]);
 
   return (
     <section
@@ -891,6 +787,11 @@ export default function LivingForestTwin({ sectionRecordings }) {
                 {twin.subtitle}
               </p>
             </div>
+            {language !== "mic" && (
+              <p className="mt-3 max-w-2xl woodland-copy woodland-ink woodland-line" data-cy="woodland-model-note">
+                {timeline.modelNote}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -950,89 +851,71 @@ export default function LivingForestTwin({ sectionRecordings }) {
                 {year}
               </span>
               <span className="woodland-copy woodland-ink font-normal">
-                {activeChapter?.title || eraDescription}
+                {activeChapter.title}
               </span>
             </div>
             <div className="woodland-copy woodland-ink mt-0.5">
-              {eraDescription}
+              {year} • {eraLabel}
             </div>
           </div>
 
           {/* Interactive Timeline Scrubber Bar at Bottom of Canvas */}
           <div className="woodland-surface border-t woodland-status p-5 sm:p-6">
-            <div className="flex flex-wrap justify-between gap-2 woodland-copy mb-1.5 select-none">
-              {[
-                { year: 1995, note: "Inception", align: "start" },
-                { year: 2005, note: "", align: "center" },
-                { year: 2015, note: "", align: "center" },
-                { year: 2026, note: "Today", align: "center", isToday: true },
-                { year: 2045, note: "", align: "center" },
-                { year: 2075, note: "Old-Growth", align: "end" },
-              ].map((tick) => {
-                const pct =
-                  (tick.year - RANGE_START) / (RANGE_END - RANGE_START);
-                const thumbPos = `calc(${pct * 100}% + ${(0.5 - pct) * 16}px)`;
-                const isSelected = year === tick.year;
-                return (
-                  <React.Fragment key={tick.year}>
-                    <button
-                      type="button"
-                      onClick={() => jumpToYear(tick.year)}
-                      className={`woodland-action rounded-lg px-2 flex flex-col woodland-line transition cursor-pointer ${
-                        tick.align === "start"
-                          ? "items-start"
-                          : tick.align === "end"
-                          ? "items-end"
-                          : "items-center"
-                      } ${
-                        isSelected
-                          ? "woodland-selected"
-                          : tick.isToday
-                          ? "woodland-ink font-normal woodland-ink"
-                          : "woodland-ink "
+            {calendarYearOnTimeline && (
+              <p className="mb-2 flex flex-wrap items-center gap-2 woodland-copy woodland-ink" id={calendarLabelId}>
+                <span aria-hidden="true" className="size-2 shrink-0 rotate-45 woodland-accent-fill" />
+                {timeline.calendarYear || "Today"} · {calendarYear}
+              </p>
+            )}
+            <div className="woodland-twin-slider">
+              <div aria-hidden="true" className="woodland-twin-slider-marks relative h-8 woodland-ink">
+                {TIMELINE_MILESTONE_YEARS.map((milestoneYear) => (
+                  <span
+                    key={milestoneYear}
+                    data-milestone-year={milestoneYear}
+                    className="absolute bottom-0 h-2 w-px -translate-x-1/2 bg-current"
+                    style={{ left: `${progressFor(milestoneYear) * 100}%` }}
+                  >
+                    <span
+                      className={`absolute bottom-full left-1/2 -translate-x-1/2 tabular-nums ${
+                        milestoneYear === RANGE_START || milestoneYear === RANGE_END ? "" : "hidden sm:block"
                       }`}
                     >
-                      <span className="woodland-copy hidden sm:block">
-                        {tick.note || "\u00A0"}
-                      </span>
-                      <span className="tabular-nums whitespace-nowrap">
-                        {tick.year}
-                      </span>
-                    </button>
-                    <span
-                      aria-hidden="true"
-                      style={{ left: thumbPos, transform: "translateX(-50%)" }}
-                      className={`hidden ${
-                        isSelected
-                          ? "bg-white"
-                          : tick.isToday
-                          ? "woodland-accent-fill"
-                          : "bg-white/25"
-                      }`}
-                    />
-                  </React.Fragment>
-                );
-              })}
+                      {milestoneYear}
+                    </span>
+                  </span>
+                ))}
+                {calendarYearOnTimeline && (
+                  <span
+                    data-calendar-year={calendarYear}
+                    className="absolute bottom-0 size-2 -translate-x-1/2 rotate-45 woodland-accent-fill"
+                    style={{ left: `${progressFor(calendarYear) * 100}%` }}
+                  />
+                )}
+              </div>
+              <input
+                data-cy="simulation-year"
+                type="range"
+                min={RANGE_START}
+                max={RANGE_END}
+                step={1}
+                value={year}
+                onChange={(e) => jumpToYear(Number(e.target.value))}
+                aria-label={twin.yearLabel || "Simulation Year"}
+                aria-describedby={calendarYearOnTimeline ? calendarLabelId : undefined}
+                className="woodland-twin-range block h-11 w-full cursor-pointer"
+              />
             </div>
-            <input
-              type="range"
-              min={1995}
-              max={2075}
-              step={1}
-              value={year}
-              onChange={(e) => jumpToYear(Number(e.target.value))}
-              aria-label={twin.yearLabel || "Simulation Year"}
-              className="w-full woodland-range cursor-pointer h-2 bg-white/15 rounded-lg"
-            />
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5">
-                {[1995, 2005, 2015, 2026, 2040, 2060, 2075].map(
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label={timeline.quickSelection || twin.yearLabel}>
+                {QUICK_SELECTION_YEARS.map(
                   (presetYear) => (
                     <button
                       key={presetYear}
                       type="button"
                       onClick={() => jumpToYear(presetYear)}
-                      className={`px-3 py-1 rounded-full woodland-copy transition ${
+                      aria-pressed={year === presetYear}
+                      className={`min-h-[44px] px-3 py-1 rounded-full woodland-copy transition ${
                         year === presetYear
                           ? "woodland-selected"
                           : "woodland-action"
@@ -1046,11 +929,13 @@ export default function LivingForestTwin({ sectionRecordings }) {
 
               {/* Returning Wildlife Species Pills */}
               <div className="flex flex-wrap items-center gap-1.5">
-                {speciesList.map((sp, i) => {
-                  const unlocked = year >= sp.year;
+                {chapters.map(({ startYear, speciesName }) => {
+                  const unlocked = year >= startYear;
                   return (
                     <span
-                      key={i}
+                      key={startYear}
+                      data-species-year={startYear}
+                      data-introduced={unlocked}
                       className={`px-2.5 py-1 rounded-full woodland-copy border transition ${
                         unlocked
                           ? "woodland-selected"
@@ -1058,7 +943,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
                       }`}
                     >
                       {unlocked ? "🐾 " : ""}
-                      {sp.name}
+                      {speciesName}
                     </span>
                   );
                 })}
@@ -1073,47 +958,48 @@ export default function LivingForestTwin({ sectionRecordings }) {
             <div className="woodland-copy woodland-ink ">
               {metrics.co2Label || "Carbon Sequestered"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
-              {co2Tonnes.toLocaleString()} t CO₂
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1" data-cy="model-carbon">
+              {carbonDisplay} t CO₂
             </div>
           </div>
           <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
             <div className="woodland-copy woodland-ink ">
               {metrics.canopyLabel || "Canopy Coverage"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
-              {canopyPct}%
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1" data-cy="model-canopy">
+              {formatCanopy(canopyPct, language)}
             </div>
           </div>
           <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
             <div className="woodland-copy woodland-ink ">
               {metrics.waterLabel || "Groundwater Filtered / Yr"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
-              {waterMillions}M L
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1" data-cy="model-water">
+              {(timeline.waterUnit || "{value}M L").replace("{value}", waterDisplay)}
             </div>
           </div>
           <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
             <div className="woodland-copy woodland-ink ">
               {metrics.speciesLabel || "Returning Wildlife"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1" data-cy="model-species">
               {activeSpeciesCount}
             </div>
           </div>
         </div>
 
         {/* Woodland Chronicle — what is happening in each year */}
-        {activeChapter && (
-          <WoodlandChronicle
-            chapters={chapters}
-            year={year}
-            onJumpToYear={jumpToYear}
-            twin={twin}
-            metrics={metrics}
-            recordings={sectionRecordings}
-          />
-        )}
+        <WoodlandChronicle
+          chapters={chapters}
+          activeIdx={activeIdx}
+          year={year}
+          telemetry={telemetry}
+          carbonDisplay={carbonDisplay}
+          onJumpToYear={jumpToYear}
+          twin={twin}
+          metrics={metrics}
+          recordings={sectionRecordings}
+        />
       </div>
     </section>
   );
