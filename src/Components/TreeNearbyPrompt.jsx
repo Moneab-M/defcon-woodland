@@ -33,19 +33,19 @@ export default function TreeNearbyPrompt({ tree, onDismiss }) {
       role="status"
       aria-live="polite"
       data-cy="tree-nearby-prompt"
-      className="mx-auto max-w-6xl my-3 px-4 py-3 rounded-xl border border-black/10 dark:border-white/20"
+      className="woodland-tree woodland-content woodland-surface mx-auto max-w-6xl my-3 px-4 py-3 rounded-xl border border-black/10 dark:border-white/20"
     >
-      <p className="text-lg leading-[1.2] mb-3">
+      <p className="text-lg woodland-line mb-3">
         {t("trees.nearby.message", { name: t(`trees.species.${tree.species}.name`) })}
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link to="/trees#scan" className={BUTTON_CLASSES} data-cy="tree-nearby-scan">
+        <Link to="/trees#scan" className={`${BUTTON_CLASSES} woodland-action`} data-cy="tree-nearby-scan">
           {t("trees.nearby.scan")}
         </Link>
-        <Link to={`/trees/${tree.id}`} className={BUTTON_CLASSES} data-cy="tree-nearby-meet">
+        <Link to={`/trees/${tree.id}`} className={`${BUTTON_CLASSES} woodland-action`} data-cy="tree-nearby-meet">
           {t("trees.nearby.meet")}
         </Link>
-        <button type="button" onClick={onDismiss} className={BUTTON_CLASSES} data-cy="tree-nearby-dismiss">
+        <button type="button" onClick={onDismiss} className={`${BUTTON_CLASSES} woodland-action`} data-cy="tree-nearby-dismiss">
           {t("trees.nearby.dismiss")}
         </button>
       </div>

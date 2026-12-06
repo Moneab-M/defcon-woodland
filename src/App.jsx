@@ -5,24 +5,23 @@
  */
 
 import React from "react";
-import { Footer } from "./Components/navi"; // Footer and Navbarr from the Components folder.
-import  Navbar  from "./Components/navi";
-import Home from "./pages/Home"; // Home page component.
-import About from "./pages/About"; // About page component.
-import Ecosystem from "./pages/Ecosystem"; // Ecosystem page component.
-import Gallery from "./pages/Gallery"; // Gallery page component.
-import NaturalBurial from "./pages/NaturalBurial"; // Natural Burial page component.
-import Contact from "./pages/Contact"; // Contact page component.
+import Navbar, { Footer } from "./Components/navi";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Ecosystem from "./pages/Ecosystem";
+import Gallery from "./pages/Gallery";
+import NaturalBurial from "./pages/NaturalBurial";
+import Contact from "./pages/Contact";
 import MapView from "./pages/MapView";
-import TalkingTrees from "./pages/TalkingTrees"; // SCRUM-54: list of Talking Trees
-import TreePage from "./pages/TreePage"; // SCRUM-54: one Talking Tree
-import { Route, Routes } from "react-router-dom"; // Routing utilities from react-router-dom.
+import { Route, Routes, useLocation } from "react-router-dom";
 import AccessibilityButton from "./Components/AccessibilityButton";
-import NotFound from "./pages/NotFound"; // SCRUM-74: friendly page for unknown addresses
-import PageTitle from "./Components/PageTitle"; // Sets the translated browser tab title per route.
-import { BUTTON_CLASSES } from "./Components/controlStyles"; // SCRUM-69: shared button look
-import { useText } from "./i18n/useText"; // SCRUM-69: skip link text
-import LanguageChangeMessage from "./Components/LanguageChangeMessage"; // SCRUM-75
+import LanguageChangeMessage from "./Components/LanguageChangeMessage";
+import PageTitle from "./Components/PageTitle";
+import { useText } from "./i18n/useText";
+import NotFound from "./pages/NotFound";
+import TalkingTrees from "./pages/TalkingTrees";
+import TreePage from "./pages/TreePage";
+
 /**
  * @function App
  * @description The main React component that defines the structure of the application.
@@ -32,54 +31,41 @@ import LanguageChangeMessage from "./Components/LanguageChangeMessage"; // SCRUM
  */
 function App() {
   const t = useText();
+  const { pathname } = useLocation();
+
   return (
-    <div className="flex flex-col min-h-screen font-sans">
-      {" "}
-      {/* Container for the entire application */}
+    <div className="flex flex-col min-h-screen font-sans woodland-page">
       <PageTitle />
-      {/* SCRUM-69: first tab stop; visible only when focused */}
       <a
         href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100] rounded-full woodland-action px-5 py-3"
         data-cy="skip-link"
-        className={`${BUTTON_CLASSES} sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-white dark:bg-gray-900`}
       >
         {t("common.skipToContent")}
       </a>
       {/* Navbar */}
       <Navbar />
-       {/* Displays the navigation bar */}
+
       {/* Main Content */}
-      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="flex-grow">
         <LanguageChangeMessage />
-        {" "}
-        {/* Main area for routing different pages */}
         <Routes>
-          {" "}
-          {/* Define application routes */}
-          <Route path="/" element={<Home />} /> 
-          {/* Route for the Home page */}
-          <Route path="/about" element={<About />} />{" "}
-          {/* Route for the About page */}
-          <Route path="/gallery" element={<Gallery />} />{" "}
-          {/* Route for the Gallery page */}
-          <Route path="/ecosystem" element={<Ecosystem />} />{" "}
-          {/* Route for the Ecosystem page */}
-          <Route path="/NaturalBurial" element={<NaturalBurial />} />{" "}
-          {/* Route for the Natural Burial page */}
-          <Route path="/contacts" element={<Contact />} />{" "}
-          {/* Route for the Contact page */}
-          <Route path="/map" element={<MapView />} />{" "}
-          {/* Route for the Map page */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/ecosystem" element={<Ecosystem />} />
+          <Route path="/naturalburial" element={<NaturalBurial />} />
+          <Route path="/natural-burial" element={<NaturalBurial />} />
+          <Route path="/contacts" element={<Contact />} />
+          <Route path="/map" element={<MapView />} />
           <Route path="/trees" element={<TalkingTrees />} />
           <Route path="/trees/:treeId" element={<TreePage />} />
-          {/* SCRUM-54: Talking Trees list and one page per tree */}
-          <Route path="*" element={<NotFound />} />
-          {/* SCRUM-74: any other address */}
+          <Route path="*" element={<NotFound key={pathname} />} />
         </Routes>
       </main>
-      <AccessibilityButton/>
+      <AccessibilityButton />
       {/* Footer */}
-      <Footer /> {/* Displays the footer */}
+      <Footer />
     </div>
   );
 }

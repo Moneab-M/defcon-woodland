@@ -1,214 +1,48 @@
 /**
- * @file Index.css
- * @description Global and responsive styling for the Woodland Conservation Site, including dark mode and navigation responsiveness.
- * This file uses Tailwind CSS for utilities and extends global styles for custom elements.
- *
- * Author: Raish Raj Joshi,
- *         Mohammad Zaid Khan - Fixed dark mode.
+ * @file index.css
+ * @description Global and responsive styling for the Woodland Conservation Site,
+ * styled in the "Rooted" woodland theme with full light/dark and accessibility support.
  */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Global Styles */
+/* SRS 308–312: Calibri, normal weight and readable defaults. */
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: "Calibri", sans-serif; /* Global font family */
-  font-weight: 300;
-  @apply transition-colors duration-200; /* Smooth color transitions */
+  font-family: "Calibri", "Carlito", Arial, sans-serif;
+  font-weight: 400;
 }
 
 :root {
-  --mainColor-dark: #1c1f26; /* Dark background */
-  --navbarColor-dark: #2f3542; /* Dark navbar background */
-  --textColor-dark: #f0e68c; /* Dark mode text color (pale yellow) */
+  --mainColor-dark: #171717;
+  --navbarColor-dark: #242424;
+  --textColor-dark: #FFF4B0;
+  --woodland-background: #F4F2EA;
+  --woodland-text: #000000;
+  --woodland-control: #E6DFCB;
+  --woodland-control-hover: #D8CFB7;
+  --woodland-border: #776D58;
 }
 
-/* Dark Mode Overrides */
-.dark body {
-  background-color: var(--mainColor-dark);
-  color: var(--textColor-dark);
+html {
+  font-size: 112.5%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
-.dark header {
-  background-color: var(--navbarColor-dark); /* Dark mode navbar */
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 2px;
 }
 
-/* Dark mode text fixes - Mohammad*/
-.dark h1,
-.dark h2,
-.dark h3,
-.dark h4,
-.dark h5,
-.dark h6,
-.dark p,
-.dark label,
-.dark span,
-.dark div {
-  color: var(--textColor-dark);
+.dark :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline-color: #93c5fd !important;
 }
 
-.dark input,
-.dark textarea,
-.dark select {
-  background-color: var(--navbarColor-dark);
-  color: var(--textColor-dark);
-  border: 1px solid var(--textColor-dark);
-}
-
-/* Navigation Links */
-nav a {
-  margin: 0 0.5rem; /* SCRUM-22: was 1rem, made the header wider than the screen at 1025-1067 px */
-  text-decoration: none;
-  font-size: 1.25rem;
-  transition: color 0.2s ease;
-}
-
-nav a.active {
-  padding: 8px 16px;
-  border-radius: 5px;
-}
-
-/* Dark Mode Navigation Links */
-.dark nav a {
-  color: var(--textColor-dark); /* Dark mode text color */
-}
-
-.dark nav a:hover {
-  color: var(--secondaryColor-dark); /* Dark mode hover effect */
-}
-
-.dark nav a.active {
-  background-color: var(--secondaryColor-dark);
-  color: white;
-}
-
-/* Mobile and Tablet Responsive Navigation */
-@media only screen and (max-width: 1024px) {
-  /* SCRUM-22: old fixed/off-screen "header nav" rules removed; the header is now laid out in navi.jsx */
-  .map-label {
-  background: white;
-  border: 1px solid #888;
-  padding: 2px 4px;
-  border-radius: 3px;
-  font-size: 12px;
-}
-.sightings-label { border-color: #2f7ed8; }
-.locations-label { border-color: #2ecc71; }
-
-  body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    line-height: 1.5;
-  }
-}
-/*Accessibility Tab*/
-/* Text Size Options */
-tml.text-small {
-  font-size: 0.875rem; /* ~14px */
-}
-html.text-medium {
-  font-size: 1rem; /* ~16px */
-}
-html.text-large {
-  font-size: 1.25rem; /* ~20px */
-}
-html.text-massive {
-  font-size: 1.50rem; /* ~24px */
-}
-
-/* Default Mode: Use Tailwind's default white/black colors */
-html.contrast-default,
-html.contrast-default body { 
-  @apply bg-white text-black; 
-}
-
-/* Dark Mode: Ensure full page coverage by targeting body */
-html.contrast-dark,
-html.contrast-dark body {
-  /* Use the custom variables defined earlier */
-  background-color: var(--mainColor-dark); 
-  color: var(--textColor-dark); 
-}
-
-html.contrast-greyscale { 
-  /* Use the explicit values, or apply Tailwind classes if they match */
-  filter: grayscale(100%);
-}
-/* Inverted Mode: This is highly optimized already, no change needed */
-html.contrast-inverted { 
-  filter: invert(100%); 
-}
-/* Line Spacing Options */
-html.linespace-default body {
-  line-height: 1.5; /* current default */
-}
-
-html.linespace-2 body {
-  line-height: 2;
-}
-
-html.linespace-3 body{
-  line-height: 3;
-}
-
-html.linespace-4 body{
-  line-height: 4;
-}
-
-/* Talking Tree characters (SCRUM-56): slow, gentle motion; all off for reduced motion */
-.tree-character-crown,
-.tree-character-mouth,
-.tree-character-eye {
-  transform-box: fill-box;
-}
-.tree-character-crown { transform-origin: 50% 100%; }
-.tree-character-mouth { transform-origin: 50% 0%; }
-.tree-character-eye { transform-origin: 50% 50%; animation: tree-character-blink 5s ease-in-out infinite; }
-.tree-character-speaking .tree-character-crown { animation: tree-character-sway 4s ease-in-out infinite; }
-.tree-character-speaking .tree-character-mouth { animation: tree-character-talk 1.6s ease-in-out infinite; }
-
-@keyframes tree-character-sway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
-}
-@keyframes tree-character-talk {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(1.9); }
-}
-@keyframes tree-character-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(0.1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tree-character-crown,
-  .tree-character-mouth,
-  .tree-character-eye,
-  .tree-character-speaking .tree-character-crown,
-  .tree-character-speaking .tree-character-mouth {
-    animation: none;
-  }
-}
-
-/* SCRUM-78: the chickadee in the knot-hole slides up gently; reduced motion just shows it */
-.tree-egg-bird {
-  transform-box: fill-box;
-  animation: tree-egg-peek 0.4s ease-out both;
-}
-@keyframes tree-egg-peek {
-  from { transform: translateY(8px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tree-egg-bird { animation: none; }
-}
-
-/* SCRUM-68: respect the visitor's reduced-motion setting site-wide (WCAG 2.2.2) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -220,51 +54,340 @@ html.linespace-4 body{
   }
 }
 
-/* SCRUM-69: one clearly visible focus outline for every control (WCAG 2.4.7).
-   Blue, 3:1 or more against the light and dark backgrounds. */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid #2563eb;
-  outline-offset: 2px;
-}
-.dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline-color: #93c5fd;
+body {
+  background-color: var(--woodland-background);
+  color: var(--woodland-text);
+  font-size: max(18px, 1rem);
+  line-height: 1.2;
+  word-break: normal;
+  hyphens: none;
 }
 
-/* SCRUM-73: "the forest is listening" waiting shapes. Slow pulse, about 2 s per cycle. */
-@keyframes forest-waiting-pulse {
-  0%, 60%, 100% { opacity: 0.35; transform: scale(0.85); }
-  30% { opacity: 1; transform: scale(1); }
+/* Dark Mode Overrides */
+html.dark {
+  --woodland-background: #171717;
+  --woodland-text: #FFF4B0;
+  --woodland-control: #38332A;
+  --woodland-control-hover: #494235;
+  --woodland-border: #B5AA8B;
 }
-.forest-waiting-leaf {
-  animation: forest-waiting-pulse 2s ease-in-out infinite;
+
+.dark body {
+  background-color: var(--mainColor-dark);
+  color: var(--textColor-dark);
 }
-.forest-waiting-leaf-2 { animation-delay: 0.3s; }
-.forest-waiting-leaf-3 { animation-delay: 0.6s; }
-@media (prefers-reduced-motion: reduce) {
-  .forest-waiting-leaf,
-  .forest-waiting-leaf-2,
-  .forest-waiting-leaf-3 {
-    animation: none !important;
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: var(--navbarColor-dark);
+  color: var(--textColor-dark);
+}
+
+/* Map labels */
+/* Woodland Chronicle — soft content transition */
+@keyframes chronicleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
     opacity: 1;
     transform: none;
   }
 }
-
-/* SCRUM-76: three small leaves drift down once (about 2 s). Off for reduced motion. */
-@keyframes milestone-leaf-drift {
-  0% { opacity: 0; transform: translateY(-12px) rotate(-10deg); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(40px) rotate(25deg); }
+.chronicle-in {
+  animation: chronicleIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.milestone-leaf {
-  animation: milestone-leaf-drift 2s ease-in 1 both;
-}
-.milestone-leaf-2 { animation-delay: 0.25s; }
-.milestone-leaf-3 { animation-delay: 0.5s; }
 @media (prefers-reduced-motion: reduce) {
-  .milestone-leaf,
-  .milestone-leaf-2,
-  .milestone-leaf-3 {
-    display: none !important;
+  .chronicle-in {
+    animation: none;
   }
 }
+
+/* Map labels */
+.map-label {
+  background: white;
+  border: 1px solid #888;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.sightings-label {
+  border-color: #2f7ed8;
+}
+.locations-label {
+  border-color: #776D58;
+}
+
+/* Accessibility Tab — Text Size Options */
+html.text-small {
+  font-size: 1rem; /* 16px root; body remains at least 18px */
+}
+html.text-medium {
+  font-size: 1.125rem; /* 18px */
+}
+html.text-large {
+  font-size: 1.25rem; /* ~20px */
+}
+html.text-massive {
+  font-size: 1.5rem; /* ~24px */
+}
+
+/* Contrast Modes */
+html.contrast-default:not(.dark),
+html.contrast-default:not(.dark) body {
+  background-color: var(--woodland-background);
+  color: var(--woodland-text);
+}
+
+html.contrast-dark,
+html.contrast-dark body {
+  background-color: var(--mainColor-dark);
+  color: var(--textColor-dark);
+}
+
+html.contrast-greyscale {
+  filter: grayscale(100%);
+}
+
+html.contrast-inverted {
+  filter: invert(100%);
+}
+
+/* Line Spacing Options */
+html.linespace-default body {
+  line-height: 1.2;
+}
+
+html.linespace-2 body {
+  line-height: 2;
+}
+
+html.linespace-3 body {
+  line-height: 3;
+}
+
+html.linespace-4 body {
+  line-height: 4;
+}
+
+/* Shared controls (SRS 313–317). Opaque surfaces keep icons legible over photos. */
+.woodland-narration,
+.woodland-settings-toggle {
+  background-color: var(--woodland-control);
+  color: var(--woodland-text);
+  border: 1px solid var(--woodland-border);
+}
+.woodland-narration:hover,
+.woodland-settings-toggle:hover {
+  background-color: var(--woodland-control-hover);
+}
+.woodland-settings {
+  background-color: var(--woodland-background);
+  color: var(--woodland-text);
+  border: 1px solid var(--woodland-border);
+  width: min(22rem, calc(100vw - 2rem));
+  /* Reserve space for navigation and the settings toggle. */
+  max-height: calc(100dvh - 12rem);
+  overflow-y: auto;
+}
+.woodland-settings :is(h3, label, select, option) {
+  color: var(--woodland-text);
+  font-size: max(18px, 1rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.woodland-settings select {
+  background-color: var(--woodland-background);
+  border-color: var(--woodland-border);
+  min-height: 44px;
+}
+
+/* Home and Contact page styling — SRS 308–317. */
+:root { --woodland-line-height: 1.2; --woodland-surface: #FFFFFF; }
+html.dark { --woodland-surface: #242424; }
+html.linespace-2 { --woodland-line-height: 2; }
+html.linespace-3 { --woodland-line-height: 3; }
+html.linespace-4 { --woodland-line-height: 4; }
+.woodland-upload-control:focus-within { outline: 3px solid #2563eb; outline-offset: 2px; }
+.dark .woodland-upload-control:focus-within { outline-color: #93c5fd; }
+.woodland-page {
+  background-color: var(--woodland-background);
+  color: var(--woodland-text);
+}
+.woodland-surface {
+  background-color: var(--woodland-surface);
+  color: var(--woodland-text);
+}
+.woodland-line { line-height: var(--woodland-line-height); }
+.woodland-photo-overlay {
+  background: linear-gradient(180deg, rgba(244,242,234,.94), rgba(244,242,234,.88) 65%, #F4F2EA);
+}
+.dark .woodland-photo-overlay {
+  background: linear-gradient(180deg, rgba(23,23,23,.92), rgba(23,23,23,.88) 65%, #171717);
+}
+.woodland-action {
+  background-color: var(--woodland-control);
+  color: var(--woodland-text);
+  border: 1px solid var(--woodland-border);
+  min-height: 44px;
+  font-size: max(18px, 1rem);
+  font-weight: 400;
+}
+.woodland-action:hover:not(:disabled) { background-color: var(--woodland-control-hover); }
+.woodland-action:disabled { cursor: not-allowed; border-style: dashed; }
+.woodland-field {
+  background-color: var(--woodland-surface);
+  color: var(--woodland-text);
+  font-size: max(18px, 1rem);
+  line-height: var(--woodland-line-height);
+  border-color: var(--woodland-border);
+  min-height: 44px;
+}
+.woodland-field.woodland-field-error { border-width: 2px; border-style: solid; }
+.woodland-field.woodland-field-filled { border-color: var(--woodland-border); }
+.woodland-status { border-color: var(--woodland-border); }
+.woodland-warning { color: var(--woodland-text); }
+
+/* Content pages and shared detail dialogs — reuse the accepted theme tokens. */
+.woodland-ink { color: var(--woodland-text); }
+.woodland-copy { font-size: max(18px, 1rem); line-height: var(--woodland-line-height); }
+.woodland-content, .woodland-detail { font-size: max(18px, 1rem); line-height: var(--woodland-line-height); }
+.woodland-content :is(h1, h2, h3, h4, p, li, button, label, strong, figcaption),
+.woodland-detail :is(h2, p, button) {
+  font-weight: 400;
+  line-height: var(--woodland-line-height);
+  word-break: normal;
+  hyphens: none;
+}
+.woodland-photo-copy,
+.woodland-content [role="status"]:not(.sr-only).woodland-copy,
+.woodland-photo-status [role="status"]:not(.sr-only) {
+  background-color: var(--woodland-surface);
+  color: var(--woodland-text);
+}
+/* Narration status can sit above wildlife photography. */
+.woodland-content [role="status"]:not(.sr-only) {
+  background-color: var(--woodland-surface);
+  color: var(--woodland-text);
+  font-size: max(18px, 1rem);
+  line-height: var(--woodland-line-height);
+}
+.woodland-accent-fill { background-color: var(--woodland-border); }
+.woodland-accent-border { border-left-color: var(--woodland-border); }
+.woodland-active-border, .woodland-detail { border-color: var(--woodland-border); }
+.woodland-about-large { font-size: max(20px, 1.125rem); }
+.woodland-about-small { font-size: max(18px, .95rem); }
+.woodland-content .woodland-about-relaxed { line-height: max(1.5, var(--woodland-line-height)); }
+/* Preserve explicit visitor-selected accessibility overrides. */
+.woodland-about-dyslexic, .woodland-about-dyslexic * {
+  font-family: "OpenDyslexic", "Calibri", "Carlito", Arial, sans-serif;
+}
+.woodland-about-high-contrast {
+  --woodland-background: #FFFFFF;
+  --woodland-surface: #FFFFFF;
+  --woodland-control: #FFFFFF;
+  --woodland-control-hover: #E6DFCB;
+  --woodland-border: #000000;
+}
+.dark .woodland-about-high-contrast {
+  --woodland-background: #000000;
+  --woodland-surface: #000000;
+  --woodland-control: #171717;
+  --woodland-control-hover: #38332A;
+  --woodland-border: #FFF4B0;
+}
+.woodland-upload-control:focus-within { outline: 3px solid #2563eb; outline-offset: 2px; }
+.dark .woodland-upload-control:focus-within { outline-color: #93c5fd; }
+
+/* Final shared styling batch: Map, Twin, Chronicle, navigation and Talking Trees. */
+.woodland-selected {
+  background-color: var(--woodland-control-hover);
+  color: var(--woodland-text);
+  border: 2px solid var(--woodland-border);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.woodland-brand-icon { background-color: var(--woodland-control); color: var(--woodland-text); }
+.woodland-header + * { min-width: 0; }
+.woodland-field::placeholder { color: var(--woodland-text); opacity: 1; }
+.woodland-twin-slider {
+  --woodland-thumb-size: 16px;
+  --woodland-track-size: 8px;
+}
+
+/* The thumb's center travels from half a thumb inside each edge of the input. */
+.woodland-twin-slider-marks {
+  margin-inline: calc(var(--woodland-thumb-size) / 2);
+}
+
+.woodland-twin-range {
+  appearance: none;
+  background: transparent;
+}
+
+.woodland-twin-range::-webkit-slider-runnable-track {
+  height: var(--woodland-track-size);
+  border-radius: 9999px;
+  background: var(--woodland-control-hover);
+  box-shadow: inset 0 0 0 1px var(--woodland-border);
+}
+
+.woodland-twin-range::-moz-range-track {
+  box-sizing: border-box;
+  height: var(--woodland-track-size);
+  border-radius: 9999px;
+  background: var(--woodland-control-hover);
+  box-shadow: inset 0 0 0 1px var(--woodland-border);
+}
+
+.woodland-twin-range::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--woodland-thumb-size);
+  height: var(--woodland-thumb-size);
+  margin-top: calc((var(--woodland-track-size) - var(--woodland-thumb-size)) / 2);
+  border-radius: 50%;
+  background: var(--woodland-text);
+  border: 1px solid var(--woodland-surface);
+}
+
+.woodland-twin-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--woodland-thumb-size);
+  height: var(--woodland-thumb-size);
+  border-radius: 50%;
+  background: var(--woodland-text);
+  border: 1px solid var(--woodland-surface);
+}
+
+.woodland-content :is(button, a).woodland-selected { min-height: 44px; }
+.woodland-tree .woodland-action { opacity: 1; }
+.woodland-map .leaflet-popup-content-wrapper,
+.woodland-map .leaflet-popup-tip,
+.woodland-map .leaflet-tooltip,
+.woodland-map .leaflet-control-zoom a,
+.woodland-map .leaflet-control-attribution {
+  background: var(--woodland-surface);
+  color: var(--woodland-text);
+  border-color: var(--woodland-border);
+  font-family: inherit;
+  font-weight: 400;
+}
+.woodland-map .leaflet-popup-content,
+.woodland-map .leaflet-tooltip { font-size: max(18px, 1rem); line-height: var(--woodland-line-height); }
+.woodland-map .leaflet-container a { color: var(--woodland-text); }
+.woodland-map .leaflet-popup-close-button { color: var(--woodland-text); }
+.woodland-map .leaflet-control-zoom a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.woodland-map .leaflet-tooltip { white-space: normal; max-width: 14rem; }
+.woodland-map .leaflet-control-attribution { font-size: max(12px, .75rem); }
+.woodland-header .woodland-copy { line-height: var(--woodland-line-height); }
+html.text-large .woodland-desktop-nav, html.text-massive .woodland-desktop-nav { display: none; }
+html.text-large .woodland-mobile-toggle, html.text-massive .woodland-mobile-toggle { display: inline-flex; }
+html.text-large .woodland-mobile-menu:not([hidden]), html.text-massive .woodland-mobile-menu:not([hidden]) { display: block; }

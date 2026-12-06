@@ -1,0 +1,14 @@
+.forest-waiting-leaf {
+  animation: forest-waiting-sway 2s ease-in-out 2;
+}
+.forest-waiting-leaf-2 { animation-delay: .17s; }
+.forest-waiting-leaf-3 { animation-delay: .34s; }
+
+@keyframes forest-waiting-sway {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-2px) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forest-waiting-leaf { animation: none; }
+}

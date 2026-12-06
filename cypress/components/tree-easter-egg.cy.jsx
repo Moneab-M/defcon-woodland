@@ -104,7 +104,8 @@ describe("Knot-hole easter egg (SCRUM-78)", () => {
     cy.get("@play").should("not.have.been.called");
     cy.get('[data-cy="tree-facts"]').should("be.visible");
     cy.get('[data-cy="tree-facts"] li').first().should("be.visible");
-    cy.get('[data-cy="tree-audio-button"]').should("be.visible").then(($a) => {
+    cy.get('[data-cy="tree-audio-button"]').scrollIntoView({ offset: { top: -120, left: 0 } })
+      .should("be.visible").and(($a) => {
       const r = $a[0].getBoundingClientRect();
       const top = $a[0].ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       expect($a[0].contains(top)).to.equal(true);

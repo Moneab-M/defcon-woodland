@@ -2,22 +2,16 @@
  * Interactive Site Map Component
  *
  * Description:
- * This component displays the conservation site using an interactive Leaflet map.
- * Implements all 23 Site Map requirements + Talking Trees requirements, including:
- *  - Boundaries for site and rewilding area
- *  - Markers for trailhead, well, farmhouse foundation, sitting area, labyrinth, dock, yellow birch
- *  - Hover text and popup descriptions
- *  - User GPS tracking (“YOU ARE HERE”)
- *  - Return to Site Map button
- *  - Talking Tree proximity audio (3m radius auto-detection)
- *  - Bounded map movement + zoom limits
- *  - Responsive and mobile-friendly map sizing
+ * Displays the conservation site using an interactive Leaflet map, styled in the
+ * "Rooted" woodland theme and localized via Localized Page & Tree Text Lookup.
  *
- * Author: Patrick Gosse (A00463761)
+ * Author: Patrick Gosse (A00463761) | Multilingual & Theme: DEFCON
  * Course: CSCI 3428 – Software Engineering
+ * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   MapContainer,
   TileLayer,
@@ -26,15 +20,19 @@ import {
   Polyline,
   Tooltip,
   Popup,
+  useMap,
 } from "react-leaflet";
 import L from "leaflet";
 import { defaultIcon } from "../leaflet-icon";
+import { usePageText } from "../context/LanguageContext";
 import { useText } from "../i18n/useText";
-import usePrefersReducedMotion from "../Components/usePrefersReducedMotion";
+import NarrationButton from "../Components/NarrationButton";
 import TreeNearbyPrompt from "../Components/TreeNearbyPrompt";
-import LocationFallback from "../Components/LocationFallback";
-import ForestWaiting from "../Components/ForestWaiting";
+import ImmersiveTrail from "../Components/ImmersiveTrail";
 import { getTreeByMapPoiId } from "../talkingTrees/trees";
+import SectionAudioButton from "../Components/SectionAudioButton";
+import { getSectionAudioId } from "../audio/sectionAudio";
+import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 
 const COORDS = {
   dock: [44.620807, -63.914325],
@@ -78,50 +76,29 @@ const PATH_COORDS = [
   POINTS.labyrinthEntrance,
 ];
 
-const TALKING_TREE_POIS = [
-  {
-    id: "trailhead",
-    nameKey: "map.places.trailhead.name",
-    position: POINTS.trailhead,
-    tts: "You are at the trailhead. This path leads into the St. Margaret’s Bay woodland, where visitors begin their walk through the conservation area.",
-  },
-  {
-    id: "farmhouse",
-    nameKey: "map.places.farmhouse.name",
-    position: POINTS.farmhouseFoundation,
-    tts: "This is the farmhouse foundation. It is a remaining footprint of an early homestead and shows how people once lived and worked in this woodland area.",
-  },
-  {
-    id: "well",
-    nameKey: "map.places.well.name",
-    position: POINTS.well,
-    tts: "You are near the old well. It once provided fresh water for residents and visitors.",
-  },
-  {
-    id: "sittingArea",
-    nameKey: "map.places.sittingArea.name",
-    position: POINTS.sittingArea,
-    tts: "This is a sitting area. People use this space to rest, listen to the forest, and observe wildlife.",
-  },
-  {
-    id: "yellowBirch",
-    nameKey: "map.places.yellowBirch.name",
-    position: POINTS.yellowBirch,
-    tts: "You are near a Coastal Yellow Birch. This species is important for local biodiversity.",
-  },
+const TALKING_TREE_POI_CONFIG = [
+  { id: "trailhead", position: POINTS.trailhead },
+  { id: "farmhouse", position: POINTS.farmhouseFoundation },
+  { id: "well", position: POINTS.well },
+  { id: "sittingArea", position: POINTS.sittingArea },
+  { id: "yellowBirch", position: POINTS.yellowBirch },
 ];
 
 const emojiIcon = (emoji) =>
   L.divIcon({
     html: `
       <div aria-hidden="true" style="
-        font-size: 28px;
+        font-size: 18px;
+        color: var(--woodland-text);
+        background: var(--woodland-control);
+        border: 2px solid var(--woodland-border);
+        border-radius: 50%;
         width: 28px;
         height: 28px;
         display: flex;
         align-items: center;
         justify-content: center;
-        transform: translate(-50%, -50%);
+
       ">
         ${emoji}
       </div>
@@ -132,38 +109,22 @@ const emojiIcon = (emoji) =>
   });
 
 const ICONS = {
-  trailhead: emojiIcon("🚶‍♂️"),
-  farmhouse: emojiIcon("🏠"),
-  well: emojiIcon("💧"),
-  sittingArea: emojiIcon("🪑"),
-  yellowBirch: emojiIcon("🌳"),
-  labyrinth: emojiIcon("🧭"),
+  trailhead: emojiIcon("T"),
+  farmhouse: emojiIcon("F"),
+  well: emojiIcon("W"),
+  sittingArea: emojiIcon("S"),
+  yellowBirch: emojiIcon("B"),
+  labyrinth: emojiIcon("L"),
 };
 
-// SCRUM-60: status keys that show the reassuring location fallback.
-const FALLBACK_REASONS = {
-  "map.status.denied": "denied",
-  "map.status.unavailable": "unavailable",
-  "map.status.unsupported": "unsupported",
-};
-
-// SCRUM-70: a Marker whose accessible name follows the Selected Language. Leaflet
-// sets the title and keyboard focus itself; alt only works on image icons, so the
-// name is also written as aria-label on the marker element (div icons included).
-function NamedMarker({ name, children, ...props }) {
+function NamedMarker({ name, ...props }) {
   const markerRef = useRef(null);
   useEffect(() => {
-    const el = markerRef.current && markerRef.current.getElement && markerRef.current.getElement();
-    if (el) {
-      el.setAttribute("title", name);
-      el.setAttribute("aria-label", name);
-    }
+    const marker = markerRef.current?.getElement();
+    marker?.setAttribute("title", name);
+    marker?.setAttribute("aria-label", name);
   }, [name]);
-  return (
-    <Marker ref={markerRef} title={name} alt={name} {...props}>
-      {children}
-    </Marker>
-  );
+  return <Marker ref={markerRef} title={name} alt={name} {...props} />;
 }
 
 function distanceInMeters(a, b) {
@@ -172,194 +133,291 @@ function distanceInMeters(a, b) {
   return la.distanceTo(lb);
 }
 
+function MapInstance({ onReady }) {
+  const instance = useMap();
+  useEffect(() => { onReady(instance); }, [instance, onReady]);
+  return null;
+}
+
+// Pure proximity calculation: the existing approximate POIs are unchanged.
+export function nearestMapPoi(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  let closest = null;
+  for (const poi of TALKING_TREE_POI_CONFIG) {
+    const distance = distanceInMeters([lat, lng], poi.position);
+    if (distance <= 3 && (!closest || distance < closest.distance)) {
+      closest = { id: poi.id, distance };
+    }
+  }
+  return closest;
+}
+
 export default function MapView() {
+  const { pageText, getTreeText, language } = usePageText("map");
   const t = useText();
+
   const [map, setMap] = useState(null);
-  const reduceMotion = usePrefersReducedMotion(); // SCRUM-68: no flying animation when reduced motion is on
   const [userLocation, setUserLocation] = useState(null);
-  // Holds a translation key so the status follows the Selected Language.
-  const [statusKey, setStatusKey] = useState("map.status.initial");
+  const [statusKey, setStatusKey] = useState("defaultStatus");
   const [nearestPoi, setNearestPoi] = useState(null);
-  const [speechActiveId, setSpeechActiveId] = useState(null);
-  // SCRUM-59: tree whose "a tree is near" prompt the visitor dismissed.
+  const { activeId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
+  const poiAudioId = nearestPoi && getSectionAudioId("map", nearestPoi.id);
+  const [openPoiId, setOpenPoiId] = useState(null);
   const [dismissedTreeId, setDismissedTreeId] = useState(null);
-  const nearbyTree = nearestPoi ? getTreeByMapPoiId(nearestPoi.poi.id) : null;
-  const gpsIntervalRef = useRef(null);
-  const gpsStartedRef = useRef(false);
+  const [tracking, setTracking] = useState(false);
+  const [trailActive, setTrailActive] = useState(false);
+  const gpsWatchRef = useRef(null);
+  const gpsRunRef = useRef(0);
   const siteBoundsRef = useRef(null);
 
   useEffect(() => {
     siteBoundsRef.current = L.latLngBounds(SITE_BOUNDS_COORDS);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (gpsIntervalRef.current) clearInterval(gpsIntervalRef.current);
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-    };
+  // Invalidate pending callbacks, including those from a stopped or older request.
+  const clearGps = () => {
+    gpsRunRef.current += 1;
+    if (gpsWatchRef.current !== null) {
+      navigator.geolocation?.clearWatch?.(gpsWatchRef.current);
+      gpsWatchRef.current = null;
+    }
+  };
+  useEffect(() => () => {
+    gpsRunRef.current += 1;
+    if (gpsWatchRef.current !== null) navigator.geolocation?.clearWatch?.(gpsWatchRef.current);
+    gpsWatchRef.current = null;
   }, []);
 
-  const updateNearestPoiFromLocation = (lat, lng) => {
-    if (!lat || !lng) {
-      setNearestPoi(null);
-      return;
-    }
-
-    const pos = [lat, lng];
-    let closest = null;
-
-    TALKING_TREE_POIS.forEach((poi) => {
-      const d = distanceInMeters(pos, poi.position);
-      if (d <= 3) {
-        if (!closest || d < closest.distance) {
-          closest = { poi, distance: d };
-        }
-      }
-    });
-
-    setNearestPoi(closest);
-  };
-
-  const startGpsInterval = () => {
-    if (gpsIntervalRef.current || !navigator.geolocation) return;
-
-    gpsIntervalRef.current = setInterval(() => {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          setUserLocation([latitude, longitude]);
-          updateNearestPoiFromLocation(latitude, longitude);
-        },
-        () => {},
-        { enableHighAccuracy: true }
-      );
-    }, 15000);
+  const stopTracking = () => {
+    setTrailActive(false);
+    clearGps();
+    setTracking(false);
+    setUserLocation(null);
+    setNearestPoi(null);
+    setStatusKey("defaultStatus");
   };
 
   const handleLocateUser = () => {
-    if (!navigator.geolocation) {
-      setStatusKey("map.status.unsupported");
+    clearGps();
+    setUserLocation(null);
+    setNearestPoi(null);
+    setTracking(false);
+    const gps = navigator.geolocation;
+    if (!gps) {
+      setTrailActive(false);
+      setStatusKey("gpsUnsupported");
       return;
     }
-
-    setStatusKey("map.status.locating");
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const loc = [latitude, longitude];
-        setUserLocation(loc);
-        updateNearestPoiFromLocation(latitude, longitude);
-        setStatusKey("map.status.found");
-
-        if (map) {
-          if (reduceMotion) map.setView(loc, 18, { animate: false });
-          else map.flyTo(loc, 18, { duration: 1.2 });
+    const run = gpsRunRef.current;
+    let first = true;
+    setTracking(true);
+    setStatusKey("locating");
+    const onPosition = (pos) => {
+      if (gpsRunRef.current !== run) return;
+      const { latitude, longitude } = pos.coords;
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
+      const loc = [latitude, longitude];
+      setUserLocation(loc);
+      setNearestPoi(nearestMapPoi(latitude, longitude));
+      setStatusKey("locationFound");
+      if (first) {
+        first = false;
+        if (map && siteBoundsRef.current?.contains(loc)) {
+          map.flyTo(loc, 18, { duration: 1.2 });
         }
-
-        if (!gpsStartedRef.current) {
-          gpsStartedRef.current = true;
-          startGpsInterval();
-        }
-      },
-      (err) => {
-        // SCRUM-60: code 1 = permission denied; 2 or 3 = unavailable or timed out.
-        setStatusKey(err && err.code === 1 ? "map.status.denied" : "map.status.unavailable");
-      },
-      { enableHighAccuracy: true }
-    );
+      }
+    };
+    const onError = () => {
+      if (gpsRunRef.current !== run) return;
+      clearGps();
+      setTrailActive(false);
+      setTracking(false);
+      setUserLocation(null);
+      setNearestPoi(null);
+      setStatusKey("gpsError");
+    };
+    const options = { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 };
+    try {
+      if (typeof gps.watchPosition === "function") {
+        const watch = gps.watchPosition(onPosition, onError, options);
+        // Some test doubles call the error callback synchronously.
+        if (gpsRunRef.current === run) gpsWatchRef.current = watch;
+        else gps.clearWatch?.(watch);
+      } else {
+        gps.getCurrentPosition(onPosition, onError, options);
+      }
+    } catch {
+      onError();
+    }
   };
+
+  // A language change ends automatic narration and GPS for this session.
+  const previousLanguage = useRef(language);
+  useLayoutEffect(() => {
+    if (previousLanguage.current !== language) {
+      previousLanguage.current = language;
+      if (trailActive) stopTracking();
+    }
+  }, [language, trailActive]);
 
   const handleReturnToSiteMap = () => {
     if (map && siteBoundsRef.current) {
-      const padding = { paddingTopLeft: [40, 40], paddingBottomRight: [40, 40] };
-      if (reduceMotion) map.fitBounds(siteBoundsRef.current, { ...padding, animate: false });
-      else map.flyToBounds(siteBoundsRef.current, { duration: 1.0, ...padding });
+      map.flyToBounds(siteBoundsRef.current, {
+        duration: 1.0,
+        paddingTopLeft: [40, 40],
+        paddingBottomRight: [40, 40],
+      });
     }
   };
 
-  const handlePlayAudio = () => {
-    if (!nearestPoi || !nearestPoi.poi) return;
-    const synth = window.speechSynthesis;
-    if (!synth) {
-      setStatusKey("map.status.noSpeech");
-      return;
-    }
-
-    synth.cancel();
-    const utter = new SpeechSynthesisUtterance(nearestPoi.poi.tts);
-    utter.lang = "en-CA";
-    utter.rate = 1.0;
-
-    utter.onstart = () => setSpeechActiveId(nearestPoi.poi.id);
-    utter.onend = () => setSpeechActiveId(null);
-
-    synth.speak(utter);
-  };
+  useLayoutEffect(() => () => {
+    if (language === "mic" && poiAudioId) stop(poiAudioId);
+  }, [language, poiAudioId, stop]);
 
   const siteBounds = siteBoundsRef.current || L.latLngBounds(SITE_BOUNDS_COORDS);
-
   const initialCenter = [44.6255, -63.9222];
 
+  // Localized Tree & POI lookups
+  const dockText = getTreeText("dock") || {};
+  const trailheadText = getTreeText("trailhead") || {};
+  const farmhouseText = getTreeText("farmhouse") || {};
+  const wellText = getTreeText("well") || {};
+  const sittingAreaText = getTreeText("sittingArea") || {};
+  const yellowBirchText = getTreeText("yellowBirch") || {};
+  const labyrinthText = getTreeText("labyrinth") || {};
+  const nearestTreeText = nearestPoi?.id ? getTreeText(nearestPoi.id) : null;
+  const nearbyTree = getTreeByMapPoiId(nearestPoi?.id);
+  const nearbyTreeId = nearbyTree?.id || null;
+  useEffect(() => { setDismissedTreeId(null); }, [nearbyTreeId]);
+
+  const fallback = statusKey === "gpsError" || statusKey === "gpsUnsupported";
+  const french = language === "fr";
+  const supportedNarration = language === "en" || language === "fr";
+  const popupEvents = (id) => ({
+    popupopen: () => setOpenPoiId(id),
+    popupclose: () => setOpenPoiId((current) => current === id ? null : current),
+  });
+  const poiNarration = (id, text, testId) => (
+    <SectionAudioButton
+      pageId="map" sectionId={id} sectionTitle={text.name}
+      testId={testId} noticeClassName="woodland-copy"
+    />
+  );
+  const popupContent = (id, text, name, description) => (
+    <div data-cy={`map-poi-popup-${id}`} className="woodland-copy woodland-ink space-y-2">
+      <h3 className="font-normal">{text.name || name}</h3>
+      {supportedNarration && <p>{french ? "Description enregistrée" : "Recorded description"}</p>}
+      <p>{supportedNarration ? (text.tts || text.desc || description) : (text.desc || description)}</p>
+      {supportedNarration && openPoiId === id && poiNarration(id, text, `map-popup-narration-${id}`)}
+      {id === "yellowBirch" && <Link className="woodland-action inline-flex items-center rounded-xl px-3 py-2" to="/trees/yellow-birch-1">{t("trees.nearby.meet")}</Link>}
+    </div>
+  );
+
+  const statusMessage =
+    pageText[statusKey] ||
+    pageText.defaultStatus ||
+    "GPS is used only to place a marker on the map; coordinates are never shown.";
+
   return (
-    <div className="w-full">
-      <div className="flex flex-wrap justify-center gap-3 mt-3 mb-2">
-        <button
-          type="button"
-          onClick={handleLocateUser}
-          className="px-5 py-2 rounded-full font-semibold border border-blue-700 bg-blue-600 text-white shadow-sm hover:bg-blue-700"
-        >
-          {t("map.youAreHere")}
-        </button>
-        <button
-          type="button"
-          onClick={handleReturnToSiteMap}
-          className="px-5 py-2 rounded-full font-semibold border border-neutral-400 bg-neutral-100 text-neutral-900 hover:bg-neutral-200"
-        >
-          {t("map.returnToSiteMap")}
-        </button>
+    <div
+      className="w-full py-6 px-4 sm:px-6 woodland-page woodland-content woodland-map"
+      data-cy="map-page"
+    >
+      <div className="mx-auto max-w-6xl text-center mb-6">
+        <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink mb-1">
+          {pageText.badge || "INTERACTIVE TRAIL GUIDE"}
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-normal tracking-tight">
+          {pageText.pageTitle || "Interactive Woodland Site Map"}
+        </h1>
+
+        <div className="flex flex-wrap justify-center gap-3 mt-5 mb-3">
+          <button
+            type="button"
+            onClick={() => { setTrailActive(false); handleLocateUser(); }}
+            className="px-6 py-2.5 rounded-full woodland-copy font-normal woodland-action shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] transition"
+          >
+            {pageText.youAreHereBtn || "YOU ARE HERE"}
+          </button>
+          <button
+            type="button"
+            onClick={handleReturnToSiteMap}
+            className="px-6 py-2.5 rounded-full woodland-copy font-normal woodland-action focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] transition"
+          >
+            {pageText.returnToMapBtn || "Return to Site Map"}
+          </button>
+          <Link
+            to="/trees"
+            className="inline-flex min-h-[44px] items-center px-6 py-2.5 rounded-full woodland-copy font-normal woodland-action transition"
+          >
+            {t("common.nav.trees")}
+          </Link>
+        </div>
+
+        <p role="status" aria-live="polite" data-cy="map-status" className="text-center woodland-copy woodland-ink px-4">
+          {fallback && supportedNarration
+            ? (french ? "Ce n’est pas grave. Vous pouvez explorer sans partager votre position." : "That’s okay. You can explore without sharing where you are.")
+            : statusMessage}
+        </p>
+        {tracking && supportedNarration && (
+          <button type="button" onClick={stopTracking} data-cy="map-stop-location" className="woodland-action rounded-full px-4 py-2 mt-3">
+            {french ? "Arrêter la localisation" : "Stop sharing location"}
+          </button>
+        )}
+        {fallback && (
+          <div data-cy="location-fallback" className="flex flex-wrap justify-center gap-3 mt-3">
+            <Link className="woodland-action inline-flex items-center rounded-full px-4 py-2" to="/trees#scan" data-cy="location-fallback-scan">{t("trees.nearby.scan")}</Link>
+            <Link className="woodland-action inline-flex items-center rounded-full px-4 py-2" to="/trees" data-cy="location-fallback-list">{t("trees.scanner.pickFromList")}</Link>
+          </div>
+        )}
       </div>
 
-      {/* SCRUM-73: while locating, the waiting block is the one live region (no second announcement). */}
-      {statusKey === "map.status.locating" ? (
-        <div data-cy="map-status" className="mb-2 px-4">
-          <ForestWaiting message={t("common.waiting.locating")} />
-        </div>
-      ) : (
-        <p
-          role="status"
-          aria-live="polite"
-          data-cy="map-status"
-          className="text-center text-sm mb-2 px-4"
-        >
-          {t(statusKey)}
-        </p>
+      {supportedNarration && (
+        <ImmersiveTrail
+          key={language}
+          language={language}
+          enabled={trailActive}
+          nearestPoi={nearestPoi}
+          nearbyTree={nearbyTree}
+          getTreeText={getTreeText}
+          onStart={() => { setTrailActive(true); handleLocateUser(); }}
+          onExit={stopTracking}
+        />
       )}
 
-      {userLocation && !nearestPoi && statusKey !== "map.status.locating" && !FALLBACK_REASONS[statusKey] && (
-        <div className="mb-2 px-4" data-cy="map-no-tree-nearby">
-          <ForestWaiting message={t("common.waiting.noTreeNearby")} />
-        </div>
+      {nearestPoi && nearestTreeText && (
+        <section className="mx-auto max-w-6xl mb-4 woodland-surface woodland-status border rounded-2xl p-4 space-y-3" data-cy="map-nearby-info">
+          <h2 className="text-xl font-normal" role="status" aria-live="polite">{nearestTreeText.name}</h2>
+          <p className="woodland-copy">{nearestTreeText.tts || nearestTreeText.desc}</p>
+          {language === "mic" ? (
+            <NarrationButton
+              data-cy="map-poi-narration" tone="lightImage"
+              playing={activeId === poiAudioId} aria-pressed={activeId === poiAudioId}
+              label={`${pageText.playAudioPrefix} ${nearestTreeText.name}`}
+              onClick={() => toggleMikmaqSpeech(poiAudioId, nearestTreeText.tts, { restart: true })}
+            />
+          ) : !trailActive && openPoiId !== nearestPoi.id && poiNarration(nearestPoi.id, nearestTreeText, "map-poi-narration")}
+          {nearbyTree && dismissedTreeId !== nearbyTree.id && (
+            <>
+              <p className="woodland-copy">{t(`trees.species.${nearbyTree.species}.greeting`)}</p>
+              <TreeNearbyPrompt tree={nearbyTree} onDismiss={() => setDismissedTreeId(nearbyTree.id)} />
+            </>
+          )}
+        </section>
       )}
 
-      {FALLBACK_REASONS[statusKey] && <LocationFallback reason={FALLBACK_REASONS[statusKey]} />}
-
-      {nearbyTree && nearbyTree.id !== dismissedTreeId && (
-        <TreeNearbyPrompt tree={nearbyTree} onDismiss={() => setDismissedTreeId(nearbyTree.id)} />
-      )}
-
-      <div className="mx-auto max-w-6xl border border-neutral-300 rounded-xl overflow-hidden">
+      <div className="isolate mx-auto max-w-6xl border border-black/10 dark:border-white/15 rounded-3xl overflow-hidden shadow-xl">
         <MapContainer
           center={initialCenter}
           zoom={16}
           minZoom={15}
           maxZoom={19}
-          style={{ height: "85vh", width: "100%" }}
-          whenCreated={setMap}
+          style={{ height: "78vh", width: "100%" }}
           maxBounds={siteBounds.pad(0.15)}
           maxBoundsViscosity={1.0}
           scrollWheelZoom={true}
         >
+          <MapInstance onReady={setMap} />
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution={t("map.attribution")}
@@ -369,8 +427,8 @@ export default function MapView() {
             className="leaflet-top leaflet-right"
             style={{ pointerEvents: "none" }}
           >
-            <div className="m-2 bg-white/90 rounded-md shadow px-2 py-1 text-xs font-semibold text-neutral-800 flex flex-col items-center">
-              <span>{t("map.north")}</span>
+            <div className="m-2 woodland-surface rounded-md shadow px-2 py-1 woodland-copy font-normal woodland-ink flex flex-col items-center">
+              <span>{pageText.northLabel || "North"}</span>
               <span>↑</span>
             </div>
           </div>
@@ -378,7 +436,7 @@ export default function MapView() {
           <Polygon
             positions={SITE_BOUNDS_COORDS}
             pathOptions={{
-              color: "green",
+              color: "#3E5566",
               weight: 2,
               fillOpacity: 0,
             }}
@@ -387,9 +445,9 @@ export default function MapView() {
           <Polygon
             positions={REWILDING_COORDS}
             pathOptions={{
-              color: "darkgreen",
+              color: "#6B4F3A",
               weight: 2,
-              fillColor: "#3fbf3f",
+              fillColor: "#C9B79C",
               fillOpacity: 0.1,
             }}
           />
@@ -397,105 +455,97 @@ export default function MapView() {
           <Polyline
             positions={PATH_COORDS}
             pathOptions={{
-              color: "#2c7be5",
+              color: "#315A85",
               weight: 3,
               dashArray: "6 6",
             }}
           />
 
-          <NamedMarker name={t("map.places.dock.name")} position={POINTS.dock} icon={defaultIcon}>
+          <NamedMarker position={POINTS.dock} icon={defaultIcon} name={dockText.name || "Dock"}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.dock.name")}
-            </Tooltip>
-          </NamedMarker>
-
-          <NamedMarker name={t("map.places.trailhead.name")} position={POINTS.trailhead} icon={ICONS.trailhead}>
-            <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.trailhead.name")}
+              {dockText.name || "Dock"}
             </Tooltip>
             <Popup>
-              <strong>{t("map.places.trailhead.name")}</strong>
-              <p>{t("map.places.trailhead.description")}</p>
+              <h3>{dockText.name || "Dock"}</h3>
+              <p>{dockText.desc}</p>
             </Popup>
           </NamedMarker>
 
-          <NamedMarker name={t("map.places.farmhouse.name")} position={POINTS.farmhouseFoundation} icon={ICONS.farmhouse}>
+          <NamedMarker position={POINTS.trailhead} icon={ICONS.trailhead} name={trailheadText.name || "Trailhead"} eventHandlers={popupEvents("trailhead")}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.farmhouse.name")}
+              {trailheadText.name || "Trailhead"}
             </Tooltip>
             <Popup>
-              <strong>{t("map.places.farmhouse.name")}</strong>
-              <p>{t("map.places.farmhouse.description")}</p>
+              {popupContent("trailhead", trailheadText, "Trailhead", "Main entrance to the woodland trails.")}
             </Popup>
           </NamedMarker>
 
-          <NamedMarker name={t("map.places.well.name")} position={POINTS.well} icon={ICONS.well}>
+          <NamedMarker
+            position={POINTS.farmhouseFoundation}
+            icon={ICONS.farmhouse}
+            name={farmhouseText.name || "Farmhouse Foundation"} eventHandlers={popupEvents("farmhouse")}
+          >
             <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.well.name")}
+              {farmhouseText.name || "Farmhouse Foundation"}
             </Tooltip>
             <Popup>
-              <strong>{t("map.places.well.name")}</strong>
-              <p>{t("map.places.well.description")}</p>
+              {popupContent("farmhouse", farmhouseText, "Farmhouse Foundation", "The remains of an early farmhouse.")}
             </Popup>
           </NamedMarker>
 
-          <NamedMarker name={t("map.places.sittingArea.name")} position={POINTS.sittingArea} icon={ICONS.sittingArea}>
+          <NamedMarker position={POINTS.well} icon={ICONS.well} name={wellText.name || "Well"} eventHandlers={popupEvents("well")}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.sittingArea.name")}
+              {wellText.name || "Well"}
             </Tooltip>
             <Popup>
-              <strong>{t("map.places.sittingArea.name")}</strong>
-              <p>{t("map.places.sittingArea.description")}</p>
+              {popupContent("well", wellText, "Well", "This old well supplied water to the area.")}
             </Popup>
           </NamedMarker>
 
-          <NamedMarker name={t("map.places.yellowBirch.name")} position={POINTS.yellowBirch} icon={ICONS.yellowBirch}>
+          <NamedMarker position={POINTS.sittingArea} icon={ICONS.sittingArea} name={sittingAreaText.name || "Sitting Area"} eventHandlers={popupEvents("sittingArea")}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.yellowBirch.name")}
+              {sittingAreaText.name || "Sitting Area"}
             </Tooltip>
             <Popup>
-              <strong>{t("map.places.yellowBirch.name")}</strong>
-              <p>{t("map.places.yellowBirch.description")}</p>
+              {popupContent("sittingArea", sittingAreaText, "Sitting Area", "A quiet place to rest and observe nature.")}
             </Popup>
           </NamedMarker>
 
-          <NamedMarker name={t("map.places.labyrinth.name")} position={POINTS.labyrinthEntrance} icon={ICONS.labyrinth}>
+          <NamedMarker position={POINTS.yellowBirch} icon={ICONS.yellowBirch} name={yellowBirchText.name || "Coastal Yellow Birch"} eventHandlers={popupEvents("yellowBirch")}>
             <Tooltip direction="top" offset={[0, -8]} permanent>
-              {t("map.places.labyrinth.name")}
+              {yellowBirchText.name || "Coastal Yellow Birch"}
             </Tooltip>
             <Popup>
-              <strong>{t("map.places.labyrinth.name")}</strong>
-              <p>{t("map.places.labyrinth.description")}</p>
+              {popupContent("yellowBirch", yellowBirchText, "Coastal Yellow Birch", "An important tree species for biodiversity.")}
+            </Popup>
+          </NamedMarker>
+
+          <NamedMarker position={POINTS.labyrinthEntrance} icon={ICONS.labyrinth} name={labyrinthText.name || "Labyrinth Entrance"}>
+            <Tooltip direction="top" offset={[0, -8]} permanent>
+              {labyrinthText.name || "Labyrinth Entrance"}
+            </Tooltip>
+            <Popup>
+              <strong>{labyrinthText.name || "Labyrinth Entrance"}</strong>
+              <p>
+                {labyrinthText.desc ||
+                  "Entrance to the small woodland labyrinth."}
+              </p>
             </Popup>
           </NamedMarker>
 
           {userLocation && (
-            <NamedMarker name={t("map.userMarker")} position={userLocation} icon={defaultIcon}>
+            <NamedMarker position={userLocation} icon={defaultIcon} name={pageText.youAreHereTooltip || "You are here"}>
               <Tooltip direction="top" offset={[0, -8]} permanent>
-                {t("map.userMarker")}
+                {pageText.youAreHereTooltip || "You are here"}
               </Tooltip>
             </NamedMarker>
           )}
         </MapContainer>
       </div>
 
-      {nearestPoi && (
-        <div className="fixed bottom-6 right-6 z-[1000]">
-          <button
-            type="button"
-            onClick={handlePlayAudio}
-            className="px-4 py-3 rounded-full shadow-lg bg-green-600 text-white font-semibold text-sm hover:bg-green-700"
-          >
-            {t("map.playAudio", {
-              name: t(nearestPoi.poi.nameKey),
-              distance: nearestPoi.distance.toFixed(1),
-            })}
-          </button>
-        </div>
-      )}
-
-      <p className="mt-3 text-center text-xs text-neutral-600">
-        {t("map.footnote")}
+      <p className="mt-4 text-center woodland-copy woodland-ink">
+        {pageText.disclaimer ||
+          "Map bounds, paths, and Talking Trees are approximations to support on-site navigation and education."}
       </p>
     </div>
   );

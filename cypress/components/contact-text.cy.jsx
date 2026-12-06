@@ -14,6 +14,7 @@ import { mount } from "cypress/react";
 import Contact from "../../src/pages/Contact.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 
 /**
  * Purpose: Mount the page with the Language Selector beside it.
@@ -23,8 +24,12 @@ import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 function mountPage() {
   return mount(
     <LanguageProvider>
-      <LanguageSelector />
-      <Contact />
+      <header className="woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent">
+        <LanguageSelector />
+      </header>
+      <PrerecordedAudioProvider>
+        <Contact />
+      </PrerecordedAudioProvider>
     </LanguageProvider>
   );
 }
@@ -48,7 +53,7 @@ describe("Contact page text", () => {
     cy.contains("h1", "Formulaire de contact et de demande").should("exist");
     cy.contains("button", "Envoyer le code").should("exist");
     cy.contains("button", "Envoyer la demande").should("exist");
-    cy.get('select[name="inquiryType"] option').first().should("have.text", "Choisir une option");
+    cy.get('select[name="inquiryType"] option').first().should("have.text", "Sélectionnez une option");
   });
 
   it("switches language and error text without a reload or losing typed text", () => {

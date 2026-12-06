@@ -9,7 +9,8 @@
 /*Parallax css was added because there is no support for it with tailwindcss*/
 
 /* Styling for the parallax section of the gallery page */
-.parallax-container {
+
+.Gallery .parallax-container {
   position: relative;
   height: 600px;
   background-size: cover;
@@ -19,23 +20,24 @@
 }
 
 /* SCRUM-68: no parallax for visitors who asked for reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .parallax-container {
+
+@media  (prefers-reduced-motion: reduce)  {
+.Gallery .parallax-container {
     background-attachment: scroll;
   }
 }
 
-.parallax-content {
+.Gallery .parallax-content {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  color: white;
+  color: var(--woodland-text);
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
 }
 
-.parallax-heading {
+.Gallery .parallax-heading {
   font-size: 3rem;
-  font-weight: bold;
+  font-weight: 400;
 }

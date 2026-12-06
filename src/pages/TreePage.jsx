@@ -16,12 +16,14 @@
 
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 import { useText } from "../i18n/useText";
 import { getTreeById } from "../talkingTrees/trees";
 import { markTreeFound } from "../talkingTrees/foundTrees"; // SCRUM-76
 import { BUTTON_CLASSES } from "../Components/controlStyles";
 import TreeKnotHole from "../Components/TreeKnotHole"; // SCRUM-78 (draws the TreeCharacter)
 import TreeAudio from "../Components/TreeAudio";
+import TreeAdventure from "../Components/TreeAdventure";
 import WoodlandGuide from "../Components/WoodlandGuide"; // SCRUM-77
 import GentleMessage from "../Components/GentleMessage"; // SCRUM-75
 
@@ -32,6 +34,7 @@ import GentleMessage from "../Components/GentleMessage"; // SCRUM-75
  */
 export default function TreePage() {
   const t = useText();
+  const { language } = useLanguage();
   const { treeId } = useParams();
   const tree = getTreeById(treeId);
   const [speaking, setSpeaking] = useState(false); // true while this tree's recording plays
@@ -53,28 +56,29 @@ export default function TreePage() {
 
   // Back link shared by both views
   const backLink = (
-    <Link to="/trees" className={BUTTON_CLASSES} data-cy="tree-back-link">
+    <Link to="/trees" className={`${BUTTON_CLASSES} woodland-action`} data-cy="tree-back-link">
       {t("trees.page.backToList")}
     </Link>
   );
 
   if (!tree) {
     return (
-      <section className="mx-auto max-w-3xl px-4 sm:px-6 py-8" data-cy="tree-page">
-        <h1 className="text-3xl leading-[1.2] mb-4">{t("trees.page.title")}</h1>
+      <section className="woodland-tree woodland-content mx-auto max-w-3xl px-4 sm:px-6 py-8" data-cy="tree-page">
+        <h1 className="text-3xl woodland-line mb-4">{t("trees.page.title")}</h1>
         <div className="flex items-center gap-3 mb-6">
           <WoodlandGuide size={56} />
-          <p className="text-lg leading-[1.2]" data-cy="tree-unknown">{t("trees.page.unknown")}</p>
+          <p className="text-lg woodland-line" data-cy="tree-unknown">{t("trees.page.unknown")}</p>
         </div>
         {backLink}
       </section>
     );
   }
 
-  const facts = t(`trees.species.${tree.species}.facts`);
+  const useAdventure = language === "en" || language === "fr";
+  const facts = useAdventure ? [] : t(`trees.species.${tree.species}.facts`);
 
   return (
-    <section className="mx-auto max-w-3xl px-4 sm:px-6 py-8" data-cy="tree-page">
+    <section className={`woodland-tree woodland-content mx-auto px-4 sm:px-6 py-8 ${useAdventure ? "max-w-6xl" : "max-w-3xl"}`} data-cy="tree-page">
       {showFound && (
         <div className="mb-4" data-cy="scan-confirmation">
           <GentleMessage kind="good" onDismiss={() => setDismissedKey(location.key)}>
@@ -103,25 +107,31 @@ export default function TreePage() {
           )}
         </div>
       )}
-      <h1 className="text-3xl leading-[1.2] mb-4" data-cy="tree-name">
-        {t(`trees.species.${tree.species}.name`)}
-      </h1>
-      <TreeKnotHole species={tree.species} speaking={speaking} className="mx-auto mb-4 !max-w-[160px] sm:!max-w-[240px]" />
-      <div className="mb-4 flex flex-col items-start gap-3">
-        <TreeAudio tree={tree} onSpeakingChange={setSpeaking} />
-      </div>
-      <p className="text-lg leading-[1.2] mb-4" data-cy="tree-greeting">
-        {t(`trees.species.${tree.species}.greeting`)}
-      </p>
-      <ul
-        aria-label={t("trees.page.factsLabel")}
-        className="list-disc pl-6 mb-6 flex flex-col gap-2 text-lg leading-[1.2]"
-        data-cy="tree-facts"
-      >
-        {(Array.isArray(facts) ? facts : []).map((fact, i) => (
-          <li key={i}>{fact}</li>
-        ))}
-      </ul>
+      {useAdventure ? (
+        <TreeAdventure key={tree.id} tree={tree} />
+      ) : (
+        <>
+          <h1 className="text-3xl woodland-line mb-4" data-cy="tree-name">
+            {t(`trees.species.${tree.species}.name`)}
+          </h1>
+          <TreeKnotHole species={tree.species} speaking={speaking} animate={false} className="mx-auto mb-4 !max-w-[160px] sm:!max-w-[240px]" />
+          <div className="mb-4 flex flex-col items-start gap-3">
+            <TreeAudio tree={tree} onSpeakingChange={setSpeaking} />
+          </div>
+          <p className="text-lg woodland-line mb-4" data-cy="tree-greeting">
+            {t(`trees.species.${tree.species}.greeting`)}
+          </p>
+          <ul
+            aria-label={t("trees.page.factsLabel")}
+            className="list-disc pl-6 mb-6 flex flex-col gap-2 text-lg woodland-line"
+            data-cy="tree-facts"
+          >
+            {(Array.isArray(facts) ? facts : []).map((fact, i) => (
+              <li key={i}>{fact}</li>
+            ))}
+          </ul>
+        </>
+      )}
       {backLink}
     </section>
   );

@@ -72,9 +72,9 @@ function mountBoth(lang) {
       NAMES[lang].links.forEach((name) => {
         cy.get(`footer a[aria-label="${name}"]`).should("have.length", 1);
       });
-      cy.get("footer a").should("have.length", 3);
+      cy.get('footer a[data-cy^="footer-"]').should("have.length", 3);
       cy.get("footer a button").should("have.length", 0);
-      cy.get("footer button").should("have.length", 0);
+      cy.get('footer button[type="submit"]').should("have.length", 1);
     });
   });
 });

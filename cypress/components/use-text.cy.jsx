@@ -17,11 +17,12 @@ import { useText, lookupText } from "../../src/i18n/useText.js";
 import { LANGUAGE_STATUS } from "../../src/i18n/languageStatus.js";
 import LanguageNotice from "../../src/Components/LanguageNotice.jsx";
 import fr from "../../src/i18n/fr.js";
+import { MULTILINGUAL_CONTENT_STORE } from "../../src/content/multilingualContentStore.js";
 
 // ---------- Global constants ----------
-const TEST_KEY = "common.nav.home";
-const ENGLISH_TEXT = "Home";
-const FRENCH_TEXT = "Accueil";
+const TEST_KEY = "common.nav.trees";
+const ENGLISH_TEXT = "Talking Trees";
+const FRENCH_TEXT = "Arbres parlants";
 
 /**
  * Purpose: Small test-only component that shows t(TEST_KEY) and has one
@@ -63,14 +64,14 @@ function mountProbe() {
 }
 
 describe("useText lookup (SCRUM-8)", () => {
-  const savedFrench = fr.common.nav.home;
+  const savedFrench = fr.common.nav.trees;
 
   beforeEach(() => {
     cy.clearLocalStorage();
   });
 
   afterEach(() => {
-    fr.common.nav.home = savedFrench; // undo the "missing key" test even if it failed
+    fr.common.nav.trees = savedFrench;
   });
 
   it("returns English by default", () => {
@@ -84,15 +85,24 @@ describe("useText lookup (SCRUM-8)", () => {
     cy.get("[data-cy=probe-text]").should("have.text", FRENCH_TEXT);
   });
 
+  it("reads Rooted text first in English and French where both stores have a key", () => {
+    for (const code of ["en", "fr"]) {
+      expect(lookupText(code, "ecosystem.intro"))
+        .to.equal(MULTILINGUAL_CONTENT_STORE[code].ecosystem.intro);
+      expect(lookupText(code, "home.heroHeadline"))
+        .to.equal(MULTILINGUAL_CONTENT_STORE[code].home.heroHeadline);
+    }
+  });
+
   it("falls back to English (and warns) when a French key is missing", () => {
     // Remove the French text for this test only; afterEach puts it back
-    delete fr.common.nav.home;
+    delete fr.common.nav.trees;
 
     cy.window().then((win) => cy.spy(win.console, "warn").as("warn"));
     mountProbe();
     cy.get("[data-cy=set-fr]").click();
     cy.get("[data-cy=probe-text]").should("have.text", ENGLISH_TEXT);
-    cy.get("@warn").should("have.been.calledWithMatch", /Missing "fr" text for "common.nav.home"/);
+    cy.get("@warn").should("have.been.calledWithMatch", /Missing "fr" text for "common\.nav\.trees"/);
   });
 
   it("shows English, not Mi'kmaq, while Mi'kmaq is unverified ([ID 410])", () => {
@@ -115,33 +125,33 @@ describe("useText lookup (SCRUM-8)", () => {
   });
 
   describe("placeholders", () => {
-    const original = fr.common.nav.home;
+    const original = fr.common.nav.trees;
     afterEach(() => {
-      fr.common.nav.home = original;
+      fr.common.nav.trees = original;
     });
 
     it("fills {name} in strings", () => {
-      fr.common.nav.home = "Bonjour {name}, {name}!";
+      fr.common.nav.trees = "Bonjour {name}, {name}!";
       expect(lookupText("fr", TEST_KEY, { name: "Ana" })).to.equal("Bonjour Ana, Ana!");
     });
 
     it("leaves a placeholder with no matching value as written", () => {
-      fr.common.nav.home = "Bonjour {name} {other}";
+      fr.common.nav.trees = "Bonjour {name} {other}";
       expect(lookupText("fr", TEST_KEY, { name: "Ana" })).to.equal("Bonjour Ana {other}");
       expect(lookupText("fr", TEST_KEY)).to.equal("Bonjour {name} {other}");
     });
 
     it("returns arrays and objects unchanged", () => {
       const list = ["{name}"];
-      fr.common.nav.home = list;
+      fr.common.nav.trees = list;
       expect(lookupText("fr", TEST_KEY, { name: "Ana" })).to.equal(list);
       const obj = { a: "{name}" };
-      fr.common.nav.home = obj;
+      fr.common.nav.trees = obj;
       expect(lookupText("fr", TEST_KEY, { name: "Ana" })).to.equal(obj);
     });
 
     it("t(key, values) works through the hook", () => {
-      fr.common.nav.home = "Salut {name}";
+      fr.common.nav.trees = "Salut {name}";
       function Probe() {
         const t = useText();
         const { setLanguage } = useLanguage();

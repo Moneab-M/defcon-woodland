@@ -84,11 +84,26 @@ describe("TreeCharacter (SCRUM-56)", () => {
     });
   });
 
-  it("when not speaking the crown stays still", () => {
+  it("uses a gentle idle animation and stops all motion on request", () => {
     mountTree({ species: "whitePine" });
+    cy.get('[data-cy="tree-character-whitePine"]').should("have.attr", "data-gesture", "idle");
     cy.get('[data-cy="tree-character-crown"]').then(($c) => {
-      expect(getComputedStyle($c[0]).animationName).to.equal("none");
+      expect(getComputedStyle($c[0]).animationName).to.equal("tree-character-idle-sway");
     });
+    mountTree({ species: "whitePine", animate: false });
+    cy.get('[data-cy="tree-character-crown"]').should("have.css", "animation-name", "none");
+  });
+
+  it("has four different crown drawings and a smiling face with articulated branches", () => {
+    const crowns = new Set();
+    for (const species of Object.keys(EN)) {
+      mountTree({ species });
+      cy.get('[data-cy="tree-character-crown"]').invoke("html").then((drawing) => crowns.add(drawing));
+      cy.get('[data-cy="tree-character-face"] .tree-character-mouth path').should("exist");
+      cy.get('[data-cy="tree-character-face"] .tree-character-eye').should("have.length", 2);
+      cy.get('[data-cy^="tree-character-arm-"]').should("have.length", 2);
+    }
+    cy.then(() => expect(crowns.size).to.equal(4));
   });
 
   it("the stylesheet turns every tree-character animation off for reduced motion", () => {

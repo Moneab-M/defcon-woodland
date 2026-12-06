@@ -205,27 +205,27 @@ function ScannerPanel({ onClose, onFound, onPickFromList }) {
         aria-modal="true"
         aria-labelledby="qr-scanner-heading"
         onKeyDown={handleKeyDown}
-        className="w-full max-w-md max-h-full overflow-auto rounded-md bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/20 p-5"
+        className="w-full max-w-md max-h-full overflow-auto rounded-md woodland-surface woodland-content border woodland-status p-5"
         data-cy="scanner-dialog"
       >
-        <h2 id="qr-scanner-heading" ref={headingRef} tabIndex={-1} className="text-2xl leading-[1.2] mb-3 focus:outline-none">
+        <h2 id="qr-scanner-heading" ref={headingRef} tabIndex={-1} className="text-2xl woodland-line mb-3 focus:outline-none">
           {t("trees.scanner.title")}
         </h2>
 
         {phase === "explain" && (
           <>
-            <p className="text-lg leading-[1.2] mb-4" data-cy="scanner-explain">{t("trees.scanner.explain")}</p>
+            <p className="text-lg woodland-line mb-4" data-cy="scanner-explain">{t("trees.scanner.explain")}</p>
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                className={BUTTON_CLASSES + (waiting ? " opacity-60" : "")}
+                className={BUTTON_CLASSES + " woodland-action" + (waiting ? " opacity-60" : "")}
                 onClick={startCamera}
                 aria-disabled={waiting}
                 data-cy="scanner-turn-on"
               >
                 {t("trees.scanner.turnOn")}
               </button>
-              <button type="button" className={BUTTON_CLASSES} onClick={onClose} data-cy="scanner-not-now">
+              <button type="button" className={`${BUTTON_CLASSES} woodland-action`} onClick={onClose} data-cy="scanner-not-now">
                 {t("trees.scanner.notNow")}
               </button>
             </div>
@@ -250,12 +250,12 @@ function ScannerPanel({ onClose, onFound, onPickFromList }) {
             />
             <div className="mb-4" data-cy="scanner-status">
               {notTree ? (
-                <p role="status" className="text-lg leading-[1.2]">{t("trees.scanner.notTree")}</p>
+                <p role="status" className="text-lg woodland-line">{t("trees.scanner.notTree")}</p>
               ) : (
                 <ForestWaiting message={t("common.waiting.scanning")} className="justify-start" />
               )}
             </div>
-            <button type="button" className={BUTTON_CLASSES} onClick={onClose} data-cy="scanner-close">
+            <button type="button" className={`${BUTTON_CLASSES} woodland-action`} onClick={onClose} data-cy="scanner-close">
               {t("trees.scanner.close")}
             </button>
           </>
@@ -265,13 +265,13 @@ function ScannerPanel({ onClose, onFound, onPickFromList }) {
           <>
             <div className="flex items-center gap-3 mb-4">
               <WoodlandGuide size={56} />
-              <p role="status" className="text-lg leading-[1.2]" data-cy="scanner-denied">{t("trees.scanner.denied")}</p>
+              <p role="status" className="text-lg woodland-line" data-cy="scanner-denied">{t("trees.scanner.denied")}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <button type="button" className={BUTTON_CLASSES} onClick={onPickFromList} data-cy="scanner-pick-list">
+              <button type="button" className={`${BUTTON_CLASSES} woodland-action`} onClick={onPickFromList} data-cy="scanner-pick-list">
                 {t("trees.scanner.pickFromList")}
               </button>
-              <button type="button" className={BUTTON_CLASSES} onClick={onClose} data-cy="scanner-close">
+              <button type="button" className={`${BUTTON_CLASSES} woodland-action`} onClick={onClose} data-cy="scanner-close">
                 {t("trees.scanner.close")}
               </button>
             </div>

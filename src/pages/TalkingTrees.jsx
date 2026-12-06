@@ -22,6 +22,9 @@ import { TALKING_TREES } from "../talkingTrees/trees";
 import { getFoundTrees, resetFoundTrees } from "../talkingTrees/foundTrees"; // SCRUM-76
 import { BUTTON_CLASSES } from "../Components/controlStyles";
 import QrScanner from "../Components/QrScanner";
+import TreeCharacter from "../Components/TreeCharacter";
+import { useLanguage } from "../context/LanguageContext";
+import "../Components/TreeAdventure.css";
 
 /**
  * Purpose: Show the explanation and the list of Talking Trees.
@@ -30,6 +33,8 @@ import QrScanner from "../Components/QrScanner";
  */
 export default function TalkingTrees() {
   const t = useText();
+  const { language } = useLanguage();
+  const illustrated = language === "en" || language === "fr";
   const navigate = useNavigate();
   const { hash } = useLocation();
   const [scanning, setScanning] = useState(false);
@@ -61,14 +66,14 @@ export default function TalkingTrees() {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 sm:px-6 py-8" data-cy="trees-page">
-      <h1 className="text-3xl leading-[1.2] mb-4">{t("trees.page.title")}</h1>
-      <p className="text-lg leading-[1.2] mb-6">{t("trees.page.intro")}</p>
+    <section className={`woodland-tree woodland-content mx-auto px-4 sm:px-6 py-8 ${illustrated ? "max-w-5xl" : "max-w-3xl"}`} data-cy="trees-page">
+      <h1 className="text-3xl woodland-line mb-4">{t("trees.page.title")}</h1>
+      <p className="text-lg woodland-line mb-6">{t("trees.page.intro")}</p>
 
       <button
         type="button"
         ref={scanButtonRef}
-        className={`${BUTTON_CLASSES} mb-6`}
+        className={`${BUTTON_CLASSES} woodland-action mb-6`}
         onClick={() => setScanning(true)}
         data-cy="open-scanner"
       >
@@ -82,18 +87,24 @@ export default function TalkingTrees() {
       />
 
       {found.length > 0 && (
-        <p className="text-lg leading-[1.2] mb-3" data-cy="found-count">
+        <p className="text-lg woodland-line mb-3" data-cy="found-count">
           {t("trees.milestones.count", { count: found.length, total: TALKING_TREES.length })}
         </p>
       )}
-      <ul ref={listRef} tabIndex={-1} aria-label={t("trees.page.listLabel")} className="flex flex-col items-start gap-3 list-none p-0 focus:outline-none">
+      <ul ref={listRef} tabIndex={-1} aria-label={t("trees.page.listLabel")}
+        className={`list-none p-0 ${illustrated ? "tree-cast" : "flex flex-col items-start gap-3"}`}>
         {TALKING_TREES.map((tree) => (
-          <li key={tree.id} className="flex flex-wrap items-center gap-3">
-            <Link to={`/trees/${tree.id}`} className={BUTTON_CLASSES} data-cy={`tree-link-${tree.id}`}>
+          <li key={tree.id} className={illustrated ? "tree-cast-card" : "flex flex-wrap items-center gap-3"}>
+            <Link to={`/trees/${tree.id}`} className={`${BUTTON_CLASSES} woodland-action ${illustrated ? "tree-cast-link" : ""}`} data-cy={`tree-link-${tree.id}`}>
+              {illustrated && (
+                <span className="tree-cast-art" aria-hidden="true">
+                  <TreeCharacter species={tree.species} animate={false} />
+                </span>
+              )}
               {t(`trees.species.${tree.species}.name`)}
             </Link>
             {found.includes(tree.id) && (
-              <span className="inline-flex items-center gap-1 text-lg leading-[1.2]" data-cy={`tree-found-${tree.id}`}>
+              <span className="inline-flex items-center gap-1 text-lg woodland-line" data-cy={`tree-found-${tree.id}`}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
                   <path d="M2 18 C2 8 10 2 18 2 C18 12 12 18 2 18 Z" fill="#C9A227" stroke="#6B4F3A" strokeWidth="1" />
                 </svg>
@@ -104,7 +115,7 @@ export default function TalkingTrees() {
         ))}
       </ul>
       {found.length > 0 && (
-        <button type="button" className={`${BUTTON_CLASSES} mt-6`} onClick={handleReset} data-cy="reset-found-trees">
+        <button type="button" className={`${BUTTON_CLASSES} woodland-action mt-6`} onClick={handleReset} data-cy="reset-found-trees">
           {t("trees.milestones.reset")}
         </button>
       )}

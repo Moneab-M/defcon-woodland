@@ -12,6 +12,7 @@ import { mount } from "cypress/react";
 import Contact from "../../src/pages/Contact.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 
 /** Purpose: Mount the Contact page with the Language Selector and a stubbed window.alert. */
 function mountPage() {
@@ -19,7 +20,9 @@ function mountPage() {
   mount(
     <LanguageProvider>
       <LanguageSelector />
-      <Contact />
+      <PrerecordedAudioProvider>
+        <Contact />
+      </PrerecordedAudioProvider>
     </LanguageProvider>
   );
 }

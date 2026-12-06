@@ -9,11 +9,11 @@ class SendConfirmationSerializer(serializers.Serializer):
     email = serializers.EmailField()
     fullName = serializers.CharField(max_length=200)
     inquiryType = serializers.CharField(max_length=200)
-    message = serializers.CharField()
+    message = serializers.CharField(max_length=500, allow_blank=True, default="")
 
 class VerifyOtpSerializer(serializers.Serializer):
     email = serializers.EmailField()
-    otp = serializers.CharField(min_length=6, max_length=6)
+    otp = serializers.RegexField(r"^[0-9]{6}$")
 
 class SightingGeoSerializer(GeoFeatureModelSerializer):
     class Meta:

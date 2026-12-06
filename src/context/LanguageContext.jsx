@@ -1,38 +1,50 @@
 /**
  * @file LanguageContext.jsx
  * @description Stores the visitor's Selected Language (English, French or Mi'kmaq) for the
- * whole website, and remembers it when the visitor changes pages or reloads.
+ * whole website, remembers it when the visitor changes pages or reloads, and provides
+ * hooks for Localized Page & Tree Text Lookup.
  *
  * Author: Moneab Milad (DEFCON)
- * Jira: SCRUM-6 | SRS: [ID 101], [ID 304]
+ * Jira: SCRUM-6, SCRUM-8 | SRS: [ID 101], [ID 201], [ID 304], [ID 410]
  *
  * COTS (Commercial Off-The-Shelf Software):
  * - React Context: https://react.dev/reference/react/createContext
- *
- * Notes:
- * - This file only stores the language. The Language Selector control is SCRUM-7,
- *   and translated Page Text is SCRUM-8.
- * - "mic" is the ISO 639-3 code for Mi'kmaq.
  */
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import {
+  getLocalizedPageText,
+  getLocalizedTreeText,
+  isLanguageVerified,
+  lookupLocalizedText,
+  MIKMAQ_DIALECT_VERIFIED,
+  MIKMAQ_UNVERIFIED_NOTICE,
+  MULTILINGUAL_CONTENT_STORE,
+  setMikmaqDialectVerified,
+} from "../content/multilingualContentStore";
 
 // ---------- Global constants ----------
 export const SUPPORTED_LANGUAGES = ["en", "fr", "mic"]; // English, French, Mi'kmaq
 export const DEFAULT_LANGUAGE = "en";                   // [ID 101]: English on first visit
-const STORAGE_KEY = "wc_selected_language";             // localStorage key
+export const STORAGE_KEY = "wc_selected_language";      // localStorage key
+
+export {
+  getLocalizedPageText,
+  getLocalizedTreeText,
+  isLanguageVerified,
+  lookupLocalizedText,
+  MIKMAQ_DIALECT_VERIFIED,
+  MIKMAQ_UNVERIFIED_NOTICE,
+  MULTILINGUAL_CONTENT_STORE,
+  setMikmaqDialectVerified,
+};
 
 const LanguageContext = createContext(null);
 
 /**
  * Purpose: Read the saved language from localStorage, falling back to the default.
- *
- * Parameters:
- * - None
- *
- * Returns: one of SUPPORTED_LANGUAGES
  */
-function getStoredLanguage() {
+export function getStoredLanguage() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     return SUPPORTED_LANGUAGES.includes(saved) ? saved : DEFAULT_LANGUAGE;
@@ -42,22 +54,37 @@ function getStoredLanguage() {
 }
 
 /**
- * Purpose: Provide the Selected Language to every component inside it.
- *
- * Parameters:
- * - children: the components to wrap (the whole App)
- *
- * Pseudo-code:
- * 1. Start with the saved language, or English.
- * 2. When the language changes, save it and set <html lang="..."> for screen readers.
- * 3. Share { language, setLanguage } with all child components.
+ * Purpose: Return the appropriate Web Speech API BCP-47 voice tag for the
+ * current Selected Language.
  */
-export function LanguageProvider({ children }) {
+export function getSpeechLang(language) {
+  if (language === "fr") return "fr-CA";
+  if (language === "mic") return "en-CA";
+  return "en-CA";
+}
+
+/**
+ * Purpose: Provide the Selected Language to every component inside it.
+ */
+export function LanguageProvider({ children, initialMikmaqVerified }) {
   const [language, setLanguageState] = useState(getStoredLanguage);
+  const [mikmaqVerified, setMikmaqVerifiedState] = useState(() => {
+    if (typeof initialMikmaqVerified === "boolean") {
+      setMikmaqDialectVerified(initialMikmaqVerified);
+      return initialMikmaqVerified;
+    }
+    return isLanguageVerified("mic");
+  });
 
   // Change the language; ignore anything that is not a supported code
   const setLanguage = (lang) => {
     if (SUPPORTED_LANGUAGES.includes(lang)) setLanguageState(lang);
+  };
+
+  const setMikmaqVerified = (verified) => {
+    const next = Boolean(verified);
+    setMikmaqDialectVerified(next);
+    setMikmaqVerifiedState(next);
   };
 
   useEffect(() => {
@@ -69,8 +96,26 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = language;
   }, [language]);
 
+  const value = useMemo(() => {
+    const isVerified = language === "mic" ? mikmaqVerified : isLanguageVerified(language);
+    const isMikmaqUnverified = language === "mic" && !isVerified;
+
+    return {
+      language,
+      setLanguage,
+      isVerified,
+      mikmaqVerified,
+      setMikmaqVerified,
+      isMikmaqUnverified,
+      speechLang: getSpeechLang(language),
+      getPageText: (pageKey) => getLocalizedPageText(pageKey, language),
+      getTreeText: (treeId) => getLocalizedTreeText(treeId, language),
+      t: (path) => lookupLocalizedText(path, language),
+    };
+  }, [language, mikmaqVerified]);
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
@@ -78,15 +123,47 @@ export function LanguageProvider({ children }) {
 
 /**
  * Purpose: Let any component read or change the Selected Language.
- *
- * Usage: const { language, setLanguage } = useLanguage();
- *
- * Returns: { language, setLanguage }
+ * Falls back gracefully to the stored/default language if a component is mounted
+ * standalone in a unit/component test without <LanguageProvider>.
  */
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) {
-    throw new Error("useLanguage must be used inside <LanguageProvider>");
+    const fallbackLang = getStoredLanguage();
+    const isVerified = isLanguageVerified(fallbackLang);
+    return {
+      language: fallbackLang,
+      setLanguage: () => {},
+      isVerified,
+      mikmaqVerified: isLanguageVerified("mic"),
+      setMikmaqVerified: setMikmaqDialectVerified,
+      isMikmaqUnverified: fallbackLang === "mic" && !isVerified,
+      speechLang: getSpeechLang(fallbackLang),
+      getPageText: (pageKey) => getLocalizedPageText(pageKey, fallbackLang),
+      getTreeText: (treeId) => getLocalizedTreeText(treeId, fallbackLang),
+      t: (path) => lookupLocalizedText(path, fallbackLang),
+    };
   }
   return context;
+}
+
+/**
+ * Purpose: Convenience hook for a page or component to read its localized
+ * Page Text slice and common UI strings in the Selected Language.
+ */
+export function usePageText(pageKey) {
+  const ctx = useLanguage();
+  const pageText = useMemo(
+    () => getLocalizedPageText(pageKey, ctx.language),
+    [pageKey, ctx.language, ctx.mikmaqVerified]
+  );
+  const commonText = useMemo(
+    () => getLocalizedPageText("common", ctx.language),
+    [ctx.language, ctx.mikmaqVerified]
+  );
+  return {
+    ...ctx,
+    pageText,
+    commonText,
+  };
 }

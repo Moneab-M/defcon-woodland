@@ -14,6 +14,8 @@
  * - fr.js and mic.js must use the same keys.
  */
 
+import { treeAdventureEn } from "./treeAdventure";
+
 const en = {
   // Text shared by every page (header, footer, language controls)
   common: {
@@ -32,6 +34,7 @@ const en = {
       noTreeNearby: "No talking tree is close by yet. Keep walking, the forest will tell you.",
     },
     nav: {
+      mainLabel: "Main navigation",
       home: "Home",
       about: "About",
       ecosystem: "Ecosystem",
@@ -41,6 +44,7 @@ const en = {
       trees: "Talking Trees",
       contact: "Contact",
       menu: "Menu",
+      openMenu: "Open navigation menu",
       closeMenu: "Close menu",
     },
     siteName: "Woodland Conservation Area",
@@ -51,6 +55,11 @@ const en = {
       play: "Play image description",
       stop: "Stop image description",
       unavailable: "This picture's audio description is not ready yet.",
+    },
+    sectionAudio: {
+      play: "Read aloud",
+      stop: "Stop reading",
+      unavailable: "This section's audio recording is not ready yet.",
     },
     theme: {
       toggleLabel: "Toggle light and dark mode",
@@ -278,7 +287,7 @@ const en = {
       },
       readAloud: {
         question: "How does the Read Aloud feature work?",
-        answer: "The Read Aloud button uses the browser’s Text-to-Speech engine to speak the text out loud. You can pause or resume using the spacebar.",
+        answer: "On this page, use the speaker buttons to listen to prerecorded narration. Click or tap a button, or focus it and press Enter or Space. Activate the same button again to stop. When you play it again, the recording starts from the beginning. Starting another section stops the current recording.",
       },
       phone: {
         question: "Can I use this site on my phone?",
@@ -443,6 +452,7 @@ const en = {
   },
   // Talking Trees
   trees: {
+    adventure: treeAdventureEn,
     // SCRUM-75: shown after a tree sign is found by scanning
     found: "You found the {name}.",
     // SCRUM-76: found trees and milestones (kept on this device only)

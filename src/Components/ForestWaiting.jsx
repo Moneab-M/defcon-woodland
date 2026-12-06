@@ -14,6 +14,8 @@
 
 import WoodlandGuide from "./WoodlandGuide";
 
+import "./ForestWaiting.css";
+
 const LEAF_COLOURS = ["#C9A227", "#B9772E", "#5F7A8A"];
 
 /**
