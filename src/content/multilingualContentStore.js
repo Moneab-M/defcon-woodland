@@ -99,7 +99,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
 
     home: {
       heroBadge: "ST. MARGARET'S BAY STEWARDSHIP",
-      heroHeadline: "Rooted in purpose,\ngrowing for tomorrow.",
+      heroHeadline: "Nurturing nature today, sustaining life tomorrow.",
       welcomePrefix: "Welcome to the",
       welcomeHighlight: "Woodland Conservation Site",
       heroSubtitle:
@@ -109,9 +109,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
       aboutLabel: "ABOUT US • WHAT WE DO",
       whatWeDoHeading: "What We Do",
       missionStatement:
-        "We keep our mission simple: Restore. Educate. Sustain. By focusing on native species and evidence-based conservation methods, we ensure that every tree we protect is a step toward a resilient, healthy ecosystem.",
+        "Our purpose is rooted in three commitments: Restore. Educate. Sustain. Through thoughtful conservation and native species protections, we cultivate stronger ecosystems for today and tomorrow.",
       missionSubtext:
-        "At the St. Margaret's Bay Woodland Conservation Site, we believe that true restoration starts with collective action. Founded by a dedicated community of nature stewards, our work empowers visitors to protect local habitats, restore biodiversity, and teach future generations the value of sustainable woodland care.",
+        "Rooted in community and driven by conservation, St. Margaret’s Bay Woodland Conservation Site is dedicated to restoring local ecosystems and protecting natural habitats. Through community engagement and environmental education, we empower people to make a lasting difference for generations to come.",
       cards: [
         {
           id: "conservation",
@@ -873,7 +873,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
 
     home: {
       heroBadge: "INTENDANCE DE LA BAIE ST. MARGARET",
-      heroHeadline: "Enracinés dans l'action,\ncultiver demain.",
+      heroHeadline: "Prendre soin de la nature aujourd’hui, préserver la vie demain.",
       welcomePrefix: "Bienvenue sur le",
       welcomeHighlight: "Site de conservation Woodland",
       heroSubtitle:
@@ -883,9 +883,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
       aboutLabel: "À PROPOS • CE QUE NOUS FAISONS",
       whatWeDoHeading: "Ce que nous faisons",
       missionStatement:
-        "Notre mission est simple : Restaurer. Éduquer. Préserver. En misant sur les espèces indigènes et des méthodes de conservation éprouvées, chaque arbre protégé renforce la résilience de notre écosystème.",
+        "Notre raison d’être repose sur trois engagements : Restaurer. Éduquer. Préserver. Grâce à des pratiques de conservation réfléchies et à la protection des espèces indigènes, nous renforçons les écosystèmes d’aujourd’hui et de demain.",
       missionSubtext:
-        "Au site de conservation boisé de la baie St. Margaret, nous croyons que la véritable restauration commence par l'action collective. Fondé par des passionnés de la nature, notre mouvement permet aux citoyens de protéger les habitats locaux, de restaurer la biodiversité et de transmettre aux générations futures la valeur de l'intendance durable.",
+        "Ancré dans la communauté et guidé par la conservation, le site de conservation boisé de la baie St. Margaret se consacre à la restauration des écosystèmes locaux et à la protection des habitats naturels. Grâce à la participation communautaire et à l’éducation environnementale, nous donnons aux gens les moyens d’avoir un impact durable pour les générations à venir.",
       cards: [
         {
           id: "conservation",

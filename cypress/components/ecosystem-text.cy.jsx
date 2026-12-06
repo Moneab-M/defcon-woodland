@@ -44,7 +44,7 @@ describe("Ecosystem page text", () => {
     cy.get("h1").should("contain.text", "Ecosystem");
     cy.contains("h3", "Flora").should("exist");
     cy.get('button[aria-label="Read aloud: Ecosystem"]').should("exist");
-    cy.get('img[alt="Lake"]').should("exist");
+    cy.get('img[alt="Wooded hills, clouds and sky reflected in calm lake water"]').should("exist");
   });
 
   it("shows French text, aria-label and alt text", () => {
@@ -53,7 +53,7 @@ describe("Ecosystem page text", () => {
     cy.get("h1").should("contain.text", "Écosystème");
     cy.contains("h3", "Flore").should("exist");
     cy.get('button[aria-label="Écouter cette section: Écosystème"]').should("exist");
-    cy.get('img[alt="Lac"]').should("exist");
+    cy.get('img[alt="Des collines boisées et des nuages se reflètent dans l’eau calme d’un lac"]').should("exist");
     cy.contains("Bouleaux jaunes").should("exist");
   });
 });

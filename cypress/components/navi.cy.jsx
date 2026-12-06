@@ -43,7 +43,7 @@ function mountNavbar() {
 describe("Header Page Text (SCRUM-8)", () => {
   beforeEach(() => {
     cy.clearLocalStorage();
-    cy.viewport(1280, 800);
+    cy.viewport(1440, 800);
   });
 
   it("shows English nav links by default", () => {

@@ -12,6 +12,7 @@ import { FaMapMarkerAlt } from "react-icons/fa";
 import { usePageText } from "../context/LanguageContext";
 import { useText } from "../i18n/useText";
 import DetailDialog from "../Components/DetailDialog";
+import useSlideshowPreference from "../Components/useSlideshowPreference";
 import DetailTrigger from "../Components/DetailTrigger";
 import LivingForestTwin from "../Components/LivingForestTwin";
 import SectionAudioButton from "../Components/SectionAudioButton";
@@ -193,17 +194,23 @@ export default function Home({ sectionRecordings }) {
   const t = useText();
   const [featuredOpener, setFeaturedOpener] = useState(null);
   const [heroIndex, setHeroIndex] = useState(0);
+
+  // SCRUM-68: playback is controlled through Accessibility Settings.
+  const { paused: slidesPaused } = useSlideshowPreference();
   const welcomePrefix = pageText.welcomePrefix || "Welcome to the";
   const welcomeHighlight = pageText.welcomeHighlight || "Woodland Conservation Site";
 
-  // Rotate hero images every 6 seconds
+  // Rotate hero images every 6 seconds unless paused.
   useEffect(() => {
+    if (slidesPaused) return undefined;
+
     const id = setInterval(
       () => setHeroIndex((prev) => (prev + 1) % heroImages.length),
       6000
     );
+
     return () => clearInterval(id);
-  }, []);
+  }, [slidesPaused]);
 
   const featuredSpecies = pageText.featuredSpecies || {};
   const featuredName = featuredSpecies.name || "Yellow Birch";
@@ -235,7 +242,7 @@ export default function Home({ sectionRecordings }) {
           {/* Editorial Headline */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight whitespace-pre-line woodland-line">
             {pageText.heroHeadline ||
-              "Rooted in purpose,\ngrowing for tomorrow."}
+              "Nurturing nature today, sustaining life tomorrow."}
           </h1>
 
           {/* Subtitle / Welcome line (preserves baseline test string in English) */}
@@ -274,16 +281,31 @@ export default function Home({ sectionRecordings }) {
           </div>
         </div>
 
-        {/* Hidden rotating image preloaders for accessibility/test compatibility */}
-        <div className="sr-only" aria-hidden="true">
-          {heroImages.map((src, idx) => (
-            <img
-              key={idx}
-              src={src}
-              alt=""
-              className={heroIndex === idx ? "opacity-100" : "opacity-0"}
-            />
-          ))}
+        {/* SCRUM-68: accessible woodland slideshow */}
+        <div className="relative z-10 w-full max-w-3xl mx-auto mt-10 px-6">
+          <div
+            data-cy="hero-slideshow"
+            className="relative w-full h-48 sm:h-64 lg:h-72 overflow-hidden rounded-2xl border woodland-surface"
+          >
+            {heroImages.map((src, idx) => (
+              <img
+                key={idx}
+                src={src}
+                alt={
+                  heroIndex === idx
+                    ? pageText.woodlandImageAlts?.[idx] ||
+                      t("home.hero.imageAlt")
+                    : ""
+                }
+                aria-hidden={heroIndex !== idx}
+                className={`object-cover absolute inset-0 w-full h-full transition-opacity duration-1000 motion-reduce:transition-none ${
+                  heroIndex === idx ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
+
+
         </div>
       </section>
 

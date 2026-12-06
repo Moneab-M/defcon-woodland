@@ -4,11 +4,15 @@
 */
 import React, { useEffect, useId, useState } from "react";
 import { usePageText } from "../context/LanguageContext";
+import { useText } from "../i18n/useText";
+import useSlideshowPreference from "./useSlideshowPreference";
 
 const AccessibilityTab = () => {
   const { commonText } = usePageText("common");
   const acc = commonText.accessibility || {};
   const id = useId();
+  const t = useText();
+  const { paused, toggle } = useSlideshowPreference();
 
   // Load saved settings from localStorage or fallback to defaults
   const [textSize, setTextSize] = useState(
@@ -117,6 +121,20 @@ const AccessibilityTab = () => {
         <option value="3">3</option>
         <option value="4">4</option>
       </select>
+
+      {/* Home slideshow playback preference */}
+      <div className="mt-4 pt-3 border-t woodland-line">
+        <button
+          type="button"
+          data-cy="slideshow-toggle"
+          onClick={toggle}
+          className="w-full rounded-lg px-3 py-2 woodland-action"
+        >
+          {paused
+            ? t("home.slideshow.play")
+            : t("home.slideshow.pause")}
+        </button>
+      </div>
     </div>
   );
 };

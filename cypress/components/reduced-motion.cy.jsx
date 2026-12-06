@@ -14,11 +14,12 @@ import React from "react";
 import { mount } from "cypress/react";
 import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import Home from "../../src/pages/Home.jsx";
+import AccessibilityButton from "../../src/Components/AccessibilityButton.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 
 // Purpose: index of the slide that is currently visible (opacity-100).
 function activeSlide(win) {
-  const imgs = Array.from(win.document.querySelectorAll("img.object-cover.absolute"));
+  const imgs = Array.from(win.document.querySelectorAll('[data-cy="hero-slideshow"] img'));
   return imgs.findIndex((img) => img.classList.contains("opacity-100"));
 }
 
@@ -34,26 +35,69 @@ function stubMatchMedia(win, reduce) {
   }));
 }
 
+function mountPage() {
+  mount(
+    <LanguageProvider>
+      <PrerecordedAudioProvider>
+        <Home />
+        <AccessibilityButton />
+      </PrerecordedAudioProvider>
+    </LanguageProvider>
+  );
+}
+
+function toggleSettings() {
+  cy.get('[data-cy="settings-button"]').click();
+}
+
 describe("Reduced motion and slideshow pause control", () => {
   beforeEach(() => {
     window.localStorage.removeItem("wc_selected_language");
+    window.localStorage.removeItem("wc_slideshow_preference");
     window.speechSynthesis.getVoices = () => [];
   });
 
   it("advances by itself, pauses on request and plays again", () => {
     cy.clock();
     cy.window().then((win) => stubMatchMedia(win, false));
-    mount(<LanguageProvider><PrerecordedAudioProvider><Home /></PrerecordedAudioProvider></LanguageProvider>);
-    cy.get("[data-cy=slideshow-toggle]").should("be.visible");
+    mountPage();
+    cy.get('[data-cy="hero-slideshow"]').should("be.visible");
+    cy.get('[data-cy="home-page"]')
+      .find('[data-cy="slideshow-toggle"]')
+      .should("not.exist");
+
     cy.window().should((win) => expect(activeSlide(win)).to.eq(0));
     cy.wait(100);
     cy.tick(6000);
     cy.window().should((win) => expect(activeSlide(win)).to.eq(1));
-    cy.get("[data-cy=slideshow-toggle]").should("contain", "Pause the pictures").click();
-    cy.get("[data-cy=slideshow-toggle]").should("contain", "Play the pictures");
+    toggleSettings();
+
+    cy.get("[data-cy=slideshow-toggle]")
+      .scrollIntoView()
+      .should("be.visible")
+      .and("contain", "Pause the pictures")
+      .click();
+
+    cy.get("[data-cy=slideshow-toggle]")
+      .should("contain", "Play the pictures");
+
+    cy.window().should((win) => {
+      expect(win.localStorage.getItem("wc_slideshow_preference"))
+        .to.eq("paused");
+    });
+
+    toggleSettings();
+
     cy.tick(20000);
     cy.window().should((win) => expect(activeSlide(win)).to.eq(1));
-    cy.get("[data-cy=slideshow-toggle]").click();
+
+    toggleSettings();
+
+    cy.get("[data-cy=slideshow-toggle]")
+      .should("contain", "Play the pictures")
+      .click();
+
+    toggleSettings();
     cy.tick(6000);
     cy.window().should((win) => expect(activeSlide(win)).to.eq(2));
   });
@@ -61,22 +105,44 @@ describe("Reduced motion and slideshow pause control", () => {
   it("starts paused when the visitor prefers reduced motion, and can still play", () => {
     cy.clock();
     cy.window().then((win) => stubMatchMedia(win, true));
-    mount(<LanguageProvider><PrerecordedAudioProvider><Home /></PrerecordedAudioProvider></LanguageProvider>);
+    mountPage();
+    toggleSettings();
     cy.get("[data-cy=slideshow-toggle]").should("contain", "Play the pictures");
+    toggleSettings();
     cy.tick(20000);
     cy.window().should((win) => expect(activeSlide(win)).to.eq(0));
+    toggleSettings();
     cy.get("[data-cy=slideshow-toggle]").click();
+    toggleSettings();
     cy.tick(6000);
     cy.window().should((win) => expect(activeSlide(win)).to.eq(1));
   });
 
   it("button is at least 44 px tall and labelled in French", () => {
     cy.window().then((win) => win.localStorage.setItem("wc_selected_language", "fr"));
-    mount(<LanguageProvider><PrerecordedAudioProvider><Home /></PrerecordedAudioProvider></LanguageProvider>);
+    mountPage();
+    toggleSettings();
     cy.get("[data-cy=slideshow-toggle]")
       .should("contain", "Mettre les images en pause")
       .invoke("outerHeight")
       .should("be.gte", 44);
+  });
+
+  it("restores a saved paused preference when Home mounts", () => {
+    cy.clock();
+    cy.window().then((win) => {
+      stubMatchMedia(win, false);
+      win.localStorage.setItem("wc_slideshow_preference", "paused");
+    });
+
+    mountPage();
+
+    cy.tick(20000);
+    cy.window().should((win) => expect(activeSlide(win)).to.eq(0));
+
+    toggleSettings();
+    cy.get("[data-cy=slideshow-toggle]")
+      .should("contain", "Play the pictures");
   });
 
   it("the global stylesheet has the reduced-motion rule", () => {

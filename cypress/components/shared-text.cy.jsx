@@ -33,7 +33,9 @@ function mountWithLanguage(children) {
   return mount(
     <MemoryRouter>
       <LanguageProvider>
+        <header className="woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent">
         <LanguageSelector />
+      </header>
         {children}
       </LanguageProvider>
     </MemoryRouter>
@@ -78,7 +80,7 @@ describe("Footer, accessibility panel, weather and Gallery text", () => {
     cy.contains("No images found.").should("exist");
     cy.get('[data-cy="language-option-fr"]').click();
     cy.contains("h1", "Galerie").should("exist");
-    cy.contains("label", "Choisir une ou des images").should("exist");
+    cy.contains("label", "Choisir des images").should("exist");
     cy.contains("Aucune image trouvée.").should("exist");
   });
 

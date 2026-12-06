@@ -165,7 +165,7 @@ describe("Batch 1 detailed content", () => {
         expect(box.left).to.be.greaterThan(0);
         expect(box.right).to.be.lessThan(width);
         expect(box.height).to.be.lessThan(700);
-        expect($dialog.css("background-color")).to.equal(dark ? "rgb(21, 24, 22)" : "rgb(255, 255, 255)");
+        expect($dialog.css("background-color")).to.equal(dark ? "rgb(36, 36, 36)" : "rgb(255, 255, 255)");
       });
       cy.focused().should("match", "[data-cy=burial-dialog] h2");
       cy.press(Cypress.Keyboard.Keys.TAB);

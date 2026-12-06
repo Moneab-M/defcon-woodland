@@ -42,7 +42,7 @@ describe("Natural Burial page text", () => {
     mountPage();
     cy.contains("h2", "Description of Natural burial").should("exist");
     cy.contains("button", "Learn more").should("exist");
-    cy.get('img[alt="A wooden heart-shaped grave marker"]').should("exist");
+    cy.get('img[alt="A heart-shaped marker in a grassy clearing"]').should("exist");
     cy.get('button[aria-label="Read aloud: Description of Natural burial"]').should("exist");
   });
 
@@ -51,7 +51,7 @@ describe("Natural Burial page text", () => {
     mountPage();
     cy.contains("h2", "Description de l'inhumation naturelle").should("exist");
     cy.contains("button", "En savoir plus").should("exist");
-    cy.get('img[alt="Un marqueur de sépulture en bois en forme de cœur"]').should("exist");
+    cy.get('img[alt="Un marqueur en forme de cœur dans une clairière herbeuse"]').should("exist");
     cy.get(`button[aria-label="Écouter cette section: Description de l'inhumation naturelle"]`).should("exist");
   });
 

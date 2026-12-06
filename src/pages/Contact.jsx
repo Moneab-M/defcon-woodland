@@ -12,11 +12,20 @@ import axios from "axios";
 import { FiUser, FiMail, FiKey, FiFolder, FiEdit3 } from "react-icons/fi";
 import { usePageText } from "../context/LanguageContext";
 import SectionAudioButton from "../Components/SectionAudioButton";
+import GentleMessage from "../Components/GentleMessage.jsx";
+import { useText } from "../i18n/useText";
 import heroBg from "../assets/Light BG Image.jpg";
 
 const InquiryForm = () => {
   const { pageText, language } = usePageText("contact");
   const errText = pageText.errors || {};
+  const t = useText();
+
+  // Translate validation errors at render time so they
+  // remain synchronized with the selected language.
+  const validationMessage = (key) =>
+    errText[key] ||
+    t(`contact.errors.${key === "formError" ? "formInvalid" : key}`);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -34,6 +43,11 @@ const InquiryForm = () => {
   const [verifyingOtp, setVerifyingOtp] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+
+  // SCRUM-71: accessible on-page feedback.
+  const [otpMessage, setOtpMessage] = useState(null);
+  const [verifyMessage, setVerifyMessage] = useState(null);
+  const [submitMessage, setSubmitMessage] = useState(null);
   const [shakeOffset, setShakeOffset] = useState(0);
 
   const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -81,18 +95,26 @@ const InquiryForm = () => {
       setErrors({
         ...errors,
         email:
-          errText.emailBeforeOtp || "Enter a valid email before sending OTP.",
+          "emailBeforeOtp",
       });
       return;
     }
 
     try {
+      setOtpMessage(null);
+      setVerifyMessage(null);
       setSendingOtp(true);
       const res = await axios.post("/api/send-otp", { email: formData.email });
       setOtpSent(true);
-      alert(res.data.message);
+      setOtpMessage({
+        kind: "good",
+        text: res.data.message
+      });
     } catch {
-      alert("Failed to send OTP.");
+      setOtpMessage({
+        kind: "careful",
+        textKey: "contact.alerts.sendOtpFailed"
+      });
     } finally {
       setSendingOtp(false);
     }
@@ -102,21 +124,28 @@ const InquiryForm = () => {
     if (!formData.otp) {
       setErrors({
         ...errors,
-        otp: errText.otpRequired || "Enter the OTP before verifying.",
+        otp: "otpRequired",
       });
       return;
     }
 
     try {
+      setVerifyMessage(null);
       setVerifyingOtp(true);
       const res = await axios.post("/api/verify-otp", {
         email: formData.email,
         otp: formData.otp,
       });
       setFormData({ ...formData, otpVerified: true });
-      alert(res.data.message);
+      setVerifyMessage({
+        kind: "good",
+        text: res.data.message
+      });
     } catch {
-      alert("Incorrect OTP.");
+      setVerifyMessage({
+        kind: "careful",
+        textKey: "contact.alerts.incorrectOtp"
+      });
     } finally {
       setVerifyingOtp(false);
     }
@@ -150,32 +179,32 @@ const InquiryForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
+    setSubmitMessage(null);
 
     const newErrors = {};
     if (!formData.fullName)
       newErrors.fullName =
-        errText.fullNameRequired || "Full Name is required.";
+        "fullNameRequired";
     if (!formData.email)
-      newErrors.email = errText.emailRequired || "Email is required.";
+      newErrors.email = "emailRequired";
     else if (!validateEmail(formData.email))
       newErrors.email =
-        errText.emailInvalid || "Enter a valid email address.";
+        "emailInvalid";
 
     if (!formData.inquiryType)
       newErrors.inquiryType =
-        errText.inquiryTypeRequired || "Please choose an inquiry type.";
+        "inquiryTypeRequired";
 
     if (formData.message && formData.message.length > 500) {
       newErrors.message =
-        errText.messageTooLong || "Message exceeds 500 characters.";
+        "messageTooLong";
     }
 
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length !== 0) {
       setFormError(
-        errText.formError ||
-          "Please fill in all required fields correctly before submitting the form."
+        "formError"
       );
       triggerShake();
       return;
@@ -190,7 +219,10 @@ const InquiryForm = () => {
         message: formData.message,
       });
 
-      alert(res.data.message);
+      setSubmitMessage({
+        kind: "good",
+        text: res.data.message
+      });
       setSubmitted(true);
 
       setFormData({
@@ -202,10 +234,15 @@ const InquiryForm = () => {
         otpVerified: false,
       });
       setOtpSent(false);
+      setOtpMessage(null);
+      setVerifyMessage(null);
       setErrors({});
       setFormError("");
     } catch {
-      alert("Failed to submit form.");
+      setSubmitMessage({
+        kind: "careful",
+        textKey: "contact.alerts.submitFailed"
+      });
     } finally {
       setSubmitting(false);
     }
@@ -223,6 +260,9 @@ const InquiryForm = () => {
     setErrors({});
     setSubmitted(false);
     setOtpSent(false);
+    setOtpMessage(null);
+    setVerifyMessage(null);
+    setSubmitMessage(null);
     setFormError("");
   };
 
@@ -296,7 +336,7 @@ const InquiryForm = () => {
           {formError && (
             <div className="mb-4 p-3 rounded-xl woodland-surface border-2 woodland-status">
               <p className="text-[length:max(18px,1rem)] woodland-line">
-                {formError}
+                {validationMessage(formError)}
               </p>
             </div>
           )}
@@ -334,7 +374,7 @@ const InquiryForm = () => {
                 />
               </div>
               {errors.fullName && (
-                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{errors.fullName}</p>
+                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{validationMessage(errors.fullName)}</p>
               )}
             </div>
 
@@ -365,7 +405,7 @@ const InquiryForm = () => {
                 />
               </div>
               {errors.email && (
-                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{errors.email}</p>
+                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{validationMessage(errors.email)}</p>
               )}
 
               {/* Email domain suggestions */}
@@ -397,6 +437,19 @@ const InquiryForm = () => {
                   ? pageText.sendingOtpBtn || "Sending..."
                   : pageText.sendOtpBtn || "Send OTP"}
               </button>
+
+              {otpMessage && (
+                <div className="mt-3" data-cy="otp-message">
+                  <GentleMessage
+                    kind={otpMessage.kind}
+                    onDismiss={() => setOtpMessage(null)}
+                  >
+                    {otpMessage.textKey
+                      ? t(otpMessage.textKey)
+                      : otpMessage.text}
+                  </GentleMessage>
+                </div>
+              )}
             </div>
 
             {/* OTP Entry */}
@@ -418,7 +471,7 @@ const InquiryForm = () => {
                   />
                 </div>
                 {errors.otp && (
-                  <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{errors.otp}</p>
+                  <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{validationMessage(errors.otp)}</p>
                 )}
 
                 <button
@@ -431,6 +484,19 @@ const InquiryForm = () => {
                     ? pageText.verifyingOtpBtn || "Verifying..."
                     : pageText.verifyOtpBtn || "Verify OTP"}
                 </button>
+
+                {verifyMessage && (
+                  <div className="mt-3" data-cy="verify-message">
+                    <GentleMessage
+                      kind={verifyMessage.kind}
+                      onDismiss={() => setVerifyMessage(null)}
+                    >
+                      {verifyMessage.textKey
+                        ? t(verifyMessage.textKey)
+                        : verifyMessage.text}
+                    </GentleMessage>
+                  </div>
+                )}
 
                 {formData.otpVerified && (
                   <p className="text-[length:max(18px,1rem)] mt-1.5 woodland-line">
@@ -487,7 +553,7 @@ const InquiryForm = () => {
               </div>
               {errors.inquiryType && (
                 <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">
-                  {errors.inquiryType}
+                  {validationMessage(errors.inquiryType)}
                 </p>
               )}
 
@@ -530,7 +596,7 @@ const InquiryForm = () => {
               <div className="flex justify-between text-[length:max(18px,1rem)] mt-1 woodland-line">
                 <span>
                   {errors.message && (
-                    <span className="woodland-warning">{errors.message}</span>
+                    <span className="woodland-warning">{validationMessage(errors.message)}</span>
                   )}
                 </span>
                 <span
@@ -580,6 +646,19 @@ const InquiryForm = () => {
               {pageText.clearBtn || "Clear Form"}
             </button>
           </div>
+
+          {submitMessage && (
+            <div data-cy="submit-message">
+              <GentleMessage
+                kind={submitMessage.kind}
+                onDismiss={() => setSubmitMessage(null)}
+              >
+                {submitMessage.textKey
+                  ? t(submitMessage.textKey)
+                  : submitMessage.text}
+              </GentleMessage>
+            </div>
+          )}
         </form>
       </div>
     </div>

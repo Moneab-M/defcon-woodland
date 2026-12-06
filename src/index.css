@@ -188,7 +188,8 @@ html.linespace-4 body {
   color: var(--woodland-text);
   border: 1px solid var(--woodland-border);
   width: min(22rem, calc(100vw - 2rem));
-  max-height: calc(100dvh - 6rem);
+  /* Reserve space for navigation and the settings toggle. */
+  max-height: calc(100dvh - 12rem);
   overflow-y: auto;
 }
 .woodland-settings :is(h3, label, select, option) {

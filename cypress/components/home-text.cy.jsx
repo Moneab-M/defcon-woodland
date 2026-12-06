@@ -57,7 +57,17 @@ describe("Home Page Text (SCRUM-46)", () => {
     cy.get('[data-cy="section-audio-home-hero"]')
       .should("have.attr", "aria-label", "Écouter cette section: Bienvenue sur le Site de conservation Woodland");
     cy.get("[data-cy=detail-open-featured-yellow-birch]").click({ scrollBehavior: "center" });
-    cy.get("[data-cy=featured-dialog]").should("contain.text", "Photo indisponible.");
+    cy.get("[data-cy=featured-dialog]").within(() => {
+      cy.get("h2").should("have.text", "Bouleau jaune");
+
+      cy.get("img")
+        .should("have.attr", "alt",
+          "De fines lanières d’écorce s’enroulent en se détachant du tronc d’un bouleau jaune");
+
+      cy.get("img").should(($image) => {
+        expect($image[0].naturalWidth).to.be.greaterThan(0);
+      });
+    });
     cy.contains("button", "Fermer").click();
     cy.contains("Météo indisponible").should("exist");
     cy.contains("What We Do").should("not.exist");
