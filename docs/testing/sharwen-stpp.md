@@ -219,7 +219,7 @@ Validation test:
 
     npx cypress run --e2e --config baseUrl=http://127.0.0.1:5180 --spec cypress/e2e/id-106-unavailable-audio.e2e.cy.js
 
-## 6. Outstanding Work
+## 6. Historical Outstanding Work (December 5, 2026)
 
 - Resolve the independent manual-authorship deliverable.
 - Incorporate this report into the team's final STPP.
@@ -229,3 +229,82 @@ Validation test:
 
 No production application changes were required to achieve
 the final results documented in this report.
+
+
+## 7. Final Individual STPP Results
+
+Date: December 6, 2026
+Student: Sharwen Ahmed
+Branch: feature/rooted-ui-integration-v2
+Application baseline: 8cd2895
+
+These results supersede the outstanding testing items
+listed in Section 6.
+
+### Manually Authored Component Test
+
+File: cypress/components/section-audio-manual.cy.jsx
+
+Authorship: Written by Sharwen Ahmed, as reported by
+the student. ChatGPT provided conceptual guidance
+and subsequent code review.
+
+The test verifies:
+- Correct section audio button identification.
+- Initial inactive state.
+- Play and stop behaviour.
+- Unavailable recording feedback.
+- Playback stopping when the selected language changes.
+
+First execution: 1/1 passed (613 ms).
+Consolidated execution: 1/1 passed (671 ms).
+
+The test uses simulated audio and does not establish
+actual audible playback quality.
+
+### Final Results
+
+| Test | Passed | Failed |
+|---|---:|---:|
+| Manual SectionAudioButton | 1 | 0 |
+| AccessibilityTab AI | 5 | 0 |
+| Bottom-up integration | 4 | 0 |
+| ID106 validation | 1 | 0 |
+| Additional AI-assisted reference | 4 | 0 |
+| Total | 15 | 0 |
+
+All four required individual testing deliverables
+have passed.
+
+The consolidated component and integration run
+passed 14/14 tests in approximately three seconds.
+
+The separate ID106 validation run against the
+production preview passed 1/1 in approximately
+four seconds.
+
+No tests failed, were pending, or were skipped.
+
+### Supporting Execution Evidence
+
+- evidence/DEFCON-Sharwen-STPP-Component-Results.txt
+- evidence/DEFCON-Sharwen-STPP-Validation-Results.txt
+
+### Final Limitations
+
+Component and integration tests use simulated audio.
+The validation test verifies unavailable-recording
+handling in the local production preview.
+
+These results do not establish full client acceptance,
+live backend operation, or narration quality.
+
+The 15 individual test results overlap with the
+website-wide regression results and must not all
+be added to the previous regression total.
+
+### Outstanding Submission Tasks
+
+- Commit and push the manual test and final evidence.
+- Provide the individual testing report to the team.
+- Complete the team submission and required review.
