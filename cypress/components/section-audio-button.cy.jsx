@@ -104,7 +104,9 @@ describe("Section audio registry and button (SCRUM-119 evidence)", () => {
     expect(getSectionAudioSrc("toString", "hero", "en", recordings)).to.equal(null);
     expect(getSectionAudioSrc("home", "hero", "mic", recordings)).to.equal(null);
     expect(getSectionAudioSrc("home", "hero", "fr-CA", recordings)).to.equal(null);
-    expect(getSectionAudioSrc("home", "hero", "en")).to.equal(null);
+    expect(getSectionAudioSrc("home", "hero", "en")).to.equal("/audio/sections/home_hero_en.mp3");
+    expect(getSectionAudioSrc("home", "hero", "fr")).to.equal("/audio/sections/home_hero_fr.mp3");
+    expect(getSectionAudioSrc("home", "hero", "en", {})).to.equal(null);
     expect(getSectionAudioSrc("home", "full", "en", { home: { full: ["en"] } })).to.equal(null);
   });
 
@@ -152,7 +154,7 @@ describe("Section audio registry and button (SCRUM-119 evidence)", () => {
     watchSpeech();
     mountInSite(
       <>
-        <SectionAudioButton pageId="home" sectionId="hero" />
+        <SectionAudioButton pageId="home" sectionId="hero" recordings={{}} />
         <SectionAudioButton pageId="home" sectionId="conservation" recordings={recordings} />
         <LanguageSwitch />
       </>

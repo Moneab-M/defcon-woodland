@@ -74,6 +74,7 @@ describe("Footer, accessibility panel, weather and Gallery text", () => {
   });
 
   it("translates the Gallery heading, button, empty message and keeps the language switch live", () => {
+    cy.intercept("GET", "**/cms-api/v2/images/**", { body: { items: [] } });
     mountWithLanguage(<PrerecordedAudioProvider><Gallery /></PrerecordedAudioProvider>);
     cy.contains("h1", "Gallery").should("exist");
     cy.contains("label", "Choose Image(s)").should("exist");

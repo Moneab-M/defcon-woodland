@@ -28,22 +28,19 @@ import woodlandPhoto from "../assets/woodland/image1.jpg";
 import lakePhoto from "../assets/lake.jpg";
 import missionPhoto from "../assets/woodland/image4.jpg";
 
-const panelReviewImages = {
-  about: import.meta.env.DEV ? woodlandPhoto : undefined,
-  mission: missionPhoto,
-  vision: import.meta.env.DEV ? lakePhoto : undefined,
-};
 
-// The Mission uses the same existing woodland photograph and description as Gallery 4.
-// The location and publication rights still require client confirmation.
-const missionDescriptions = {
+const panelPhotos = { about: woodlandPhoto, mission: missionPhoto, vision: lakePhoto };
+
+const imageDescriptions = {
   en: {
-    alt: "Evergreen branches and fallen wood among woodland tree trunks.",
-    caption: "Evergreen branches fill the foreground between several tree trunks. Broken branches and dead wood form a tangled layer below, with glimpses of light through the trees.",
+    about: "Tall, slender trees with golden autumn leaves stand above a forest floor covered in fallen leaves. Moss-covered rocks and fallen branches are scattered among the trunks.",
+    mission: "Evergreen branches fill the foreground between several tree trunks. Broken branches and dead wood form a tangled layer below, with glimpses of light through the trees.",
+    vision: "A calm lake reflects white clouds and the blue sky. Forested shores stretch across the distance, with leafy shrubs and a fallen branch along the foreground shoreline.",
   },
   fr: {
-    alt: "Branches de conifères et bois mort entre les troncs d’arbres.",
-    caption: "Des branches de conifères occupent le premier plan entre plusieurs troncs. Des branches cassées et du bois mort forment un enchevêtrement au sol, avec des percées de lumière entre les arbres.",
+    about: "De grands arbres élancés aux feuilles dorées se dressent au-dessus d’un sol couvert de feuilles mortes. Des rochers couverts de mousse et des branches tombées sont dispersés entre les troncs.",
+    mission: "Des branches de conifères occupent le premier plan entre plusieurs troncs. Des branches cassées et du bois mort forment un enchevêtrement au sol, avec des percées de lumière entre les arbres.",
+    vision: "Un lac calme reflète les nuages blancs et le ciel bleu. Des rives boisées s’étendent au loin, avec des arbustes feuillus et une branche tombée au premier plan.",
   },
 };
 
@@ -380,11 +377,8 @@ export default function About({ sectionRecordings }) {
           {/* MAIN CONTENT CARDS (Rooted Dark Card Grid) */}
           <div className="space-y-6">
             {sections.map((sec, index) => {
-              const reviewImage = hasStoryNarration && panelReviewImages[sec.id];
-              const image = reviewImage || (hasStoryNarration && sec.id === "mission" ? undefined : `/${sec.imgSrc}`);
-              const reviewDescription = sec.id === "mission" && hasStoryNarration
-                ? missionDescriptions[language]
-                : sec.reviewImage;
+              const image = hasStoryNarration ? panelPhotos[sec.id] : `/${sec.imgSrc}`;
+              const description = imageDescriptions[language]?.[sec.id];
               return (
                 <article
                   key={sec.id || index}
@@ -403,12 +397,12 @@ export default function About({ sectionRecordings }) {
                       <>
                         <img
                           src={image}
-                          alt={reviewImage ? reviewDescription.alt : sec.imgAlt}
+                          alt={description || sec.imgAlt || t("about.legacyMissionImageAlt")}
                           loading="lazy"
                           className="w-full md:w-[240px] h-[165px] object-cover rounded-lg border border-black/10 dark:border-white/10"
                         />
                         <p className="woodland-copy italic woodland-ink ">
-                          {reviewImage ? reviewDescription.caption : sec.caption}
+                          {description ? t("common.detail.illustrativeLocation") : sec.caption}
                         </p>
                       </>
                     ) : (
@@ -423,11 +417,11 @@ export default function About({ sectionRecordings }) {
                         className="relative overflow-hidden"
                         onClick={handleButtonClick(() => toggleMikmaqSpeech(`about-image:${sec.id}`, sec.ttsFallback, { restart: true }))}
                       />
-                    ) : (
+                    ) : image && (
                       <ImageAudioButton
                         imageId={sec.id}
                         imageTitle={sec.title}
-                        localReview={Boolean(reviewImage) && sec.id !== "mission"}
+                        localReview={sec.id !== "mission"}
                         src={sec.id === "mission" && hasStoryNarration &&
                           typeof __WOODLAND_LOCAL_SECTION_AUDIO__ !== "undefined" && __WOODLAND_LOCAL_SECTION_AUDIO__
                           ? `/local-audio/images/gallery-4_${language}.mp3` : undefined}
@@ -497,17 +491,17 @@ export default function About({ sectionRecordings }) {
         {/* IMPACT STATS */}
         <section className="rounded-3xl woodland-surface p-8 text-center border border-black/5 dark:border-white/10">
           <h3 className="text-2xl font-normal mb-6">
-            {pageText.impactTitle || "Impact Stats"}
+            {pageText.impactTitle || "Conservation Priorities"}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/10 woodland-copy sm:text-lg font-normal">
             <p className="pt-3 sm:pt-0">
-              {pageText.impactTrees || "Trees Planted: 4,200+"}
+              {pageText.impactTrees}
             </p>
             <p className="pt-3 sm:pt-0">
-              {pageText.impactHectares || "Hectares Restored: 75+"}
+              {pageText.impactHectares}
             </p>
             <p className="pt-3 sm:pt-0">
-              {pageText.impactSpecies || "Species Monitored: 18"}
+              {pageText.impactSpecies}
             </p>
           </div>
         </section>

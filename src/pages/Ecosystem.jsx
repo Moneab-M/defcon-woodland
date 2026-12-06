@@ -105,6 +105,7 @@ const Ecosystem = ({ sectionRecordings }) => {
           <p className="mt-4 woodland-copy sm:text-lg woodland-ink max-w-3xl mx-auto woodland-line">
             {pageText.intro}
           </p>
+          <p className="woodland-copy mt-2">{t("common.detail.illustrativeLocation")}</p>
         </div>
       </section>
 

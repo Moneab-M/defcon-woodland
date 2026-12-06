@@ -71,7 +71,7 @@ it("makes topics and anatomical details independently discoverable and keeps QR 
   cy.get("[data-cy=tree-topics-complete]").should("be.visible");
   character().should("have.attr", "data-gesture", "complete");
   cy.then(() => expect(getFoundTrees()).to.deep.equal([]));
-  cy.get("@play").should("not.have.been.called");
+  cy.get("@play").should("have.callCount", 5);
 
   cy.get("[data-cy=language-option-fr]").click();
   cy.get("[data-cy=tree-topic-progress]").should("have.text", "5 sujet(s) exploré(s) sur 5");

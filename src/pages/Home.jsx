@@ -17,12 +17,13 @@ import DetailTrigger from "../Components/DetailTrigger";
 import LivingForestTwin from "../Components/LivingForestTwin";
 import SectionAudioButton from "../Components/SectionAudioButton";
 import { reviewPhotos } from "../content/reviewPhotos";
-
 import image from "../assets/Light BG Image.jpg"; // Background hero image
 import quotePhoto from "../assets/woodland/image1.jpg";
 import image2 from "../assets/woodland/image2.jpg";
 import image3 from "../assets/woodland/image3.jpg";
 import image4 from "../assets/woodland/image4.jpg";
+
+
 
 const heroImages = [image2, image3, image4];
 
@@ -61,29 +62,36 @@ function WeatherWidget({ weatherText, imageAlts }) {
   const [errKey, setErrKey] = useState("");
   const [data, setData] = useState(null);
 
-  async function loadWeather(lat, lon) {
+  async function loadWeather(lat, lon, signal) {
     try {
       setLoading(true);
       setErrKey("");
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m&timezone=auto`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal });
       if (!res.ok) throw new Error("Weather unavailable");
       const json = await res.json();
+      const current = json?.current;
+      if (!Number.isFinite(current?.temperature_2m) || !Number.isFinite(current?.wind_speed_10m)) {
+        throw new Error("Weather response lacks current conditions");
+      }
       setData({
-        temp: json?.current?.temperature_2m,
-        wind: json?.current?.wind_speed_10m,
+        temp: current.temperature_2m,
+        wind: current.wind_speed_10m,
         tz: json?.timezone ?? "local",
       });
     } catch {
+      if (signal.aborted) return;
       setErrKey("unavailable");
       setData(null);
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
   }
 
   useEffect(() => {
-    loadWeather(coords.lat, coords.lon);
+    const request = new AbortController();
+    loadWeather(coords.lat, coords.lon, request.signal);
+    return () => request.abort();
   }, [coords.lat, coords.lon]);
 
   const requestLocation = () => {
@@ -169,8 +177,7 @@ function WeatherWidget({ weatherText, imageAlts }) {
           </div>
         </div>
 
-        {/* Rotating forest thumbnail strip */}
-        <div className="mt-6 pt-5 border-t border-black/10 dark:border-white/10 grid grid-cols-3 gap-3">
+        {heroImages.length > 0 && <div className="mt-6 pt-5 border-t border-black/10 dark:border-white/10 grid grid-cols-3 gap-3">
           {heroImages.map((src, idx) => (
             <img
               key={idx}
@@ -180,7 +187,7 @@ function WeatherWidget({ weatherText, imageAlts }) {
               className="h-20 w-full object-cover rounded-lg border border-black/10 dark:border-white/10"
             />
           ))}
-        </div>
+        </div>}
       </div>
     </section>
   );
@@ -202,7 +209,7 @@ export default function Home({ sectionRecordings }) {
 
   // Rotate hero images every 6 seconds unless paused.
   useEffect(() => {
-    if (slidesPaused) return undefined;
+    if (slidesPaused || heroImages.length < 2) return undefined;
 
     const id = setInterval(
       () => setHeroIndex((prev) => (prev + 1) % heroImages.length),
@@ -219,7 +226,6 @@ export default function Home({ sectionRecordings }) {
   const cards = pageText.cards || [];
   const stats = pageText.stats || [];
   const articles = pageText.articles || [];
-  const articleImages = [image2, image3, image4];
 
   return (
     <div
@@ -281,8 +287,7 @@ export default function Home({ sectionRecordings }) {
           </div>
         </div>
 
-        {/* SCRUM-68: accessible woodland slideshow */}
-        <div className="relative z-10 w-full max-w-3xl mx-auto mt-10 px-6">
+        {heroImages.length > 0 && <div className="relative z-10 w-full max-w-3xl mx-auto mt-10 px-6">
           <div
             data-cy="hero-slideshow"
             className="relative w-full h-48 sm:h-64 lg:h-72 overflow-hidden rounded-2xl border woodland-surface"
@@ -304,9 +309,8 @@ export default function Home({ sectionRecordings }) {
               />
             ))}
           </div>
-
-
-        </div>
+          <p className="woodland-copy mt-2 text-center">{t("common.detail.illustrativeLocation")}</p>
+        </div>}
       </section>
 
       {/* ======================= DARK "ABOUT US / WHAT WE DO" SECTION ======================== */}
@@ -427,9 +431,9 @@ export default function Home({ sectionRecordings }) {
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-black/10 dark:divide-white/10">
             {stats.map((st, idx) => (
               <div key={idx} className="py-4 px-4 text-center">
-                <div className="text-2xl sm:text-4xl font-normal tracking-tight woodland-line">
+                {st.value && <div className="text-2xl sm:text-4xl font-normal tracking-tight woodland-line">
                   {st.value}
-                </div>
+                </div>}
                 <div className="mt-1 text-[length:max(18px,1rem)] woodland-line">
                   {st.label}
                 </div>
@@ -466,18 +470,18 @@ export default function Home({ sectionRecordings }) {
         {/* Image Overlay Cards (matching "Grow with Rooted" cards in theme image) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {articles.map((art, idx) => {
-            const bgImg = articleImages[idx % articleImages.length];
+            const bgImg = heroImages[idx];
             return (
               <div
                 key={art.id || idx}
                 className="group relative min-h-[380px] rounded-2xl overflow-hidden shadow-md border border-black/10 dark:border-white/10 flex flex-col justify-between p-5"
               >
-                <img
+                {bgImg && <img
                   src={bgImg}
                   alt=""
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+                />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
 
                 {/* Top-left date pill */}

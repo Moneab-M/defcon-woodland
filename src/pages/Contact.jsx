@@ -7,7 +7,7 @@
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { FiUser, FiMail, FiKey, FiFolder, FiEdit3 } from "react-icons/fi";
 import { usePageText } from "../context/LanguageContext";
@@ -15,6 +15,14 @@ import SectionAudioButton from "../Components/SectionAudioButton";
 import GentleMessage from "../Components/GentleMessage.jsx";
 import { useText } from "../i18n/useText";
 import heroBg from "../assets/Light BG Image.jpg";
+
+
+function confirmedMessage(response) {
+  if (typeof response.data?.message !== "string" || !response.data.message.trim()) {
+    throw new Error("Invalid contact service response");
+  }
+  return response.data.message;
+}
 
 const InquiryForm = () => {
   const { pageText, language } = usePageText("contact");
@@ -49,6 +57,8 @@ const InquiryForm = () => {
   const [verifyMessage, setVerifyMessage] = useState(null);
   const [submitMessage, setSubmitMessage] = useState(null);
   const [shakeOffset, setShakeOffset] = useState(0);
+  const otpAttempt = useRef(0);
+  const submitAttempt = useRef(0);
 
   const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -82,9 +92,23 @@ const InquiryForm = () => {
     }, 40);
   };
 
+  const resetOtp = () => {
+    otpAttempt.current += 1;
+    setOtpSent(false);
+    setSendingOtp(false);
+    setVerifyingOtp(false);
+    setOtpMessage(null);
+    setVerifyMessage(null);
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    if (name === "email") {
+      resetOtp();
+      setFormData(current => ({ ...current, email: value, otp: "", otpVerified: false }));
+    } else {
+      setFormData(current => ({ ...current, [name]: value }));
+    }
     if (errors[name]) {
       setErrors({ ...errors, [name]: "" });
     }
@@ -100,23 +124,26 @@ const InquiryForm = () => {
       return;
     }
 
+    resetOtp();
+    const attempt = otpAttempt.current;
+    setFormData(current => ({ ...current, otp: "", otpVerified: false }));
     try {
-      setOtpMessage(null);
-      setVerifyMessage(null);
       setSendingOtp(true);
       const res = await axios.post("/api/send-otp", { email: formData.email });
+      const message = confirmedMessage(res);
+      if (attempt !== otpAttempt.current) return;
       setOtpSent(true);
       setOtpMessage({
         kind: "good",
-        text: res.data.message
+        text: message
       });
     } catch {
-      setOtpMessage({
+      if (attempt === otpAttempt.current) setOtpMessage({
         kind: "careful",
         textKey: "contact.alerts.sendOtpFailed"
       });
     } finally {
-      setSendingOtp(false);
+      if (attempt === otpAttempt.current) setSendingOtp(false);
     }
   };
 
@@ -129,6 +156,7 @@ const InquiryForm = () => {
       return;
     }
 
+    const attempt = ++otpAttempt.current;
     try {
       setVerifyMessage(null);
       setVerifyingOtp(true);
@@ -136,18 +164,20 @@ const InquiryForm = () => {
         email: formData.email,
         otp: formData.otp,
       });
-      setFormData({ ...formData, otpVerified: true });
+      const message = confirmedMessage(res);
+      if (attempt !== otpAttempt.current) return;
+      setFormData(current => ({ ...current, otpVerified: true }));
       setVerifyMessage({
         kind: "good",
-        text: res.data.message
+        text: message
       });
     } catch {
-      setVerifyMessage({
+      if (attempt === otpAttempt.current) setVerifyMessage({
         kind: "careful",
         textKey: "contact.alerts.incorrectOtp"
       });
     } finally {
-      setVerifyingOtp(false);
+      if (attempt === otpAttempt.current) setVerifyingOtp(false);
     }
   };
 
@@ -172,17 +202,19 @@ const InquiryForm = () => {
 
   const applyEmailSuggestion = (local, domain) => {
     const nextEmail = `${local}@${domain}`;
-    setFormData({ ...formData, email: nextEmail });
+    resetOtp();
+    setFormData(current => ({ ...current, email: nextEmail, otp: "", otpVerified: false }));
     if (errors.email) setErrors({ ...errors, email: "" });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitted(false);
     setFormError("");
     setSubmitMessage(null);
 
     const newErrors = {};
-    if (!formData.fullName)
+    if (!formData.fullName.trim())
       newErrors.fullName =
         "fullNameRequired";
     if (!formData.email)
@@ -210,18 +242,21 @@ const InquiryForm = () => {
       return;
     }
 
+    const attempt = ++submitAttempt.current;
     try {
       setSubmitting(true);
       const res = await axios.post("/api/send-confirmation", {
         email: formData.email,
-        fullName: formData.fullName,
+        fullName: formData.fullName.trim(),
         inquiryType: formData.inquiryType,
         message: formData.message,
       });
 
+      const message = confirmedMessage(res);
+      if (attempt !== submitAttempt.current) return;
       setSubmitMessage({
         kind: "good",
-        text: res.data.message
+        text: message
       });
       setSubmitted(true);
 
@@ -233,22 +268,22 @@ const InquiryForm = () => {
         otp: "",
         otpVerified: false,
       });
-      setOtpSent(false);
-      setOtpMessage(null);
-      setVerifyMessage(null);
+      resetOtp();
       setErrors({});
       setFormError("");
     } catch {
-      setSubmitMessage({
+      if (attempt === submitAttempt.current) setSubmitMessage({
         kind: "careful",
         textKey: "contact.alerts.submitFailed"
       });
     } finally {
-      setSubmitting(false);
+      if (attempt === submitAttempt.current) setSubmitting(false);
     }
   };
 
   const handleClear = () => {
+    submitAttempt.current += 1;
+    setSubmitting(false);
     setFormData({
       fullName: "",
       email: "",
@@ -259,9 +294,7 @@ const InquiryForm = () => {
     });
     setErrors({});
     setSubmitted(false);
-    setOtpSent(false);
-    setOtpMessage(null);
-    setVerifyMessage(null);
+    resetOtp();
     setSubmitMessage(null);
     setFormError("");
   };
@@ -430,7 +463,7 @@ const InquiryForm = () => {
               <button
                 type="button"
                 onClick={handleSendOtp}
-                disabled={sendingOtp}
+                disabled={sendingOtp || verifyingOtp}
                 className="mt-3 px-4 py-1.5 text-[length:max(18px,1rem)] font-normal rounded-full transition woodland-action woodland-line"
               >
                 {sendingOtp

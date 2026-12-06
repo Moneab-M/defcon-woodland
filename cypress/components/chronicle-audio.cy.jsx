@@ -12,9 +12,6 @@ const chapterTabs = `${chronicle} [role=tablist]`;
 const control = (id) => `[data-section-audio-id="section:chronicle:${id}"]`;
 const years = [1995, 2005, 2015, 2022, 2035, 2055];
 const passages = ["title", "species", "overview", "land", "people"];
-const heldSections = [
-  "chapter-2005-overview", "chapter-2022-overview", "chapter-2035-land", "chapter-2055-overview",
-];
 const available = {
   home: { hero: ["en", "fr"] },
   about: { intro: ["en"] },
@@ -71,18 +68,17 @@ beforeEach(() => {
   cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
 });
 
-it("maps all Chronicle passages and holds both recordings where the script has changed", () => {
+it("maps all published Chronicle passages and supports an empty recording registry", () => {
   const sections = ["intro", ...years.flatMap((year) => passages.map((part) => getChronicleSectionId(year, part)))];
   const requested = Object.fromEntries(sections.map((id) => [id, ["en", "fr"]]));
   const files = sections.flatMap((id) => ["en", "fr"].map((language) => {
-    expect(getSectionAudioSrc("chronicle", id, language)).to.equal(null);
-    const src = getSectionAudioSrc("chronicle", id, language, { chronicle: requested });
-    if (heldSections.includes(id)) expect(src).to.equal(null);
-    else expect(src).to.equal(`/audio/sections/chronicle_${id}_${language}.mp3`);
-    return src;
+    const expected = `/audio/sections/chronicle_${id}_${language}.mp3`;
+    expect(getSectionAudioSrc("chronicle", id, language)).to.equal(expected);
+    expect(getSectionAudioSrc("chronicle", id, language, { chronicle: requested })).to.equal(expected);
+    expect(getSectionAudioSrc("chronicle", id, language, {})).to.equal(null);
+    return expected;
   }));
-  expect(new Set(files.filter(Boolean)).size).to.equal(54);
-  expect(files.filter((file) => file === null)).to.have.length(8);
+  expect(new Set(files).size).to.equal(62);
   expect(getSectionAudioSrc("forest-twin", "intro", "fr", { "forest-twin": { intro: ["fr"] } }))
     .to.equal("/audio/sections/forest-twin_intro_fr.mp3");
 

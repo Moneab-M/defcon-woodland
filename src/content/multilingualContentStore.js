@@ -73,6 +73,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
       detail: {
         open: "More about {title}",
         imageUnavailable: "Photo unavailable.",
+        illustrativeLocation: "Illustrative photographs. Locations are unverified.",
       },
       footer: {
         stayConnected: "Stay connected to the earth.",
@@ -80,7 +81,8 @@ export const MULTILINGUAL_CONTENT_STORE = {
           "Receive updates on our woodland restoration progress and be the first to know about upcoming community stewardship events.",
         emailPlaceholder: "Enter your email",
         subscribe: "Subscribe",
-        subscribedMsg: "Thank you for subscribing!",
+        subscribeUnavailable: "Newsletter subscriptions are currently unavailable.",
+        attribution: "Narration credits",
         menuTitle: "Menu",
         resourceTitle: "Resources",
         otherTitle: "Legal & Info",
@@ -88,7 +90,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         termsAndService: "Terms & Service",
         cookiesSetting: "Accessibility",
         address: "Head Of St Margarets Bay, NS B3Z 2C9",
-        copyright: "© 2024 SMU, CSCI 3428 Group25G • DEFCON",
+        copyright: "© 2026 DEFCON · CSCI 3428 · Saint Mary’s University",
       },
       accessibility: {
         settingsTitle: "Accessibility Settings",
@@ -147,15 +149,15 @@ export const MULTILINGUAL_CONTENT_STORE = {
       quoteText:
         "“To create a woodland sanctuary where every neighbour actively participates in the restoration and protection of their natural landscape, creating a greener, more breathable planet for generations to come.”",
       quoteAuthor: "St. Margaret's Bay Woodland Stewardship Association",
-      impactLabel: "OUR IMPACT",
-      impactHeading: "Measurable change, organic growth.",
+      impactLabel: "CONSERVATION PRIORITIES",
+      impactHeading: "Caring for the woodland together",
       impactSubtitle:
-        "Our progress is a testament to the collective power of neighbours who care.",
+        "Explore ways to protect habitats and support community stewardship.",
       stats: [
-        { value: "50,000+", label: "Native Trees Protected" },
-        { value: "120+", label: "Hectares Restored" },
-        { value: "2,500+", label: "Active Stewards" },
-        { value: "450+", label: "Community Events" },
+        { value: "", label: "Protect native trees" },
+        { value: "", label: "Restore habitat" },
+        { value: "", label: "Support volunteers" },
+        { value: "", label: "Share woodland knowledge" },
       ],
       articlesLabel: "LATEST EVENTS & STORIES",
       articlesHeading: "Relevant Articles",
@@ -232,9 +234,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
       },
       digitalTwin: {
         badge: "INTERACTIVE ECOLOGICAL DIGITAL TWIN",
-        heading: "Time-Travel the St. Margaret's Bay Canopy.",
+        heading: "Explore the St. Margaret’s Bay canopy over time",
         subtitle:
-          "Scrub across 80 years of woodland restoration (1995–2075) to watch the Acadian forest regenerate and hear the live wind-synced soundscape.",
+          "Explore an illustrative model of Acadian forest recovery from 1995 to 2075. Move through the years to see estimated changes in canopy, carbon, water and wildlife and hear the wind-driven soundscape.",
         yearLabel: "SIMULATION YEAR",
         timeline: {
           calendarYear: "Current calendar year",
@@ -267,7 +269,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         chronicleBadge: "THE WOODLAND CHRONICLE",
         chronicleSectionTitle: "Eighty years, six chapters.",
         chronicleSectionSubtitle:
-          "Pick a chapter or drag the timeline above — the story follows how soil, canopy, wildlife, and community transform the land from 1995 to 2075.",
+          "Pick a chapter or drag the timeline to explore a fictional recovery scenario from 1995 to 2075. The dates mark stages in the model.",
         overviewLabel: "At a glance",
         whatHappeningLabel: "On the land",
         humanConnectionLabel: "In the community",
@@ -282,11 +284,11 @@ export const MULTILINGUAL_CONTENT_STORE = {
             speciesName: "Bracken Fern",
             keySpecies: "Bracken Fern (Pteridium aquilinum)",
             summary:
-              "At the simulation's inception in 1995, the land is recovering from historical timber clearing. With only 18% canopy cover, direct sunlight bakes the exposed soil and rainwater runs off rapidly.",
+              "The simulation starts in 1995 with a woodland recovering from hypothetical timber clearing. With only 18% canopy cover, direct sunlight bakes the exposed soil and rainwater runs off rapidly.",
             ecologicalProcess:
               "Bracken Ferns are the first ecological heroes to colonize the sunny clearings. Their underground rhizomes weave a living net that stops soil erosion, traps moisture, and gathers fallen organic matter—creating the cool, shaded micro-climate that future tree seeds need to germinate.",
             humanConnection:
-              "Neighbours around St. Margaret's Bay begin walking the old logging tracks, recognizing that if this coastal land is protected from development, the native Acadian forest can heal itself.",
+              "In this scenario, neighbours explore the old tracks and consider how protecting coastal woodland could help the Acadian forest recover.",
           },
           {
             tag: "CHAPTER • EARLY RECOVERY",
@@ -298,7 +300,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
             ecologicalProcess:
               "Fast-growing Red Maples form the woodland's first true shade canopy. Every autumn, their vibrant red leaves carpet the ground, decomposing into rich forest humus that feeds earthworms, beetles, and beneficial soil microbes.",
             humanConnection:
-              "Matches our site's Early 2000s history: local residents organize informal clean-ups, remove old waste from streams, and clear walking paths past the historic farmhouse foundation and stone well.",
+              "In this chapter, neighbours organise clean-ups, remove litter and care for walking paths.",
           },
           {
             tag: "CHAPTER • STEWARDSHIP FORMATION",
@@ -310,11 +312,11 @@ export const MULTILINGUAL_CONTENT_STORE = {
             ecologicalProcess:
               "Yellow Birch seedlings sprout on mossy nurse logs. Beneath your feet, mycorrhizal fungi link the roots of birches, maples, and firs into an underground network that shares water and nutrients, causing carbon sequestration to accelerate rapidly.",
             humanConnection:
-              "Matches our 2010s milestone: formal volunteer stewardship groups form to plant native saplings, protect wetland buffers, and host outdoor nature education for local families.",
+              "The scenario imagines volunteers planting native saplings, protecting wetland edges and sharing what they learn with families.",
           },
           {
-            tag: "CHAPTER • TODAY'S LIVING WOODLAND",
-            title: "4,200+ Trees Protected & Returning Songbirds",
+            tag: "CHAPTER • LIVING WOODLAND",
+            title: "Mixed Woodland & Returning Songbirds",
             speciesName: "Black-Capped Chickadee",
             keySpecies: "Black-Capped Chickadee (Poecile atricapillus)",
             summary:
@@ -322,7 +324,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
             ecologicalProcess:
               "A multi-layered mixed forest now thrives. Black-Capped Chickadees and songbirds excavate nests in maturing birches, keeping leaf-eating caterpillars in check and dispersing berry seeds throughout the sanctuary.",
             humanConnection:
-              "Visitors explore the Labyrinth trail, listen to GPS Talking Trees on the interactive site map, embrace eco-friendly natural burial remembrance, and join weekend stewardship days.",
+              "Visitors can explore the website’s trail map and Talking Trees stories. The scenario imagines neighbours continuing to care for the woodland.",
           },
           {
             tag: "CHAPTER • WILDLIFE CORRIDOR",
@@ -330,11 +332,11 @@ export const MULTILINGUAL_CONTENT_STORE = {
             speciesName: "White-Tailed Deer",
             keySpecies: "White-Tailed Deer (Odocoileus virginianus)",
             summary:
-              "By mid-century, saplings planted in the 2020s stand 18 metres tall. The rewilding polygon merges seamlessly into the surrounding St. Margaret's Bay watershed.",
+              "In this mid-century scenario, young trees have grown and the recovering woodland connects with the surrounding watershed.",
             ecologicalProcess:
               `Dense evergreen stands of Balsam Fir and spruce interlock with Yellow Birch to form winter thermal shelter ('deer yards'). White-Tailed Deer, red foxes, and eastern coyotes travel safely through the connected corridor. In ${MID_CENTURY_YEAR}, the model estimates that the forest filters ${midCenturyWater} million litres of groundwater per year.`,
             humanConnection:
-              "The seedlings planted by today's students and volunteers now form a towering living monument, teaching a new generation how patient conservation transforms a landscape.",
+              "The scenario imagines a new generation learning how patient stewardship can help woodland recover.",
           },
           {
             tag: "CHAPTER • CLIMAX SANCTUARY",
@@ -344,15 +346,16 @@ export const MULTILINGUAL_CONTENT_STORE = {
             summary:
               `In the simulated old-growth woodland in ${RANGE_END}, the model estimates ${finalMetrics.canopyPct}% canopy coverage, ${finalMetrics.co2Tonnes.toLocaleString("en-CA")} tonnes of CO₂ sequestered, and ${finalMetrics.waterMillions} million litres of groundwater filtered per year.`,
             ecologicalProcess:
-              "Majestic 80-to-100-year-old Yellow Birches and Red Maples create a self-sustaining cathedral canopy. Sensitive indicator species like the Great Blue Heron nest high in the undisturbed crowns overlooking crystal-clear wetlands.",
+              "In this scenario, mature Yellow Birches and Red Maples form a tall canopy. Great Blue Herons may use wooded wetlands for feeding and nesting.",
             humanConnection:
-              "A permanent ecological legacy for St. Margaret's Bay—proving that collective community action can restore nature's balance for generations to come.",
+              "This chapter imagines what continued stewardship could leave for future generations.",
           },
         ],
       },
     },
 
     about: {
+      legacyMissionImageAlt: "Fern fronds",
       pageTitle: "About St. Margaret’s Bay Woodland Conservation",
       heroLead:
         "We keep our mission simple: Restore. Educate. Sustain. Protecting the Acadian forest of St. Margaret's Bay through community stewardship.",
@@ -419,10 +422,10 @@ export const MULTILINGUAL_CONTENT_STORE = {
             "A photo showing red maple leaves lit by autumn sunlight.",
         },
       ],
-      impactTitle: "Impact Stats",
-      impactTrees: "Trees Planted: 4,200+",
-      impactHectares: "Hectares Restored: 75+",
-      impactSpecies: "Species Monitored: 18",
+      impactTitle: "Conservation Priorities",
+      impactTrees: "Plant native trees",
+      impactHectares: "Restore woodland habitat",
+      impactSpecies: "Observe local wildlife",
       speciesTitle: "Species Spotlight",
       species: [
         {
@@ -488,22 +491,22 @@ export const MULTILINGUAL_CONTENT_STORE = {
           ],
         },
       },
-      timelineTitle: "Woodland Timeline",
+      timelineTitle: "Ways to Care for the Woodland",
       timeline: [
         {
           sectionId: "timeline-early",
-          year: "Early 2000s",
-          text: "Local residents begin organizing clean-ups and informal trail care.",
+          year: "Trail care",
+          text: "Stay on marked trails, take litter home and join organised clean-ups when available.",
         },
         {
           sectionId: "timeline-growth",
-          year: "2010s",
-          text: "Formal volunteer groups form to support woodland stewardship and education.",
+          year: "Volunteering",
+          text: "Volunteer groups can help protect woodland habitats and share what they learn.",
         },
         {
           sectionId: "timeline-today",
-          year: "Today",
-          text: "The area is used for walking, learning, and small conservation projects.",
+          year: "Exploring",
+          text: "Walk, observe wildlife and learn how small choices can support conservation.",
         },
       ],
       faqTitle: "Questions & Answers",
@@ -536,7 +539,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
       learnMore: "Learn More",
       backToTop: "↑ Back to Top",
       accessibilityStrip:
-        "Accessibility: WCAG AA • Keyboard navigation • TTS buttons • Text zoom • Dyslexia & contrast options",
+        "Keyboard navigation • Narration • Text zoom • Dyslexia and contrast options",
     },
 
     ecosystem: {
@@ -625,7 +628,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
       badge: "VISUAL ARCHIVE",
       title: "Gallery",
       subtitle:
-        "Explore moments captured across the trails, canopy, and coastal waters of the St. Margaret's Bay woodland.",
+        "Explore photographs of woodland trails, forest canopies and rocky shorelines.",
       captions: [
         {
           title: "Autumn Woodland",
@@ -648,7 +651,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
           alt: "Dense evergreen branches with broken and fallen limbs below",
         },
       ],
-      featuredPhotoNote: "The featured photo locations are awaiting verification.",
+      featuredPhotoNote: "These illustrative photographs show woodland and shoreline scenes. Their locations are unverified.",
       uploadedImageAlt: "Uploaded image {n}",
       imageUnavailable: "This photo is unavailable.",
       addImageTitle: "Add Your Own Image",
@@ -657,6 +660,10 @@ export const MULTILINGUAL_CONTENT_STORE = {
       chooseImagesBtn: "Choose Image(s)",
       uploadedImagesTitle: "Uploaded Images",
       noImagesFound: "No images found.",
+      loadingPhotos: "Loading gallery photos…",
+      photosUnavailable: "Uploaded photos are currently unavailable.",
+      uploadPending: "Photos received and awaiting moderation.",
+      uploadFailed: "The upload could not be completed. Try again with up to 10 JPEG, PNG, WebP or GIF files of 10 MB each.",
     },
 
     naturalBurial: {
@@ -784,13 +791,13 @@ export const MULTILINGUAL_CONTENT_STORE = {
         },
         farmhouse: {
           name: "Farmhouse Foundation",
-          desc: "The remains of an early farmhouse.",
-          tts: "This is the farmhouse foundation. It is a remaining footprint of an early homestead and shows how people once lived and worked in this woodland area.",
+          desc: "A foundation shown on the project map. Its history is awaiting confirmation.",
+          tts: "The project map marks a farmhouse foundation here. Its history is awaiting confirmation.",
         },
         well: {
           name: "Well",
-          desc: "This old well supplied water to the area.",
-          tts: "You are near the old well. It once provided fresh water for residents and visitors.",
+          desc: "A well marked on the project map. Its past use is awaiting confirmation.",
+          tts: "The project map marks a well here. Its past use is awaiting confirmation.",
         },
         sittingArea: {
           name: "Sitting Area",
@@ -841,6 +848,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
       detail: {
         open: "En savoir plus sur : {title}",
         imageUnavailable: "Photo indisponible.",
+        illustrativeLocation: "Photos d’illustration. Les lieux ne sont pas vérifiés.",
       },
       footer: {
         stayConnected: "Restez connectés à la terre.",
@@ -848,7 +856,8 @@ export const MULTILINGUAL_CONTENT_STORE = {
           "Recevez des nouvelles de nos projets de restauration forestière et soyez informés de nos prochains événements communautaires.",
         emailPlaceholder: "Entrez votre courriel",
         subscribe: "S'abonner",
-        subscribedMsg: "Merci pour votre abonnement !",
+        subscribeUnavailable: "Les inscriptions à l’infolettre sont actuellement indisponibles.",
+        attribution: "Crédits de narration",
         menuTitle: "Menu",
         resourceTitle: "Ressources",
         otherTitle: "Informations",
@@ -856,7 +865,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         termsAndService: "Conditions d'utilisation",
         cookiesSetting: "Accessibilité",
         address: "Head Of St Margarets Bay, N.-É. B3Z 2C9",
-        copyright: "© 2024 SMU, CSCI 3428 Groupe25G • DEFCON",
+        copyright: "© 2026 DEFCON · CSCI 3428 · Université Saint Mary’s",
       },
       accessibility: {
         settingsTitle: "Paramètres d'accessibilité",
@@ -915,15 +924,15 @@ export const MULTILINGUAL_CONTENT_STORE = {
       quoteText:
         "« Créer un sanctuaire forestier où chaque voisin participe activement à la restauration et à la protection de son paysage naturel, pour une planète plus verte et plus respirable pour les générations à venir. »",
       quoteAuthor: "Association d'intendance forestière de la baie St. Margaret",
-      impactLabel: "NOTRE IMPACT",
-      impactHeading: "Un changement mesurable, une croissance organique.",
+      impactLabel: "PRIORITÉS DE CONSERVATION",
+      impactHeading: "Prendre soin du boisé ensemble",
       impactSubtitle:
-        "Nos progrès témoignent de la force collective d'une communauté engagée.",
+        "Découvrez comment protéger les habitats et participer à l’intendance communautaire.",
       stats: [
-        { value: "50 000+", label: "Arbres indigènes protégés" },
-        { value: "120+", label: "Hectares restaurés" },
-        { value: "2 500+", label: "Intendants actifs" },
-        { value: "450+", label: "Événements communautaires" },
+        { value: "", label: "Protéger les arbres indigènes" },
+        { value: "", label: "Restaurer les habitats" },
+        { value: "", label: "Soutenir les bénévoles" },
+        { value: "", label: "Partager les connaissances sur le boisé" },
       ],
       articlesLabel: "ÉVÉNEMENTS ET ARTICLES RÉCENTS",
       articlesHeading: "Articles pertinents",
@@ -1002,7 +1011,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         badge: "JUMEAU NUMÉRIQUE ÉCOLOGIQUE INTERACTIF",
         heading: "Voyagez dans le temps sous la canopée de St. Margaret's Bay.",
         subtitle:
-          "Parcourez 80 ans de restauration forestière (1995–2075) pour observer la régénération de la forêt acadienne et écouter l'ambiance sonore liée au vent.",
+          "Explorez un modèle illustratif du rétablissement de la forêt acadienne de 1995 à 2075. Parcourez les années pour voir les estimations de la canopée, du carbone, de l’eau et de la faune et écouter l’ambiance sonore du vent.",
         yearLabel: "ANNÉE DE SIMULATION",
         timeline: {
           calendarYear: "Année civile en cours",
@@ -1035,7 +1044,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         chronicleBadge: "LA CHRONIQUE FORESTIÈRE",
         chronicleSectionTitle: "Quatre-vingts ans, six chapitres.",
         chronicleSectionSubtitle:
-          "Choisissez un chapitre ou déplacez le curseur ci-dessus — le récit suit l'évolution du sol, de la canopée, de la faune et de la communauté de 1995 à 2075.",
+          "Choisissez un chapitre ou déplacez le curseur pour explorer un scénario fictif de rétablissement de 1995 à 2075. Les dates marquent les étapes du modèle.",
         overviewLabel: "En un coup d'œil",
         whatHappeningLabel: "Sur le terrain",
         humanConnectionLabel: "Dans la communauté",
@@ -1050,11 +1059,11 @@ export const MULTILINGUAL_CONTENT_STORE = {
             speciesName: "Fougère-aigle",
             keySpecies: "Fougère-aigle (Pteridium aquilinum)",
             summary:
-              "Au début de la simulation en 1995, le terrain se remet d'anciennes coupes forestières. Avec seulement 18 % de canopée, le soleil réchauffe le sol à nu et l'eau de pluie ruisselle rapidement.",
+              "La simulation commence en 1995 dans un boisé qui se rétablit après une coupe forestière hypothétique. Avec seulement 18 % de canopée, le soleil réchauffe le sol à nu et l'eau de pluie ruisselle rapidement.",
             ecologicalProcess:
               "Les fougères-aigles sont les premières héroïnes écologiques à coloniser les clairières. Leurs rhizomes souterrains stabilisent le sol contre l'érosion, retiennent l'humidité et créent le microclimat frais nécessaire à la germination des futurs arbres.",
             humanConnection:
-              "Les voisins de la baie St. Margaret parcourent les anciens sentiers et réalisent que si ce terrain côtier est protégé, la forêt acadienne indigène peut renaître.",
+              "Dans ce scénario, les gens du voisinage parcourent les anciens sentiers et réfléchissent à la façon dont la protection du boisé côtier pourrait favoriser le rétablissement de la forêt acadienne.",
           },
           {
             tag: "CHAPITRE • PREMIÈRE REPRISE",
@@ -1066,7 +1075,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
             ecologicalProcess:
               "Les érables rouges à croissance rapide forment la première voûte d'ombre. Chaque automne, leurs feuilles rouges se décomposent en un humus fertile qui nourrit les micro-organismes du sol.",
             humanConnection:
-              "Correspond au début des années 2000 : les résidents locaux organisent des corvées de nettoyage, retirent les déchets des ruisseaux et balisent les sentiers près de l'ancienne fondation de ferme et du puits.",
+              "Dans ce chapitre, des gens du voisinage organisent des corvées, ramassent les déchets et entretiennent les sentiers.",
           },
           {
             tag: "CHAPITRE • INTENDANCE ORGANISÉE",
@@ -1078,11 +1087,11 @@ export const MULTILINGUAL_CONTENT_STORE = {
             ecologicalProcess:
               "Les semis de bouleau jaune germent sur le bois moussu. Sous terre, les champignons mycorhiziens relient les racines des bouleaux et des érables en un réseau d'échange d'eau et de nutriments, accélérant le stockage du carbone.",
             humanConnection:
-              "Correspond aux années 2010 : des groupes de bénévoles officiels se forment pour planter des arbres indigènes, protéger les milieux humides et éduquer les familles.",
+              "Le scénario imagine des bénévoles qui plantent des arbres indigènes, protègent les abords des milieux humides et partagent leurs connaissances avec les familles.",
           },
           {
-            tag: "CHAPITRE • LE BOISÉ AUJOURD'HUI",
-            title: "Plus de 4 200 arbres protégés et le retour des oiseaux chanteurs",
+            tag: "CHAPITRE • LE BOISÉ VIVANT",
+            title: "Forêt mixte et retour des oiseaux chanteurs",
             speciesName: "Mésange à tête noire",
             keySpecies: "Mésange à tête noire (Poecile atricapillus)",
             summary:
@@ -1090,7 +1099,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
             ecologicalProcess:
               "Une forêt mixte diversifiée prospère. Les mésanges à tête noire nichent dans les bouleaux en croissance, régulent les insectes foliaires et dispersent les graines à travers le sanctuaire.",
             humanConnection:
-              "Les visiteurs marchent sur le sentier du labyrinthe, écoutent les arbres parlants par GPS, découvrent l'inhumation naturelle écologique et participent aux plantations communautaires.",
+              "Les visiteurs peuvent explorer la carte des sentiers et les histoires des arbres parlants sur le site Web. Le scénario imagine que les gens du voisinage continuent de prendre soin du boisé.",
           },
           {
             tag: "CHAPITRE • CORRIDOR FAUNIQUE",
@@ -1098,11 +1107,11 @@ export const MULTILINGUAL_CONTENT_STORE = {
             speciesName: "Cerf de Virginie",
             keySpecies: "Cerf de Virginie (Odocoileus virginianus)",
             summary:
-              "Au milieu du siècle, les jeunes arbres plantés dans les années 2020 atteignent 18 mètres de haut, reliant le site au bassin versant de la baie St. Margaret.",
+              "Dans ce scénario de milieu de siècle, les jeunes arbres ont grandi et le boisé en rétablissement rejoint le bassin versant environnant.",
             ecologicalProcess:
               `Les sapins baumiers et les bouleaux jaunes forment un abri thermique hivernal. Les cerfs de Virginie, les renards et les coyotes circulent en sécurité. En ${MID_CENTURY_YEAR}, le modèle estime que la forêt filtre ${midCenturyWater.toLocaleString("fr-CA")} millions de litres d’eau souterraine par an.`,
             humanConnection:
-              "Les arbres plantés par les étudiants et bénévoles d'aujourd'hui forment désormais une cathédrale vivante pour la nouvelle génération d'intendants.",
+              "Le scénario imagine une nouvelle génération qui découvre comment des soins patients peuvent aider le boisé à se rétablir.",
           },
           {
             tag: "CHAPITRE • SANCTUAIRE ANCIEN",
@@ -1112,15 +1121,16 @@ export const MULTILINGUAL_CONTENT_STORE = {
             summary:
               `En ${RANGE_END}, le modèle estime que la forêt ancienne simulée atteint ${finalMetrics.canopyPct} % de couverture forestière, séquestre ${finalMetrics.co2Tonnes.toLocaleString("fr-CA")} tonnes de CO₂ et filtre ${finalMetrics.waterMillions} millions de litres d’eau souterraine par an.`,
             ecologicalProcess:
-              "De majestueux bouleaux jaunes et érables centenaires forment une canopée autonome. Des espèces indicatrices sensibles comme le grand héron nichent au sommet des grands arbres près des milieux humides.",
+              "Dans ce scénario, des bouleaux jaunes et des érables rouges matures forment une haute canopée. Les grands hérons peuvent fréquenter les milieux humides boisés pour se nourrir et nicher.",
             humanConnection:
-              "Un héritage écologique permanent pour la baie St. Margaret, prouvant que l'action collective permet de rétablir durablement l'équilibre de la nature.",
+              "Ce chapitre imagine ce que la poursuite des efforts d’intendance pourrait laisser aux générations futures.",
           },
         ],
       },
     },
 
     about: {
+      legacyMissionImageAlt: "Frondes de fougère",
       pageTitle: "À propos de la conservation boisée de la baie St. Margaret",
       heroLead:
         "Notre mission est simple : Restaurer. Éduquer. Préserver. Protéger la forêt acadienne de la baie St. Margaret grâce à l'engagement communautaire.",
@@ -1188,9 +1198,9 @@ export const MULTILINGUAL_CONTENT_STORE = {
         },
       ],
       impactTitle: "Statistiques d'impact",
-      impactTrees: "Arbres plantés : 4 200+",
-      impactHectares: "Hectares restaurés : 75+",
-      impactSpecies: "Espèces suivies : 18",
+      impactTrees: "Planter des arbres indigènes",
+      impactHectares: "Restaurer les habitats forestiers",
+      impactSpecies: "Observer la faune locale",
       speciesTitle: "Pleins feux sur les espèces",
       species: [
         {
@@ -1256,22 +1266,22 @@ export const MULTILINGUAL_CONTENT_STORE = {
           ],
         },
       },
-      timelineTitle: "Chronologie du boisé",
+      timelineTitle: "Prendre soin du boisé",
       timeline: [
         {
           sectionId: "timeline-early",
-          year: "Début des années 2000",
-          text: "Des résidents commencent à organiser des nettoyages et à entretenir les sentiers de façon informelle.",
+          year: "Entretien des sentiers",
+          text: "Restez sur les sentiers balisés, rapportez vos déchets et participez aux corvées lorsqu’elles sont organisées.",
         },
         {
           sectionId: "timeline-growth",
-          year: "Années 2010",
-          text: "Des groupes de bénévoles se forment pour prendre soin du boisé et pour sensibiliser les gens.",
+          year: "Bénévolat",
+          text: "Des groupes bénévoles peuvent aider à protéger les habitats forestiers et partager leurs connaissances.",
         },
         {
           sectionId: "timeline-today",
-          year: "Aujourd'hui",
-          text: "L'endroit sert à la marche, à l'apprentissage et à de petits projets de conservation.",
+          year: "Découverte",
+          text: "Marchez, observez la faune et découvrez comment de petits gestes peuvent soutenir la conservation.",
         },
       ],
       faqTitle: "Questions et réponses",
@@ -1304,7 +1314,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
       learnMore: "En savoir plus",
       backToTop: "↑ Haut de page",
       accessibilityStrip:
-        "Accessibilité : WCAG AA • Navigation au clavier • Synthèse vocale • Zoom texte • Options dyslexie et contraste",
+        "Navigation au clavier • Narration • Agrandissement du texte • Options de dyslexie et de contraste",
     },
 
     ecosystem: {
@@ -1389,7 +1399,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
       badge: "ARCHIVES VISUELLES",
       title: "Galerie",
       subtitle:
-        "Explorez des moments capturés le long des sentiers, sous la canopée et près des eaux côtières du boisé de la baie St. Margaret.",
+        "Explorez des photos de sentiers boisés, de canopées forestières et de rivages rocheux.",
       captions: [
         {
           title: "Boisé en automne",
@@ -1412,7 +1422,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
           alt: "Un enchevêtrement de branches de conifères et de bois mort",
         },
       ],
-      featuredPhotoNote: "Les lieux où les photos vedettes ont été prises restent à confirmer.",
+      featuredPhotoNote: "Ces photos d’illustration montrent des scènes de forêt et de rivage. Les lieux ne sont pas vérifiés.",
       uploadedImageAlt: "Image téléversée {n}",
       imageUnavailable: "Cette photo est indisponible.",
       addImageTitle: "Ajouter votre propre image",
@@ -1421,6 +1431,10 @@ export const MULTILINGUAL_CONTENT_STORE = {
       chooseImagesBtn: "Choisir des images",
       uploadedImagesTitle: "Images téléversées",
       noImagesFound: "Aucune image trouvée.",
+      loadingPhotos: "Chargement des photos de la galerie…",
+      photosUnavailable: "Les photos téléversées sont actuellement indisponibles.",
+      uploadPending: "Les photos ont été reçues et attendent la modération.",
+      uploadFailed: "Le téléversement a échoué. Réessayez avec au plus 10 fichiers JPEG, PNG, WebP ou GIF de 10 Mo chacun.",
     },
 
     naturalBurial: {
@@ -1547,13 +1561,13 @@ export const MULTILINGUAL_CONTENT_STORE = {
         },
         farmhouse: {
           name: "Fondation de la ferme",
-          desc: "Les vestiges d'une ancienne ferme.",
-          tts: "Voici la fondation de la ferme. C'est l'empreinte restante d'une ancienne propriété qui témoigne de la vie d'autrefois dans ce boisé.",
+          desc: "Une fondation indiquée sur la carte du projet. Son histoire reste à confirmer.",
+          tts: "La carte du projet indique ici une fondation de ferme. Son histoire reste à confirmer.",
         },
         well: {
           name: "Puits",
-          desc: "Cet ancien puits alimentait autrefois le secteur en eau.",
-          tts: "Vous êtes près de l'ancien puits. Il fournissait autrefois de l'eau douce aux résidents et aux visiteurs.",
+          desc: "Un puits indiqué sur la carte du projet. Son usage ancien reste à confirmer.",
+          tts: "La carte du projet indique ici un puits. Son usage ancien reste à confirmer.",
         },
         sittingArea: {
           name: "Aire de repos",

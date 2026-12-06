@@ -8,32 +8,36 @@
     The server uses a simple in-memory store to store OTPs temporarily.
     This code should be run on a server to work properly.
     To run the server, execute the command: node server.js
-    
+
     Author: Mohammad Zaid Khan
  */
 const express = require('express');
 const nodemailer = require('nodemailer');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const { randomInt } = require('node:crypto');
 
 const app = express();
 app.use(bodyParser.json());
 app.use(cors());
 
-let otpStore = {};
+const otpStore = new Map();
+const emailUser = process.env.EMAIL_HOST_USER;
+const emailPassword = process.env.EMAIL_HOST_PASSWORD;
+const canSend = Boolean(emailUser && emailPassword);
 
 
 // Email configuration
 const transporter = nodemailer.createTransport({
     service: 'Gmail',
     auth: {
-        user: 'saintmargaretsbayarea@gmail.com',
-        pass: 'mjxqziowlnnywqwb',
+        user: emailUser,
+        pass: emailPassword,
     },
 });
 
 
-const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
+const generateOtp = () => String(randomInt(100000, 1000000));
 
 // Endpoint to send OTP
 app.post('/send-otp', (req, res) => {
@@ -42,11 +46,11 @@ app.post('/send-otp', (req, res) => {
         return res.status(400).json({ error: 'Email is required' });
     }
 
+    if (!canSend) return res.status(503).json({ error: 'Email service is unavailable' });
     const otp = generateOtp();
-    otpStore[email] = otp;
 
     const mailOptions = {
-        from: 'saintmargaretsbayarea@gmail.com',
+        from: emailUser,
         to: email,
         subject: 'Your OTP for Verification',
         text: `Your OTP is ${otp}. It will expire in 10 minutes.`,
@@ -57,13 +61,20 @@ app.post('/send-otp', (req, res) => {
             console.error('Failed to send email:', err);
             return res.status(500).json({ error: 'Failed to send OTP. Please try again.' });
         }
-        console.log('OTP sent successfully:', info.response);
+        if (!info.accepted.includes(email)) {
+            return res.status(502).json({ error: 'Email was not accepted' });
+        }
+        otpStore.set(email, otp);
+        setTimeout(() => {
+            if (otpStore.get(email) === otp) otpStore.delete(email);
+        }, 600000).unref();
         res.status(200).json({ message: 'OTP sent successfully' });
     });
 });
 
 // Endpoint to send confirmation email
 app.post('/send-confirmation', (req, res) => {
+    if (!canSend) return res.status(503).json({ error: 'Email service is unavailable' });
     const { email, fullName, inquiryType, message } = req.body;
 
     if (!email || !fullName || !inquiryType || !message) {
@@ -71,7 +82,7 @@ app.post('/send-confirmation', (req, res) => {
     }
 
     const mailOptions = {
-        from: 'saintmargaretsbayarea@gmail.com',
+        from: emailUser,
         to: email,
         subject: 'Confirmation of Your Inquiry',
         text: `Hello ${fullName},\n\nThank you for reaching out to us with your inquiry. Here are the details:\n\n` +
@@ -96,8 +107,8 @@ app.post('/verify-otp', (req, res) => {
         return res.status(400).json({ error: 'Email and OTP are required' });
     }
 
-    if (otpStore[email] === otp) {
-        delete otpStore[email];
+    if (otpStore.get(email) === otp) {
+        otpStore.delete(email);
         return res.status(200).json({ message: 'OTP verified successfully' });
     }
 

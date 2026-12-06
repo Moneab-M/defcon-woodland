@@ -11,7 +11,7 @@
  * neither audio playback nor text-to-speech starts.
  *
  * Environment:
- * Run against the local-audio development server.
+ * Run against a production preview.
  *
  * AI quality evaluation:
  * The initial test failed because a chained Cypress
@@ -19,8 +19,7 @@
  * Separating the assertions corrected the test.
  * The revised test passed, verifying an actual HTTP 404,
  * the unavailable-recording message and no playback.
- * Validation was performed in local-audio development mode.
- * The test must be repeated on the final integration branch.
+ * The production URL is intercepted so the missing-file case remains deterministic.
  */
 
 describe("SRS ID 106 - Unavailable section recording", () => {
@@ -32,7 +31,7 @@ describe("SRS ID 106 - Unavailable section recording", () => {
 
     cy.intercept(
       "GET",
-      "**/local-audio/sections/home_hero_en.mp3",
+      "**/audio/sections/home_hero_en.mp3",
       { statusCode: 404 }
     ).as("missingRecording");
 
@@ -98,7 +97,7 @@ describe("SRS ID 106 - Unavailable section recording", () => {
       expect(attempts).to.have.length(1);
 
       expect(attempts[0].src).to.include(
-        "/local-audio/sections/home_hero_en.mp3"
+        "/audio/sections/home_hero_en.mp3"
       );
 
       expect(attempts[0].element.paused)

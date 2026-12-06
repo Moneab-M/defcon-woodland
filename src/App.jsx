@@ -34,11 +34,11 @@ function App() {
   const { pathname } = useLocation();
 
   return (
-    <div className="flex flex-col min-h-screen font-sans bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100">
+    <div className="flex flex-col min-h-screen font-sans woodland-page">
       <PageTitle />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100] rounded-full bg-white px-5 py-3 text-neutral-950 dark:bg-neutral-900 dark:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100] rounded-full woodland-action px-5 py-3"
         data-cy="skip-link"
       >
         {t("common.skipToContent")}

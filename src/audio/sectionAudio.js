@@ -1,3 +1,4 @@
+import { getPublishedAudioSrc } from "./publishedAudio";
 import { CHAPTER_START_YEARS, CHRONICLE_CHAPTERS } from "../content/woodlandModel";
 
 export const SECTION_AUDIO_FOLDER = "/audio/sections";
@@ -8,8 +9,8 @@ export function getChronicleSectionId(startYear, passage) {
   return `chapter-${startYear}-${passage}`;
 }
 
-// These scripts changed with the model alignment. Re-enable each passage only
-// after its matching recordings are approved. See docs/woodland-timeline-audit.md.
+// The original local clips use earlier model values. The production assets
+// contain the corrected scripts and also serve as the fallback in local mode.
 const CHRONICLE_RECORDINGS_ON_HOLD = new Set([
   getChronicleSectionId(CHAPTER_START_YEARS.early, "overview"),
   getChronicleSectionId(CHAPTER_START_YEARS.livingWoodland, "overview"),
@@ -51,10 +52,6 @@ const SECTION_IDS = {
   ],
   map: ["trailhead", "farmhouse", "well", "sittingArea", "yellowBirch"],
 };
-
-// Add a language here only when its approved MP3 ships with the site.
-// Shape: { pageId: { sectionId: ["en", "fr"] } }.
-const PUBLISHED_SECTION_AUDIO = {};
 
 const BILINGUAL = ["en", "fr"];
 const LOCAL_SECTION_AUDIO = {
@@ -145,20 +142,21 @@ export function getSectionAudioId(pageId, sectionId) {
  * Return the approved MP3 URL for this exact page, section and language.
  * A null result means unavailable. The player also handles files that fail to load.
  */
-export function getSectionAudioSrc(pageId, sectionId, language, recordings = PUBLISHED_SECTION_AUDIO) {
+export function getSectionAudioSrc(pageId, sectionId, language, recordings) {
+  if (!Object.hasOwn(SECTION_IDS, pageId) || !SECTION_IDS[pageId].includes(sectionId)) return null;
+  if (recordings === undefined) return getPublishedAudioSrc("sections", `${pageId}_${sectionId}`, language);
   return getRegisteredSrc(pageId, sectionId, language, recordings, SECTION_AUDIO_FOLDER);
 }
 
 // Vite enables this staging path only for the opted-in development server.
 export function getLocalSectionAudioSrc(pageId, sectionId, language) {
   if (!__WOODLAND_LOCAL_SECTION_AUDIO__) return null;
+  if (pageId === "chronicle" && CHRONICLE_RECORDINGS_ON_HOLD.has(sectionId)) return null;
   return getRegisteredSrc(pageId, sectionId, language, LOCAL_SECTION_AUDIO, "/local-audio/sections");
 }
 
 function getRegisteredSrc(pageId, sectionId, language, recordings, folder) {
   if (language !== "en" && language !== "fr") return null;
-  if (pageId === "chronicle" && CHRONICLE_RECORDINGS_ON_HOLD.has(sectionId)) return null;
-  if (!Object.hasOwn(SECTION_IDS, pageId) || !SECTION_IDS[pageId].includes(sectionId)) return null;
   if (!Object.hasOwn(recordings, pageId)) return null;
   if (!recordings[pageId][sectionId]?.includes(language)) return null;
   return `${folder}/${pageId}_${sectionId}_${language}.mp3`;

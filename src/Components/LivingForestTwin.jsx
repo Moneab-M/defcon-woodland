@@ -752,8 +752,8 @@ export default function LivingForestTwin({ sectionRecordings }) {
     >
       <div className="mx-auto max-w-6xl space-y-10">
         {/* Top Header + Audio, Auto-Play & Wind Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+          <div className="min-w-0 xl:flex-1">
             <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink mb-2">
               {twin.badge || "INTERACTIVE ECOLOGICAL DIGITAL TWIN"}
             </p>
@@ -794,7 +794,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 min-w-0 max-w-full xl:flex-1">
             <div className="rounded-full woodland-surface border border-black/10 dark:border-white/15 px-4 py-2 woodland-copy woodland-ink flex items-center gap-2">
               <span className="w-2 h-2 rounded-full woodland-accent-fill" />
               <span>

@@ -30,6 +30,7 @@ describe("Website narration buttons", () => {
     it(`preserves the selected Chronicle narration at ${width}px in ${theme} mode`, () => {
       cy.viewport(width, 900);
       cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
+      cy.intercept("GET", "/audio/sections/chronicle_chapter-2055-people_en.mp3", { statusCode: 404 }).as("missingPassage");
       cy.visit("/", {
         onBeforeLoad(win) {
           win.localStorage.setItem("theme", theme);
@@ -52,6 +53,7 @@ describe("Website narration buttons", () => {
         .and("have.css", "outline-color", focusColor)
         .and("have.attr", "aria-label", "Read aloud: Old-Growth Acadian Forest & Wetland Harmony · In the community");
       cy.press(Cypress.Keyboard.Keys.SPACE);
+      cy.wait("@missingPassage").its("response.statusCode").should("eq", 404);
       cy.get(chronicleButton).should("have.attr", "data-narration-state", "unavailable").and("have.text", "");
       cy.get(chronicleButton).should("have.attr", "data-section-audio-id", "section:chronicle:chapter-2055-people")
         .parent().find("[role=status]").should("have.text", "This section's audio recording is not ready yet.");
@@ -64,7 +66,7 @@ describe("Website narration buttons", () => {
       cy.contains("button", "Auto-Play 80-Year Story").should("not.have.attr", "data-narration-state");
       cy.get("@speak").should("not.have.been.called");
       cy.get('#main-content button[data-cy^="section-audio-"]').should("have.length", 9)
-        .each(($button) => expect($button).to.have.attr("data-narration-state", "unavailable"));
+        .each(($button) => expect($button).not.to.have.attr("aria-disabled"));
     });
   }
 
@@ -128,6 +130,7 @@ describe("Website narration buttons", () => {
   it("keeps the nearby Map point visible and shows the shared unavailable feedback", () => {
     cy.viewport(390, 844);
     cy.intercept("https://*.tile.openstreetmap.org/**", { statusCode: 204 });
+    cy.intercept("GET", "/audio/sections/map_trailhead_en.mp3", { statusCode: 404 }).as("missingLandmark");
     cy.visit("/map", {
       onBeforeLoad(win) {
         win.localStorage.setItem("wc_selected_language", "en");
@@ -149,6 +152,7 @@ describe("Website narration buttons", () => {
       .should("have.text", "Trailhead");
     cy.get('[data-cy="map-poi-narration"]').should("have.attr", "aria-label", "Read aloud: Trailhead")
       .click();
+    cy.wait("@missingLandmark").its("response.statusCode").should("eq", 404);
     cy.get('[data-cy="map-poi-narration"]').should("have.attr", "data-narration-state", "unavailable")
       .parent().find("[role=status]").should("have.text", "This section's audio recording is not ready yet.");
     cy.get("@speak").should("not.have.been.called");

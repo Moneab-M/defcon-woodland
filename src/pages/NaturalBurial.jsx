@@ -88,7 +88,7 @@ const NaturalBurial = ({ sectionRecordings }) => {
             </p>
             {hasRecordings && (
               <p className="mt-3 max-w-4xl woodland-copy woodland-ink ">
-                {pageText.scopeNote}
+                {pageText.scopeNote} {t("common.detail.illustrativeLocation")}
               </p>
             )}
           </section>

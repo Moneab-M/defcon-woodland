@@ -22,7 +22,7 @@ const copy = {
   },
 };
 
-// Historical comparison passages from 73b7326:src/i18n/{en,fr}.js.
+// Current species and stewardship passages for bilingual narration.
 const aboutStory = {
   "spotlight-red-maple": {
     en: ["Red Maple", "A hardy tree known for bright red leaves in autumn."],
@@ -41,16 +41,16 @@ const aboutStory = {
     fr: ["Fougère aigle", "Une fougère qui pousse dans les clairières ensoleillées et le long des sentiers."],
   },
   "timeline-early": {
-    en: ["Early 2000s", "Local residents begin organizing clean-ups and informal trail care."],
-    fr: ["Début des années 2000", "Des résidents commencent à organiser des nettoyages et à entretenir les sentiers de façon informelle."],
+    en: ["Trail care", "Stay on marked trails, take litter home and join organised clean-ups when available."],
+    fr: ["Entretien des sentiers", "Restez sur les sentiers balisés, rapportez vos déchets et participez aux corvées lorsqu’elles sont organisées."],
   },
   "timeline-growth": {
-    en: ["2010s", "Formal volunteer groups form to support woodland stewardship and education."],
-    fr: ["Années 2010", "Des groupes de bénévoles se forment pour prendre soin du boisé et pour sensibiliser les gens."],
+    en: ["Volunteering", "Volunteer groups can help protect woodland habitats and share what they learn."],
+    fr: ["Bénévolat", "Des groupes bénévoles peuvent aider à protéger les habitats forestiers et partager leurs connaissances."],
   },
   "timeline-today": {
-    en: ["Today", "The area is used for walking, learning, and small conservation projects."],
-    fr: ["Aujourd'hui", "L'endroit sert à la marche, à l'apprentissage et à de petits projets de conservation."],
+    en: ["Exploring", "Walk, observe wildlife and learn how small choices can support conservation."],
+    fr: ["Découverte", "Marchez, observez la faune et découvrez comment de petits gestes peuvent soutenir la conservation."],
   },
 };
 const storyRecordings = {
@@ -325,7 +325,7 @@ describe("About Story prerecorded narration", () => {
     story().focus();
     cy.press(Cypress.Keyboard.Keys.SPACE);
     story().should("have.focus").and("have.css", "outline-width", "3px")
-      .and("have.attr", "aria-label", "Arrêter la lecture: Début des années 2000");
+      .and("have.attr", "aria-label", "Arrêter la lecture: Entretien des sentiers");
     cy.then(() => expect(attempts[4].src).to.equal("/audio/sections/about_timeline-early_fr.mp3"));
     cy.contains("a", "Go to Home").click();
     story().should("not.exist");

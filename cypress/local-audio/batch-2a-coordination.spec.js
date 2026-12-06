@@ -1,5 +1,5 @@
 describe("Batch 2A with native local audio", () => {
-  it("holds the legacy Chronicle MP3 and keeps an unchanged passage playable", () => {
+  it("uses the corrected published file for the held local Chronicle recording", () => {
     cy.viewport(390, 844);
     cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
     cy.visit("/", {
@@ -20,25 +20,25 @@ describe("Batch 2A with native local audio", () => {
     });
     cy.get(subsection).should("have.attr", "data-section-audio-id", "section:chronicle:chapter-2022-overview")
       .click({ scrollBehavior: "center" });
-    cy.get(subsection).should("have.attr", "data-narration-state", "unavailable")
-      .parent().find("[role=status]").should("have.text", "L'enregistrement audio de cette section n'est pas encore prêt.");
+    cy.get(subsection).should("have.attr", "data-narration-state", "playing");
     cy.get(hero).should("have.attr", "aria-pressed", "false");
     cy.get("@nativePlay").should((spy) => {
-      expect(spy).to.have.been.calledOnce;
+      expect(spy).to.have.been.calledTwice;
       expect(spy.firstCall.thisValue.paused).to.equal(true);
       expect(spy.firstCall.thisValue.getAttribute("src")).to.equal(null);
+      expect(spy.secondCall.thisValue.currentSrc).to.include("/audio/sections/chronicle_chapter-2022-overview_fr.mp3");
     });
     cy.contains('[data-cy="year-chronicle-spotlight"] [role="tab"]', "Dans la communauté").click();
     cy.get(subsection).click().should("have.attr", "data-narration-state", "playing");
     cy.get("@nativePlay", { timeout: 10000 }).should((spy) => {
-      expect(spy).to.have.been.calledTwice;
-      const media = spy.secondCall.thisValue;
+      expect(spy).to.have.been.calledThrice;
+      const media = spy.thirdCall.thisValue;
       expect(media.currentSrc).to.include("/local-audio/sections/chronicle_chapter-2022-people_fr.mp3");
       expect(media.currentTime).to.be.greaterThan(0.15);
     });
     cy.get('[data-cy="year-chronicle-spotlight"] button[aria-label="2027"]').click();
     cy.get(subsection).should("have.attr", "data-narration-state", "ready");
-    cy.get("@nativePlay").then((spy) => expect(spy.secondCall.thisValue.paused).to.equal(true));
+    cy.get("@nativePlay").then((spy) => expect(spy.thirdCall.thisValue.paused).to.equal(true));
     cy.get("@speak").should("not.have.been.called");
     cy.document().its("documentElement").should((html) => {
       expect(html.scrollWidth).to.be.at.most(html.clientWidth);

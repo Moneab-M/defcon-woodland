@@ -6,15 +6,10 @@ const pages = {
     "timeline-early", "timeline-growth", "timeline-today",
   ],
 };
-const messages = {
-  en: "This section's audio recording is not ready yet.",
-  fr: "L'enregistrement audio de cette section n'est pas encore prêt.",
-};
-
-describe("Home and About narration with the default publishing registry", () => {
+describe("Home and About production narration", () => {
   for (const [page, sections] of Object.entries(pages)) {
-    it(`shows localized unavailable feedback for all ${page} sections and serves no staged MP3s`, () => {
-      cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 500, body: {} });
+    it(`offers bilingual ${page} recordings and excludes the local audio directory`, () => {
+      cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 503 });
       cy.visit(page === "home" ? "/" : "/about", {
         onBeforeLoad(win) {
           win.localStorage.setItem("wc_selected_language", "en");
@@ -26,21 +21,26 @@ describe("Home and About narration with the default publishing registry", () => 
         cy.get(`[data-cy="language-option-${language}"]`).click();
         cy.get(`[data-cy^="section-audio-${page}-"]`).should("have.length", sections.length);
         for (const section of sections) {
-          const selector = `[data-cy="section-audio-${page}-${section}"]`;
-          cy.get(selector).should("have.attr", "aria-disabled", "true");
-          cy.get(selector).parent().find('[role="status"]').should("be.visible").and("have.text", messages[language]);
-          cy.get(selector).focus();
-          cy.press(Cypress.Keyboard.Keys.SPACE);
-          for (const directory of ["audio/sections", "local-audio/sections"]) {
-            cy.request({
-              url: `/${directory}/${page}_${section}_${language}.mp3`,
-              headers: { Accept: "audio/mpeg" },
-              failOnStatusCode: false,
-            }).then(({ status, headers }) => {
-              expect(status).to.be.oneOf([403, 404]);
-              expect(headers["content-type"] || "").not.to.match(/^audio\//);
+          const stem = `${page}_${section}_${language}.mp3`;
+          cy.get(`[data-cy="section-audio-${page}-${section}"]`).should(($button) => {
+            expect($button).not.to.have.attr("aria-disabled");
+            expect($button).to.have.attr("data-narration-state", "ready");
+          });
+          cy.request({ url: `/audio/sections/${stem}`, headers: { Range: "bytes=0-255" }, encoding: "binary" })
+            .should(({ status, headers, body }) => {
+              expect(status).to.equal(206);
+              expect(headers["content-type"]).to.match(/^audio\//);
+              expect(body).to.have.length(256);
+              expect(body).not.to.include("<!doctype");
             });
-          }
+          cy.request({
+            url: `/local-audio/sections/${stem}`,
+            headers: { Accept: "audio/mpeg" },
+            failOnStatusCode: false,
+          }).should(({ status, headers }) => {
+            expect(status).to.equal(404);
+            expect(headers["content-type"] || "").not.to.match(/^audio\//);
+          });
         }
       }
       cy.get("@nativePlay").should("not.have.been.called");

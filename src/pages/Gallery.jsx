@@ -17,15 +17,16 @@ import DetailDialog from "../Components/DetailDialog";
 import DetailTrigger from "../Components/DetailTrigger";
 import ImageAudioButton from "../Components/ImageAudioButton";
 import { useText } from "../i18n/useText";
-
 import image1 from "../assets/woodland/image1.jpg";
 import image2 from "../assets/woodland/image2.jpg";
 import image3 from "../assets/woodland/image3.jpg";
 import image4 from "../assets/woodland/image4.jpg";
 
+
+
 const SHOWCASE_IMAGES = [image1, image2, image3, image4];
 
-// Transcripts of the existing local-review image recordings (publication pending).
+// Descriptions of the four inherited woodland photographs.
 const SHOWCASE_DESCRIPTIONS = {
   "en": [
     "Slender tree trunks rise through golden autumn foliage. Fallen leaves carpet the forest floor around mossy rocks, stumps and fallen branches.",
@@ -41,12 +42,23 @@ const SHOWCASE_DESCRIPTIONS = {
   ]
 };
 const CMS_ORIGIN = (import.meta.env.VITE_GALLERY_CMS_ORIGIN || "").replace(/\/+$/, "");
-const GALLERY_IMAGES_URL = `${CMS_ORIGIN}/cms-api/v2/images/?fields=*`;
+const GALLERY_IMAGES_URL = `${CMS_ORIGIN}/cms-api/v2/images/`;
+const galleryPageSize = 20;
 
-async function loadGalleryImages() {
-  const { data } = await axios.get(GALLERY_IMAGES_URL);
-  if (!Array.isArray(data?.items)) return [];
-  return data.items.filter((image) => {
+async function loadGalleryImages(signal) {
+  const images = [];
+  let resultCount;
+  do {
+    const { data } = await axios.get(GALLERY_IMAGES_URL, {
+      signal,
+      params: { fields: "*", limit: galleryPageSize, offset: images.length },
+    });
+    if (!Array.isArray(data?.items)) throw new Error("Invalid gallery response");
+    if (!data.items.length) break;
+    images.push(...data.items);
+    resultCount = data.meta?.total_count;
+  } while (Number.isSafeInteger(resultCount) && images.length < resultCount);
+  return images.filter(image => {
     const tags = image.meta?.tags ?? image.tags;
     return Array.isArray(tags) && tags.includes("gallery") && tags.includes("allowed");
   });
@@ -94,43 +106,43 @@ function Gallery() {
 
   const [images, setImages] = useState([]);
   const [uploading, setUploading] = useState(false);
+  const [loadState, setLoadState] = useState("loading");
+  const [uploadState, setUploadState] = useState(null);
 
   useEffect(() => {
-    let mounted = true;
-    loadGalleryImages().then((items) => {
-      if (mounted) setImages(items);
+    const request = new AbortController();
+    loadGalleryImages(request.signal).then((items) => {
+      setImages(items);
+      setLoadState("ready");
     }).catch(() => {
-      // The built-in gallery remains available when the CMS is offline.
+      if (!request.signal.aborted) setLoadState("unavailable");
     });
-    return () => { mounted = false; };
+    return () => request.abort();
   }, []);
 
   // === Upload to backend ===
   const handleFileChange = async (event) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length) return;
+    if (uploading || !files.length) return;
 
     setUploading(true);
+    setUploadState(null);
 
     try {
       const formData = new FormData();
       files.forEach((file) => formData.append("file", file));
 
-      await axios.post(
-        `${CMS_ORIGIN}/api/upload-gallery-image/`,
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-        }
-      );
-
-      setImages(await loadGalleryImages());
-    } catch (error) {
-      console.error("Image upload failed:", error);
+      const { status, data } = await axios.post(`${CMS_ORIGIN}/api/upload-gallery-image/`, formData);
+      if (status !== 201 || data?.moderation !== "pending" || data.count !== files.length) {
+        throw new Error("Invalid upload response");
+      }
+      setUploadState("uploadPending");
+    } catch {
+      setUploadState("uploadFailed");
+    } finally {
+      setUploading(false);
+      event.target.value = "";
     }
-
-    setUploading(false);
-    event.target.value = "";
   };
 
   return (
@@ -168,8 +180,8 @@ function Gallery() {
       {/* Featured Woodland Photography Grid (Rooted Card Style) */}
       <section className="woodland-page py-16 px-6">
         <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SHOWCASE_IMAGES.map((src, idx) => {
-            const cap = captions[idx] || {};
+          {captions.map((cap, idx) => {
+            const src = SHOWCASE_IMAGES[idx];
             return (
               <div
                 key={idx}
@@ -220,12 +232,18 @@ function Gallery() {
               : pageText.chooseImagesBtn || "Choose Image(s)"}
             <input
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp,image/gif"
               multiple
+              disabled={uploading}
               className="sr-only"
               onChange={handleFileChange}
             />
           </label>
+          {uploadState && (
+            <p role={uploadState === "uploadFailed" ? "alert" : "status"} className="woodland-copy mt-3">
+              {t(`gallery.${uploadState}`)}
+            </p>
+          )}
         </div>
       </section>
 
@@ -235,7 +253,9 @@ function Gallery() {
           {pageText.uploadedImagesTitle || "Uploaded Images"}
         </h2>
 
-        {images.length === 0 ? (
+        {loadState === "loading" && <p role="status" className="woodland-copy text-center">{t("gallery.loadingPhotos")}</p>}
+        {loadState === "unavailable" && <p role="status" className="woodland-copy text-center">{t("gallery.photosUnavailable")}</p>}
+        {loadState === "ready" && (images.length === 0 ? (
           <p className="text-center woodland-copy woodland-ink">
             {pageText.noImagesFound || "No images found."}
           </p>
@@ -252,14 +272,14 @@ function Gallery() {
                   <UploadedImage
                     key={src}
                     src={src}
-                    alt={image.alt || fallbackAlt}
+                    alt={image.alt || image.description || image.title || fallbackAlt}
                     unavailable={pageText.imageUnavailable || pageText.noImagesFound}
                   />
                 </div>
               );
             })}
           </div>
-        )}
+        ))}
       </section>
       {selectedPhoto && (
         <DetailDialog
@@ -271,7 +291,9 @@ function Gallery() {
           image={SHOWCASE_IMAGES[selectedPhoto.index]}
           imageAlt={selectedCaption?.alt || selectedCaption?.title || ""}
           largeImage
-          paragraphs={[selectedCaption?.subtitle, selectedDescription].filter(Boolean)}
+          imageUnavailable={pageText.imageUnavailable}
+          paragraphs={[selectedDescription || selectedCaption?.subtitle]}
+          note={pageText.featuredPhotoNote}
           narration={language !== "mic" && (
             <ImageAudioButton
               imageId={`gallery-${selectedPhoto.index + 1}`}

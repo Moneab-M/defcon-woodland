@@ -5,8 +5,7 @@ import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import { useText } from "../i18n/useText";
 import NarrationButton from "./NarrationButton";
 
-// The section title comes from the caller's localized text. Tests may supply a
-// recording manifest to exercise playback before production files are approved.
+// Tests can supply a recording manifest to control availability.
 export default function SectionAudioButton({
   pageId, sectionId, sectionTitle, recordings, tone, className, readLabel,
   noticeClassName = "text-lg leading-[1.2]", testId,
@@ -16,8 +15,8 @@ export default function SectionAudioButton({
   const { activeId, playingId, unavailableId, toggle, stop } = usePrerecordedAudio();
   const id = getSectionAudioId(pageId, sectionId);
   const noticeId = useId();
-  const src = getSectionAudioSrc(pageId, sectionId, language, recordings) ??
-    (recordings === undefined ? getLocalSectionAudioSrc(pageId, sectionId, language) : null);
+  const localSrc = recordings === undefined ? getLocalSectionAudioSrc(pageId, sectionId, language) : null;
+  const src = localSrc ?? getSectionAudioSrc(pageId, sectionId, language, recordings);
   const playing = playingId === id;
   const active = activeId === id;
   const unavailable = !src || unavailableId === id;

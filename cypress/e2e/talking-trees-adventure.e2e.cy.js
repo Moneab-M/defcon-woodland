@@ -51,14 +51,16 @@ for (const [id, species] of characters) {
       expect(Number.parseFloat(getComputedStyle($body).fontSize)).to.be.at.least(18);
     });
     noHorizontalOverflow();
+    cy.get("@play").should("not.have.been.called");
     cy.get("[data-cy=tree-topic-habitat]").click().should("have.attr", "aria-pressed", "true");
+    cy.get("@play").should("have.been.calledOnce");
     cy.get("[data-cy=tree-motion]").uncheck();
     cy.get(`[data-cy=tree-character-${species}]`).should("have.attr", "data-motion", "off");
     cy.viewport(1180, 900);
     noHorizontalOverflow();
     cy.scrollTo("top");
     captureScene(`talking-trees-${id}-desktop`);
-    cy.get("@play").should("not.have.been.called");
+    cy.get("@play").should("have.been.calledOnce");
     cy.get("@speech").should("not.have.been.called");
   });
 }
@@ -76,7 +78,8 @@ it("fits the French dark-mode adventure and controls at 390 px", () => {
   captureScene("talking-trees-red-maple-mobile-dark");
 });
 
-it("keeps the French Talking Trees roster and unavailable audio usable on mobile", () => {
+it("keeps the French Talking Trees roster and recording failure usable on mobile", () => {
+  cy.intercept("GET", "/audio/trees/white-pine-1_fr.mp3", { statusCode: 404 }).as("missingStory");
   visit("/trees", "fr", "light", 320, 850);
   noHorizontalOverflow();
   cy.get("a[data-cy^=tree-link-]").should("have.length", 4);
@@ -84,11 +87,13 @@ it("keeps the French Talking Trees roster and unavailable audio usable on mobile
   cy.location("pathname").should("eq", "/trees/white-pine-1");
   cy.get("[data-cy=tree-feature-foliage]").should("have.text", "Aiguilles").click();
   cy.get("[data-cy=tree-feature-text]").should("include.text", "faisceaux de cinq");
-  cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-disabled", "true").click();
+  cy.get("[data-cy=tree-audio-button]").should("not.have.attr", "aria-disabled");
+  cy.get("[data-cy=tree-audio-button]").click();
+  cy.wait("@missingStory");
   cy.get("[data-cy=tree-audio-status]").should("include.text", "Tu peux lire son histoire");
-  cy.get("@play").should("not.have.been.called");
+  cy.get("@play").should("have.been.calledOnce");
   for (const path of [
-    "/local-audio/trees/white-pine-1_fr.mp3", "/audio/trees/white-pine-1_fr.mp3",
+    "/local-audio/trees/white-pine-1_fr.mp3",
     "/local-audio/sections/home_hero_en.mp3", "/src/assets/review/yellow-birch-bark.jpg",
   ]) {
     cy.request({ url: path, failOnStatusCode: false, encoding: "binary" }).should((response) => {

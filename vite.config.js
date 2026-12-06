@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig(({ command, mode, isPreview }) => {
   const localSectionAudio = command === 'serve' && !isPreview && mode === 'local-audio'
+  // Docker Compose serves the Django API and Wagtail from the same service.
+  const django = process.env.WOODLAND_DJANGO_ORIGIN || 'http://127.0.0.1:8001'
+  const proxy = Object.fromEntries(
+    ['/api', '/cms-api/', '/media/'].map(path => [path, { target: django, changeOrigin: true }])
+  )
 
   return {
     plugins: [react()],
@@ -18,15 +23,8 @@ export default defineConfig(({ command, mode, isPreview }) => {
           deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/local-audio/**'],
         },
       }),
-      proxy: {
-        '/api/upload-gallery-image/': { target: 'http://127.0.0.1:8001', changeOrigin: true },
-        '/cms-api/': { target: 'http://127.0.0.1:8001', changeOrigin: true },
-        '/media/': { target: 'http://127.0.0.1:8001', changeOrigin: true },
-        '/api': {
-          target: 'http://127.0.0.1:8000',   // Django dev server
-          changeOrigin: true,
-        }
-      }
-    }
+      proxy
+    },
+    preview: { proxy }
   }
 })

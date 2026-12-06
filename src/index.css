@@ -210,6 +210,8 @@ html.dark { --woodland-surface: #242424; }
 html.linespace-2 { --woodland-line-height: 2; }
 html.linespace-3 { --woodland-line-height: 3; }
 html.linespace-4 { --woodland-line-height: 4; }
+.woodland-upload-control:focus-within { outline: 3px solid #2563eb; outline-offset: 2px; }
+.dark .woodland-upload-control:focus-within { outline-color: #93c5fd; }
 .woodland-page {
   background-color: var(--woodland-background);
   color: var(--woodland-text);
@@ -377,6 +379,12 @@ html.linespace-4 { --woodland-line-height: 4; }
 .woodland-map .leaflet-tooltip { font-size: max(18px, 1rem); line-height: var(--woodland-line-height); }
 .woodland-map .leaflet-container a { color: var(--woodland-text); }
 .woodland-map .leaflet-popup-close-button { color: var(--woodland-text); }
+.woodland-map .leaflet-control-zoom a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
 .woodland-map .leaflet-tooltip { white-space: normal; max-width: 14rem; }
 .woodland-map .leaflet-control-attribution { font-size: max(12px, .75rem); }
 .woodland-header .woodland-copy { line-height: var(--woodland-line-height); }

@@ -172,14 +172,11 @@ export function Footer() {
   const footer = commonText.footer || {};
   const nav = commonText.nav || {};
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscriptionAttempted, setSubscriptionAttempted] = useState(false);
 
   const handleSubscribe = (e) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setEmail("");
-    }
+    setSubscriptionAttempted(true);
   };
 
   return (
@@ -202,11 +199,12 @@ export function Footer() {
             >
               <input
                 type="email"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={footer.emailPlaceholder || "Enter your email"}
                 aria-label={footer.emailPlaceholder || "Enter your email"}
-                className="flex-1 rounded-full woodland-field border px-4 py-2.5 woodland-copy woodland-ink placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-black/20 dark:placeholder-neutral-400 dark:focus:ring-white/40"
+                className="min-w-0 flex-1 rounded-full woodland-field border px-4 py-2.5 woodland-copy woodland-ink placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-black/20 dark:placeholder-neutral-400 dark:focus:ring-white/40"
               />
               <button
                 type="submit"
@@ -215,9 +213,9 @@ export function Footer() {
                 {footer.subscribe || "Subscribe"}
               </button>
             </form>
-            {subscribed && (
-              <p className="woodland-copy woodland-ink ">
-                {footer.subscribedMsg || "Thank you for subscribing!"}
+            {subscriptionAttempted && (
+              <p role="status" className="woodland-copy woodland-ink">
+                {t("common.footer.subscribeUnavailable")}
               </p>
             )}
           </div>
@@ -284,18 +282,13 @@ export function Footer() {
               </h3>
               <ul className="space-y-2 woodland-ink ">
                 <li>
-                  <Link to="/about" className="woodland-ink transition">
-                    {footer.privacyPolicy || "Privacy Policy"}
-                  </Link>
+                  <a href="/audio/credits.txt" className="woodland-ink transition">
+                    {t("common.footer.attribution")}
+                  </a>
                 </li>
                 <li>
-                  <Link to="/contacts" className="woodland-ink transition">
-                    {footer.termsAndService || "Terms & Service"}
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about" className="woodland-ink transition">
-                    {footer.cookiesSetting || "Accessibility"}
+                  <Link to="/trees" className="woodland-ink transition">
+                    {t("trees.page.title")}
                   </Link>
                 </li>
               </ul>
