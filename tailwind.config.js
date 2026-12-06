@@ -29,7 +29,8 @@ module.exports = {
        * 'calibri' is added as the default sans-serif font.
        */
       fontFamily: {
-        calibri: ["calibri", "sans-serif"],
+        calibri: ["Calibri", "Carlito", "Arial", "sans-serif"],
+        sans: ["Calibri", "Carlito", "Arial", "sans-serif"],
       },
 
       /**
@@ -39,30 +40,30 @@ module.exports = {
         light: {
           /**
            * @property {string} background - Softer off-white color for light mode background.
-           * @property {string} text - Pale yellow text color for better contrast in light mode.
-           * @property {string} primary - Primary blue color for accents.
-           * @property {string} highlight - Purple highlight color for emphasis.
+           * @property {string} text - Black text in light mode.
+           * @property {string} primary - Neutral control surface.
+           * @property {string} highlight - Neutral hover surface.
            * @property {string} border - Light gray border color for subtle outlines.
            */
-          background: "#d1f7d1",
-          text: "##fffcd3",
-          primary: "#3498db",
-          highlight: "#a569bd",
-          border: "#dfe6e9",
+          background: "#F4F2EA",
+          text: "#000000",
+          primary: "#E6DFCB",
+          highlight: "#D8CFB7",
+          border: "#776D58",
         },
         dark: {
           /**
            * @property {string} background - Deep gray background for dark mode.
            * @property {string} text - Pale yellow text color for readability in dark mode.
            * @property {string} primary - Light blue primary color for accents in dark mode.
-           * @property {string} highlight - Deep purple highlight color for emphasis.
+           * @property {string} highlight - Neutral hover surface.
            * @property {string} border - Dark gray border color for subtle outlines.
            */
-          background: "#1c1f26",
-          text: "#fffcd3",
-          primary: "#8ab4f8",
-          highlight: "#7d3c98",
-          border: "#2d323d",
+          background: "#171717",
+          text: "#FFF4B0",
+          primary: "#38332A",
+          highlight: "#494235",
+          border: "#B5AA8B",
         },
       },
     },

@@ -26,11 +26,25 @@ import heroBg from "../assets/Light BG Image.jpg";
 import deerPhoto from "../assets/deer.jpg";
 import woodlandPhoto from "../assets/woodland/image1.jpg";
 import lakePhoto from "../assets/lake.jpg";
+import missionPhoto from "../assets/woodland/image4.jpg";
 
 const panelReviewImages = {
   about: import.meta.env.DEV ? woodlandPhoto : undefined,
-  mission: reviewPhotos.mission,
+  mission: missionPhoto,
   vision: import.meta.env.DEV ? lakePhoto : undefined,
+};
+
+// The Mission uses the same existing woodland photograph and description as Gallery 4.
+// The location and publication rights still require client confirmation.
+const missionDescriptions = {
+  en: {
+    alt: "Evergreen branches and fallen wood among woodland tree trunks.",
+    caption: "Evergreen branches fill the foreground between several tree trunks. Broken branches and dead wood form a tangled layer below, with glimpses of light through the trees.",
+  },
+  fr: {
+    alt: "Branches de conifères et bois mort entre les troncs d’arbres.",
+    caption: "Des branches de conifères occupent le premier plan entre plusieurs troncs. Des branches cassées et du bois mort forment un enchevêtrement au sol, avec des percées de lumière entre les arbres.",
+  },
 };
 
 const spotlightImages = {
@@ -43,10 +57,7 @@ const spotlightImages = {
 const ambientVolume = 0.15;
 
 const pillBtn =
-  "relative overflow-hidden inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium border transition-colors " +
-  "bg-white text-neutral-900 border-black/15 hover:bg-neutral-100 " +
-  "dark:bg-[#171a18] dark:text-white dark:border-white/20 dark:hover:bg-white/10 " +
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500";
+  "relative overflow-hidden inline-flex items-center gap-2 rounded-full px-4 py-1.5 woodland-action transition-colors";
 export default function About({ sectionRecordings }) {
   const { language, pageText } = usePageText("about");
   const t = useText();
@@ -60,7 +71,7 @@ export default function About({ sectionRecordings }) {
   const hasStoryNarration = language === "en" || language === "fr";
   const imageAction = (language === "mic" && pageText.imageAudio?.replace(/^🔊 /u, "")) || t("common.imageAudio.play");
 
-  const [textSize, setTextSize] = useState("text-base sm:text-lg");
+  const [textSize, setTextSize] = useState("woodland-copy");
   const [dyslexic, setDyslexic] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
   const [relaxedLines, setRelaxedLines] = useState(false);
@@ -73,8 +84,8 @@ export default function About({ sectionRecordings }) {
   const [ambientUnavailable, setAmbientUnavailable] = useState(false);
   const ambientRef = useRef(null);
 
-  const increaseText = () => setTextSize("text-lg sm:text-xl");
-  const decreaseText = () => setTextSize("text-sm sm:text-base");
+  const increaseText = () => setTextSize("woodland-about-large");
+  const decreaseText = () => setTextSize("woodland-about-small");
 
   const smoothScroll = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior });
@@ -84,7 +95,9 @@ export default function About({ sectionRecordings }) {
     window.scrollTo({ top: 0, behavior: scrollBehavior });
 
     const leaf = document.createElement("div");
-    leaf.innerHTML = "🍃";
+    leaf.textContent = "↑";
+    leaf.setAttribute("aria-hidden", "true");
+    leaf.style.color = "var(--woodland-text)";
     leaf.style.position = "fixed";
     leaf.style.bottom = "50px";
     leaf.style.left = "50%";
@@ -240,16 +253,14 @@ export default function About({ sectionRecordings }) {
     <div
       data-cy="about-page"
       className={
-        (dyslexic ? "font-[OpenDyslexic] " : "font-[Calibri] ") +
-        "min-h-screen " +
-        (highContrast
-          ? "bg-white text-black dark:bg-black dark:text-yellow-50 "
-          : "bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100 ")
+        "woodland-page woodland-content min-h-screen " +
+        (dyslexic ? "woodland-about-dyslexic " : "") +
+        (highContrast ? "woodland-about-high-contrast " : "")
       }
     >
       {/* Reading Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-[3px] bg-emerald-700 dark:bg-emerald-400 z-50 transition-all"
+        className="fixed top-0 left-0 h-[3px] woodland-accent-fill  z-50 transition-all"
         style={{ width: progress + "%" }}
       />
 
@@ -258,33 +269,20 @@ export default function About({ sectionRecordings }) {
         className="relative w-full bg-cover bg-center -mt-20 pt-28 pb-16 px-6 text-center"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none hidden dark:block"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.75) 55%, rgba(10,12,11,1) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none dark:hidden"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.75) 55%, rgba(238,241,238,1) 100%)",
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none woodland-photo-overlay" />
         <div className="relative z-10 mx-auto max-w-4xl">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-700 mb-2">
+          <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink mb-2">
             ABOUT US • OUR MISSION
           </p>
-          <h1 className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950">
+          <h1 className="text-3xl sm:text-5xl font-normal tracking-tight woodland-ink">
             {pageText.pageTitle ||
               "About St. Margaret’s Bay Woodland Conservation"}
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-neutral-800 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 woodland-copy woodland-ink max-w-2xl mx-auto woodland-line">
             {pageText.heroLead}
           </p>
           {hasStoryNarration && (
-            <div className="mt-3 text-neutral-900">
+            <div className="mt-3 woodland-ink">
               <SectionAudioButton pageId="about" sectionId="intro" sectionTitle={pageText.pageTitle} recordings={sectionRecordings} tone="light" />
             </div>
           )}
@@ -292,7 +290,7 @@ export default function About({ sectionRecordings }) {
       </section>
 
       {/* Dark Editorial Toolbar + Sections (matching Rooted dark section) */}
-      <section className="bg-[#eef1ee] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-12 px-4 sm:px-6 lg:px-8">
+      <section className="woodland-page py-12 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
           {/* NAVIGATION + ACCESSIBILITY TOGGLES */}
           <div className="flex justify-center gap-2.5 mb-10 flex-wrap">
@@ -376,7 +374,7 @@ export default function About({ sectionRecordings }) {
                 ? pageText.stopForestSound || "Stop Forest Sound"
                 : pageText.playForestSound || "Play Forest Sound"}
             </button>
-            {ambientUnavailable && <p role="status" className="text-sm">{pageText.forestSoundUnavailable || "The forest sound recording is unavailable."}</p>}
+            {ambientUnavailable && <p role="status" className="woodland-copy">{pageText.forestSoundUnavailable || "The forest sound recording is unavailable."}</p>}
           </div>
 
           {/* MAIN CONTENT CARDS (Rooted Dark Card Grid) */}
@@ -384,15 +382,18 @@ export default function About({ sectionRecordings }) {
             {sections.map((sec, index) => {
               const reviewImage = hasStoryNarration && panelReviewImages[sec.id];
               const image = reviewImage || (hasStoryNarration && sec.id === "mission" ? undefined : `/${sec.imgSrc}`);
+              const reviewDescription = sec.id === "mission" && hasStoryNarration
+                ? missionDescriptions[language]
+                : sec.reviewImage;
               return (
                 <article
                   key={sec.id || index}
                   id={sec.id}
                   className={
                     "grid grid-cols-1 md:grid-cols-[240px,1fr] gap-6 p-6 sm:p-8 rounded-xl " +
-                    "bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 transition-all " +
+                    "woodland-surface border border-black/10 dark:border-white/10 transition-all " +
                     (visibleSection === sec.id || playingId === getSectionAudioId("about", sec.id)
-                      ? "border-emerald-700/50 dark:border-emerald-400/50 shadow-lg"
+                      ? "woodland-active-border  shadow-lg"
                       : "hover:border-black/25 dark:hover:border-white/25")
                   }
                 >
@@ -402,16 +403,16 @@ export default function About({ sectionRecordings }) {
                       <>
                         <img
                           src={image}
-                          alt={reviewImage ? sec.reviewImage.alt : sec.imgAlt}
+                          alt={reviewImage ? reviewDescription.alt : sec.imgAlt}
                           loading="lazy"
                           className="w-full md:w-[240px] h-[165px] object-cover rounded-lg border border-black/10 dark:border-white/10"
                         />
-                        <p className="text-xs italic text-neutral-600 dark:text-neutral-400">
-                          {reviewImage ? sec.reviewImage.caption : sec.caption}
+                        <p className="woodland-copy italic woodland-ink ">
+                          {reviewImage ? reviewDescription.caption : sec.caption}
                         </p>
                       </>
                     ) : (
-                      <p className="text-sm">{t("common.detail.imageUnavailable")}</p>
+                      <p className="woodland-copy">{t("common.detail.imageUnavailable")}</p>
                     )}
                     {language === "mic" ? (
                       <NarrationButton
@@ -423,7 +424,14 @@ export default function About({ sectionRecordings }) {
                         onClick={handleButtonClick(() => toggleMikmaqSpeech(`about-image:${sec.id}`, sec.ttsFallback, { restart: true }))}
                       />
                     ) : (
-                      <ImageAudioButton imageId={sec.id} imageTitle={sec.title} localReview={Boolean(reviewImage)} />
+                      <ImageAudioButton
+                        imageId={sec.id}
+                        imageTitle={sec.title}
+                        localReview={Boolean(reviewImage) && sec.id !== "mission"}
+                        src={sec.id === "mission" && hasStoryNarration &&
+                          typeof __WOODLAND_LOCAL_SECTION_AUDIO__ !== "undefined" && __WOODLAND_LOCAL_SECTION_AUDIO__
+                          ? `/local-audio/images/gallery-4_${language}.mp3` : undefined}
+                      />
                     )}
                   </div>
 
@@ -431,7 +439,7 @@ export default function About({ sectionRecordings }) {
                   <div className="flex flex-col justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-3 mb-3">
-                        <h2 className="text-xl sm:text-2xl font-normal text-neutral-950 dark:text-white">
+                        <h2 className="text-xl sm:text-2xl font-normal woodland-ink ">
                           {sec.title}
                         </h2>
                         <span className="h-[1px] flex-1 bg-black/15 dark:bg-white/15" />
@@ -441,8 +449,8 @@ export default function About({ sectionRecordings }) {
                         data-cy="about-section-text"
                         className={
                           textSize +
-                          " text-neutral-700 dark:text-neutral-300 " +
-                          (relaxedLines ? "leading-relaxed" : "leading-normal")
+                          " woodland-ink  " +
+                          (relaxedLines ? "woodland-about-relaxed" : "woodland-line")
                         }
                       >
                         {sec.text}
@@ -487,11 +495,11 @@ export default function About({ sectionRecordings }) {
       {/* LIGHT SECTIONS: IMPACT STATS, SPECIES SPOTLIGHT, TIMELINE, FAQ */}
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-14 space-y-14">
         {/* IMPACT STATS */}
-        <section className="rounded-3xl bg-gradient-to-b from-neutral-200/80 via-neutral-200/40 to-white dark:from-[#171a18] dark:to-[#121513] p-8 text-center border border-black/5 dark:border-white/10">
+        <section className="rounded-3xl woodland-surface p-8 text-center border border-black/5 dark:border-white/10">
           <h3 className="text-2xl font-normal mb-6">
             {pageText.impactTitle || "Impact Stats"}
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/10 text-base sm:text-lg font-medium">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/10 woodland-copy sm:text-lg font-normal">
             <p className="pt-3 sm:pt-0">
               {pageText.impactTrees || "Trees Planted: 4,200+"}
             </p>
@@ -514,7 +522,7 @@ export default function About({ sectionRecordings }) {
               <div
                 key={hasStoryNarration ? sp.sectionId : i}
                 data-cy={hasStoryNarration ? `about-story-${sp.sectionId}` : undefined}
-                className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 rounded-xl p-5 text-sm shadow-sm hover:shadow-md transition"
+                className="woodland-surface border border-black/10 dark:border-white/10 rounded-xl p-5 woodland-copy shadow-sm hover:shadow-md transition"
               >
                 {hasStoryNarration && spotlightImages[sp.sectionId] && (
                   <DetailTrigger
@@ -526,11 +534,11 @@ export default function About({ sectionRecordings }) {
                     <img src={spotlightImages[sp.sectionId]} alt={pageText.spotlightImageAlts[sp.sectionId]} loading="lazy" className="h-36 w-full rounded-lg object-cover" />
                   </DetailTrigger>
                 )}
-                <div className="text-base font-semibold">{sp.name}</div>
-                <div className="text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mt-0.5 mb-2">
+                <div className="woodland-copy font-normal">{sp.name}</div>
+                <div className="woodland-copy uppercase tracking-wider woodland-ink  mt-0.5 mb-2">
                   {sp.type}
                 </div>
-                <div className="text-neutral-600 dark:text-neutral-300">
+                <div className="woodland-ink ">
                   {sp.note}
                 </div>
                 {hasStoryNarration && (
@@ -542,7 +550,7 @@ export default function About({ sectionRecordings }) {
                         label={`${pageText.learnMore}: ${sp.name}`}
                         data-cy={`detail-open-${sp.sectionId}`}
                         onClick={(event) => setSpotlight({ id: sp.sectionId, opener: event.currentTarget })}
-                        className="rounded-full border border-black/15 px-4 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
+                        className="rounded-full woodland-action px-4"
                       >
                         {pageText.learnMore}
                       </DetailTrigger>
@@ -559,15 +567,15 @@ export default function About({ sectionRecordings }) {
           <h3 className="text-2xl font-normal mb-5 text-center">
             {pageText.timelineTitle || "Woodland Timeline"}
           </h3>
-          <div className="space-y-4 text-sm">
+          <div className="space-y-4 woodland-copy">
             {timeline.map((item, i) => (
               <div
                 key={hasStoryNarration ? item.sectionId : i}
                 data-cy={hasStoryNarration ? `about-story-${item.sectionId}` : undefined}
-                className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 border-l-4 border-l-emerald-700 dark:border-l-emerald-400 rounded-r-xl p-4"
+                className="woodland-surface border border-black/10 dark:border-white/10 border-l-4 woodland-accent-border  rounded-r-xl p-4"
               >
-                <div className="font-semibold text-base">{item.year}</div>
-                <div className="text-neutral-600 dark:text-neutral-300 mt-1">
+                <div className="font-normal woodland-copy">{item.year}</div>
+                <div className="woodland-ink  mt-1">
                   {item.text}
                 </div>
                 {hasStoryNarration && (
@@ -596,21 +604,21 @@ export default function About({ sectionRecordings }) {
               return (
                 <div
                   key={faq.id || index}
-                  className="border border-black/10 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-[#151816]"
+                  className="border border-black/10 dark:border-white/10 rounded-xl overflow-hidden woodland-surface"
                 >
                   <button
                     type="button"
                     aria-expanded={open}
                     aria-controls={`about-faq-answer-${index}`}
-                    className="w-full text-left px-5 py-3.5 flex justify-between items-center hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition focus-visible:-outline-offset-4"
+                    className="w-full text-left px-5 py-3.5 flex justify-between items-center woodland-action transition focus-visible:-outline-offset-4"
                     onClick={handleButtonClick(() => toggleFaq(index))}
                   >
-                    <span className="font-medium text-sm sm:text-base">
+                    <span className="font-normal woodland-copy">
                       {faq.question}
                     </span>
                     <span className="text-lg" aria-hidden="true">{open ? "−" : "+"}</span>
                   </button>
-                  <div id={`about-faq-answer-${index}`} hidden={!open} className="px-5 py-3.5 text-sm text-neutral-600 dark:text-neutral-300 border-t border-black/5 dark:border-white/5">
+                  <div id={`about-faq-answer-${index}`} hidden={!open} className="px-5 py-3.5 woodland-copy woodland-ink  border-t border-black/5 dark:border-white/5">
                     <p>{faq.answer}</p>
                     {open && hasStoryNarration && (
                       <SectionAudioButton pageId="about" sectionId={faq.id} sectionTitle={faq.question} recordings={sectionRecordings} className="mt-3" />
@@ -626,21 +634,21 @@ export default function About({ sectionRecordings }) {
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a
             href="/ecosystem"
-            className="px-7 py-2.5 rounded-full text-sm font-medium bg-black dark:bg-white text-white dark:text-black shadow hover:opacity-90 transition"
+            className="px-7 py-2.5 rounded-full woodland-action inline-flex items-center shadow transition"
           >
             {pageText.learnMore || "Learn More"}
           </a>
           <button
             type="button"
             onClick={handleButtonClick(scrollTop)}
-            className="px-6 py-2.5 rounded-full text-sm font-medium bg-white dark:bg-[#171a18] text-neutral-900 dark:text-white border border-black/15 dark:border-white/20 hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+            className="px-6 py-2.5 rounded-full woodland-action transition"
           >
             {pageText.backToTop || "↑ Back to Top"}
           </button>
         </div>
 
         {/* ACCESSIBILITY STRIP */}
-        <div className="text-center text-xs text-neutral-500 dark:text-neutral-400">
+        <div className="text-center woodland-copy woodland-ink ">
           {pageText.accessibilityStrip}
         </div>
       </div>

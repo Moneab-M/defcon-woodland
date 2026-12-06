@@ -48,11 +48,11 @@ const NaturalBurial = ({ sectionRecordings }) => {
 
   return (
     <div
-      className="natural-burial min-h-screen bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100"
+      className="natural-burial woodland-content min-h-screen woodland-page"
       data-cy="natural-burial-page"
     >
       {/* Misty Hero Header */}
-      <section className="relative w-full h-[380px] sm:h-[440px] overflow-hidden -mt-20 pt-24 flex items-center justify-center">
+      <section className="relative w-full min-h-[380px] sm:min-h-[440px] overflow-hidden -mt-20 pt-24 pb-12 flex items-center justify-center">
         <img
           src={burialImage}
           alt={
@@ -61,46 +61,33 @@ const NaturalBurial = ({ sectionRecordings }) => {
           }
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div
-          className="absolute inset-0 pointer-events-none hidden dark:block"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.72) 55%, rgba(10,12,11,1) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none dark:hidden"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.72) 55%, rgba(238,241,238,1) 100%)",
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none woodland-photo-overlay" />
         <div className="relative z-10 text-center px-6 max-w-4xl">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-700 mb-2">
+          <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink mb-2">
             {pageText.badge || "SUSTAINABLE REMEMBRANCE"}
           </p>
-          <h1 className="text-4xl sm:text-6xl font-normal tracking-tight text-neutral-950">
+          <h1 className="text-4xl sm:text-6xl font-normal tracking-tight woodland-ink">
             {pageText.pageTitle || "Natural Burial"}
           </h1>
         </div>
       </section>
 
       {/* Dark Rooted Section: Description + 3 Info Cards */}
-      <div className="bg-[#eef1ee] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-16 sm:py-20 px-6">
+      <div className="woodland-page py-16 sm:py-20 px-6">
         <div className="mx-auto max-w-6xl space-y-12">
           {/* Description Box */}
-          <section className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10">
+          <section className="p-8 sm:p-10 rounded-2xl woodland-surface border border-black/10 dark:border-white/10">
             <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 [&>div]:contents [&>div>p]:col-span-2">
-              <h2 className="text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-normal woodland-ink ">
                 {descriptionHeading}
               </h2>
               {narration("description", pageText.descriptionBody, descriptionHeading)}
             </div>
-            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-4xl">
+            <p className="woodland-copy woodland-ink  woodland-line max-w-4xl">
               {pageText.descriptionBody}
             </p>
             {hasRecordings && (
-              <p className="mt-3 max-w-4xl text-sm text-neutral-700 dark:text-neutral-300">
+              <p className="mt-3 max-w-4xl woodland-copy woodland-ink ">
                 {pageText.scopeNote}
               </p>
             )}
@@ -111,7 +98,7 @@ const NaturalBurial = ({ sectionRecordings }) => {
             {Object.entries(cards).map(([id, card], idx) => (
               <div
                 key={id}
-                className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between p-6 hover:border-black/25 dark:hover:border-white/25 transition"
+                className="woodland-surface border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between p-6 hover:border-black/25 dark:hover:border-white/25 transition"
               >
                 <div>
                   <div className="relative mb-5 rounded-xl bg-black/5 dark:bg-black/40">
@@ -124,15 +111,15 @@ const NaturalBurial = ({ sectionRecordings }) => {
                     >
                       <img src={burialImages[id]} alt={card.imageAlt || card.title} className="card-image h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
                     </DetailTrigger>
-                    <div className="pointer-events-none absolute inset-x-3 top-3 text-right [&_button]:pointer-events-auto [&_[role=status]:not(.sr-only)]:rounded [&_[role=status]:not(.sr-only)]:bg-black/80 [&_[role=status]:not(.sr-only)]:p-1 [&_[role=status]:not(.sr-only)]:text-white">
+                    <div className="pointer-events-none absolute inset-x-3 top-3 text-right [&_button]:pointer-events-auto [&_[role=status]:not(.sr-only)]:rounded [&_[role=status]:not(.sr-only)]:p-1 woodland-photo-status">
                       {narration(id, card.tts, card.title, "darkImage")}
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-normal text-neutral-950 dark:text-white mb-2">
+                  <h3 className="text-xl font-normal woodland-ink  mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
+                  <p className="woodland-copy woodland-ink  woodland-line mb-6">
                     {card.short}
                   </p>
                 </div>
@@ -160,7 +147,7 @@ const NaturalBurial = ({ sectionRecordings }) => {
                     title={card.title}
                     label={`${pageText.learnMoreBtn}: ${card.title}`}
                     onClick={(event) => openDetail(event, id)}
-                    className="rounded-full bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-5 py-2 text-xs font-medium transition"
+                    className="rounded-full woodland-action px-5 py-2 transition"
                   >
                     {pageText.learnMoreBtn || "Learn more"}
                   </DetailTrigger>

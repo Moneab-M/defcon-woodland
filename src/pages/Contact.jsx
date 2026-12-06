@@ -9,6 +9,7 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { FiUser, FiMail, FiKey, FiFolder, FiEdit3 } from "react-icons/fi";
 import { usePageText } from "../context/LanguageContext";
 import SectionAudioButton from "../Components/SectionAudioButton";
 import heroBg from "../assets/Light BG Image.jpg";
@@ -251,7 +252,7 @@ const InquiryForm = () => {
 
   return (
     <div
-      className="min-h-screen bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100"
+      className="min-h-screen woodland-page"
       data-cy="contact-page"
     >
       {/* Misty Hero Header */}
@@ -259,25 +260,19 @@ const InquiryForm = () => {
         className="relative w-full bg-cover bg-center -mt-20 pt-28 pb-14 px-6 text-center"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.75) 55%, rgba(244,246,244,1) 100%)",
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none woodland-photo-overlay" aria-hidden="true" />
         <div className="relative z-10 mx-auto max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-700 mb-2">
+          <p className="text-[length:max(18px,1rem)] uppercase tracking-[0.22em] mb-2 woodland-line">
             {pageText.badge || "GET IN TOUCH"}
           </p>
-          <h1 className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950">
+          <h1 className="text-3xl sm:text-5xl font-normal tracking-tight woodland-line">
             {pageText.pageTitle || "Contact & Inquiry Form"}
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-neutral-700 max-w-xl mx-auto">
+          <p className="mt-3 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] max-w-xl mx-auto woodland-line">
             {pageText.subtitle}
           </p>
           {language !== "mic" && (
-            <div className="mt-3 text-neutral-900">
+            <div className="mt-3">
               <SectionAudioButton pageId="contact" sectionId="intro" sectionTitle={pageText.pageTitle} tone="light" />
             </div>
           )}
@@ -287,7 +282,7 @@ const InquiryForm = () => {
       <div className="max-w-3xl mx-auto px-5 pb-16">
         {/* Success Banner */}
         {submitted && (
-          <div className="mb-6 p-4 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-sm">
+          <div className="mb-6 p-4 rounded-xl woodland-surface border woodland-status text-[length:max(18px,1rem)] woodland-line">
             {pageText.successBanner ||
               "Your form has been submitted successfully!"}
           </div>
@@ -295,12 +290,12 @@ const InquiryForm = () => {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-8 bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 shadow-xl rounded-3xl p-6 sm:p-10 transition-opacity duration-500"
+          className="space-y-8 border border-black/10 dark:border-white/10 shadow-xl rounded-3xl p-6 sm:p-10 transition-opacity duration-500 woodland-surface"
         >
           {/* GLOBAL ERROR MESSAGE */}
           {formError && (
-            <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800">
-              <p className="text-red-600 dark:text-red-300 text-sm">
+            <div className="mb-4 p-3 rounded-xl woodland-surface border-2 woodland-status">
+              <p className="text-[length:max(18px,1rem)] woodland-line">
                 {formError}
               </p>
             </div>
@@ -308,74 +303,74 @@ const InquiryForm = () => {
 
           {/* Section A: Personal Information */}
           <div>
-            <h2 className="text-xl font-medium mb-4 pb-2 border-b border-black/10 dark:border-white/10">
+            <h2 className="text-xl font-normal mb-4 pb-2 border-b border-black/10 dark:border-white/10 woodland-line">
               {pageText.personalInfoHeading || "Personal Information"}
             </h2>
 
             {/* Full Name */}
             <div className="mb-5">
-              <label className="block text-sm font-medium mb-1.5">
+              <label className="block text-[length:max(18px,1rem)] font-normal mb-1.5 woodland-line">
                 {pageText.fullNameLabel || "Full Name"}{" "}
-                <span className="italic text-neutral-400 ml-1">
+                <span className="italic ml-1">
                   {pageText.requiredTag || "(Required)"}
                 </span>
               </label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                  👤
+                  <FiUser aria-hidden="true" focusable="false" />
                 </span>
                 <input
                   type="text"
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  className={`w-full p-2.5 pl-10 rounded-xl border bg-transparent ${
+                  className={`w-full p-2.5 pl-10 rounded-xl border woodland-field ${
                     errors.fullName
-                      ? "border-red-500"
+                      ? "woodland-field-error"
                       : formData.fullName
-                      ? "border-emerald-600"
+                      ? "woodland-field-filled"
                       : "border-black/15 dark:border-white/20"
                   } focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/30`}
                 />
               </div>
               {errors.fullName && (
-                <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>
+                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{errors.fullName}</p>
               )}
             </div>
 
             {/* Email */}
             <div className="mb-4">
-              <label className="block text-sm font-medium mb-1.5">
+              <label className="block text-[length:max(18px,1rem)] font-normal mb-1.5 woodland-line">
                 {pageText.emailLabel || "Email Address"}{" "}
-                <span className="italic text-neutral-400 ml-1">
+                <span className="italic ml-1">
                   {pageText.requiredTag || "(Required)"}
                 </span>
               </label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                  ✉️
+                  <FiMail aria-hidden="true" focusable="false" />
                 </span>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`w-full p-2.5 pl-10 rounded-xl border bg-transparent ${
+                  className={`w-full p-2.5 pl-10 rounded-xl border woodland-field ${
                     errors.email
-                      ? "border-red-500"
+                      ? "woodland-field-error"
                       : formData.email
-                      ? "border-emerald-600"
+                      ? "woodland-field-filled"
                       : "border-black/15 dark:border-white/20"
                   } focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/30`}
                 />
               </div>
               {errors.email && (
-                <p className="text-red-500 text-xs mt-1">{errors.email}</p>
+                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{errors.email}</p>
               )}
 
               {/* Email domain suggestions */}
               {emailSuggestions.length > 0 && (
-                <div className="mt-2 text-xs text-neutral-700 dark:text-neutral-200">
+                <div className="mt-2 text-[length:max(18px,1rem)] woodland-line">
                   <span className="mr-2">
                     {pageText.suggestionsLabel || "Suggestions:"}
                   </span>
@@ -384,7 +379,7 @@ const InquiryForm = () => {
                       key={domain}
                       type="button"
                       onClick={() => applyEmailSuggestion(local, domain)}
-                      className="inline-flex items-center px-2.5 py-0.5 mr-2 mt-1 rounded-full border border-neutral-300 dark:border-neutral-600 text-xs hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                      className="inline-flex items-center px-2.5 py-0.5 mr-2 mt-1 rounded-full border text-[length:max(18px,1rem)] woodland-action woodland-line"
                     >
                       {local}@{domain}
                     </button>
@@ -396,7 +391,7 @@ const InquiryForm = () => {
                 type="button"
                 onClick={handleSendOtp}
                 disabled={sendingOtp}
-                className="mt-3 px-4 py-1.5 text-xs font-medium bg-neutral-900 dark:bg-white text-white dark:text-black rounded-full hover:opacity-90 disabled:opacity-60 transition"
+                className="mt-3 px-4 py-1.5 text-[length:max(18px,1rem)] font-normal rounded-full transition woodland-action woodland-line"
               >
                 {sendingOtp
                   ? pageText.sendingOtpBtn || "Sending..."
@@ -406,31 +401,31 @@ const InquiryForm = () => {
 
             {/* OTP Entry */}
             {otpSent && (
-              <div className="mb-4 mt-3 p-4 rounded-2xl border border-black/10 dark:border-white/10 bg-[#f4f6f4] dark:bg-black/30">
-                <label className="block text-sm font-medium mb-1">
+              <div className="mb-4 mt-3 p-4 rounded-2xl border border-black/10 dark:border-white/10 woodland-surface">
+                <label className="block text-[length:max(18px,1rem)] font-normal mb-1 woodland-line">
                   {pageText.enterOtpLabel || "Enter OTP"}
                 </label>
                 <div className="relative">
                   <span className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                    🔑
+                    <FiKey aria-hidden="true" focusable="false" />
                   </span>
                   <input
                     type="text"
                     name="otp"
                     value={formData.otp}
                     onChange={handleChange}
-                    className="w-full p-2.5 pl-10 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-900"
+                    className="w-full p-2.5 pl-10 rounded-xl border woodland-field"
                   />
                 </div>
                 {errors.otp && (
-                  <p className="text-red-500 text-xs mt-1">{errors.otp}</p>
+                  <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">{errors.otp}</p>
                 )}
 
                 <button
                   type="button"
                   onClick={verifyOtp}
                   disabled={verifyingOtp}
-                  className="mt-2.5 px-4 py-1.5 text-xs font-medium bg-emerald-800 text-white rounded-full hover:bg-emerald-700 disabled:opacity-60"
+                  className="mt-2.5 px-4 py-1.5 text-[length:max(18px,1rem)] font-normal rounded-full woodland-action woodland-line"
                 >
                   {verifyingOtp
                     ? pageText.verifyingOtpBtn || "Verifying..."
@@ -438,7 +433,7 @@ const InquiryForm = () => {
                 </button>
 
                 {formData.otpVerified && (
-                  <p className="text-emerald-700 dark:text-emerald-400 text-xs mt-1.5">
+                  <p className="text-[length:max(18px,1rem)] mt-1.5 woodland-line">
                     {pageText.otpVerifiedMsg || "✔ Email verified successfully."}
                   </p>
                 )}
@@ -448,31 +443,31 @@ const InquiryForm = () => {
 
           {/* Section B: Inquiry Details */}
           <div>
-            <h2 className="text-xl font-medium mb-4 pb-2 border-b border-black/10 dark:border-white/10">
+            <h2 className="text-xl font-normal mb-4 pb-2 border-b border-black/10 dark:border-white/10 woodland-line">
               {pageText.inquiryDetailsHeading || "Inquiry Details"}
             </h2>
 
             {/* Inquiry Type */}
             <div className="mb-5">
-              <label className="block text-sm font-medium mb-1.5">
+              <label className="block text-[length:max(18px,1rem)] font-normal mb-1.5 woodland-line">
                 {pageText.inquiryTypeLabel || "Inquiry Type"}{" "}
-                <span className="italic text-neutral-400 ml-1">
+                <span className="italic ml-1">
                   {pageText.requiredTag || "(Required)"}
                 </span>
               </label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                  📂
+                  <FiFolder aria-hidden="true" focusable="false" />
                 </span>
                 <select
                   name="inquiryType"
                   value={formData.inquiryType}
                   onChange={handleChange}
-                  className={`w-full p-2.5 pl-10 rounded-xl border bg-white dark:bg-neutral-900 ${
+                  className={`w-full p-2.5 pl-10 rounded-xl border woodland-field ${
                     errors.inquiryType
-                      ? "border-red-500"
+                      ? "woodland-field-error"
                       : formData.inquiryType
-                      ? "border-emerald-600"
+                      ? "woodland-field-filled"
                       : "border-black/15 dark:border-white/20"
                   } focus:outline-none focus:ring-2 focus:ring-black/20`}
                 >
@@ -480,24 +475,24 @@ const InquiryForm = () => {
                     {pageText.selectOption || "Select an option"}
                   </option>
                   <option value="General Inquiry">
-                    {pageText.optionGeneral || "📌 General Inquiry"}
+                    {pageText.optionGeneral || "General Inquiry"}
                   </option>
                   <option value="Site Visit Request">
-                    {pageText.optionVisit || "🌲 Site Visit Request"}
+                    {pageText.optionVisit || "Site Visit Request"}
                   </option>
                   <option value="Burial Service Query">
-                    {pageText.optionBurial || "⚰ Burial Service Query"}
+                    {pageText.optionBurial || "Burial Service Query"}
                   </option>
                 </select>
               </div>
               {errors.inquiryType && (
-                <p className="text-red-500 text-xs mt-1">
+                <p className="text-[length:max(18px,1rem)] mt-1 woodland-line">
                   {errors.inquiryType}
                 </p>
               )}
 
               {inquiryHint && (
-                <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-1.5">
+                <p className="text-[length:max(18px,1rem)] mt-1.5 woodland-line">
                   {inquiryHint}
                 </p>
               )}
@@ -505,15 +500,15 @@ const InquiryForm = () => {
 
             {/* Message */}
             <div>
-              <label className="block text-sm font-medium mb-1.5">
+              <label className="block text-[length:max(18px,1rem)] font-normal mb-1.5 woodland-line">
                 {pageText.messageLabel || "Message (500 characters max)"}{" "}
-                <span className="italic text-neutral-400 ml-1">
+                <span className="italic ml-1">
                   {pageText.optionalTag || "(Optional)"}
                 </span>
               </label>
               <div className="relative">
                 <span className="absolute left-3.5 top-3 pointer-events-none">
-                  📝
+                  <FiEdit3 aria-hidden="true" focusable="false" />
                 </span>
                 <textarea
                   name="message"
@@ -522,27 +517,27 @@ const InquiryForm = () => {
                   maxLength="500"
                   rows="5"
                   style={{ resize: "vertical", minHeight: "110px" }}
-                  className={`w-full p-2.5 pl-10 rounded-xl border bg-transparent ${
+                  className={`w-full p-2.5 pl-10 rounded-xl border woodland-field ${
                     errors.message
-                      ? "border-red-500"
+                      ? "woodland-field-error"
                       : formData.message
-                      ? "border-emerald-600"
+                      ? "woodland-field-filled"
                       : "border-black/15 dark:border-white/20"
                   } focus:outline-none focus:ring-2 focus:ring-black/20`}
                 ></textarea>
               </div>
 
-              <div className="flex justify-between text-xs mt-1">
+              <div className="flex justify-between text-[length:max(18px,1rem)] mt-1 woodland-line">
                 <span>
                   {errors.message && (
-                    <span className="text-red-500">{errors.message}</span>
+                    <span className="woodland-warning">{errors.message}</span>
                   )}
                 </span>
                 <span
                   className={
                     formData.message.length > 450
-                      ? "text-red-500"
-                      : "text-neutral-500"
+                      ? "woodland-warning"
+                      : "woodland-warning"
                   }
                 >
                   {formData.message.length}/500
@@ -550,11 +545,11 @@ const InquiryForm = () => {
               </div>
 
               {/* Live Preview of Message */}
-              <div className="mt-4 border border-black/10 dark:border-white/10 rounded-2xl p-4 bg-[#f4f6f4] dark:bg-black/30 text-sm">
-                <p className="font-medium text-xs uppercase tracking-wider text-neutral-500 mb-1">
+              <div className="mt-4 border border-black/10 dark:border-white/10 rounded-2xl p-4 text-[length:max(18px,1rem)] woodland-surface woodland-line">
+                <p className="font-normal text-[length:max(18px,1rem)] uppercase tracking-wider mb-1 woodland-line">
                   {pageText.previewTitle || "Preview of your message:"}
                 </p>
-                <div className="whitespace-pre-wrap text-neutral-800 dark:text-neutral-100 min-h-[36px] text-xs sm:text-sm">
+                <div className="whitespace-pre-wrap min-h-[36px] text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] woodland-line">
                   {formData.message.trim()
                     ? formData.message
                     : pageText.previewPlaceholder ||
@@ -570,7 +565,7 @@ const InquiryForm = () => {
               type="submit"
               disabled={submitting}
               style={{ transform: `translateX(${shakeOffset}px)` }}
-              className="w-full sm:flex-1 py-3 px-6 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm font-medium shadow hover:opacity-90 disabled:opacity-60 transition"
+              className="w-full sm:flex-1 py-3 px-6 rounded-full text-[length:max(18px,1rem)] font-normal shadow transition woodland-action woodland-line"
             >
               {submitting
                 ? pageText.submittingBtn || "Submitting..."
@@ -580,7 +575,7 @@ const InquiryForm = () => {
             <button
               type="button"
               onClick={handleClear}
-              className="w-full sm:w-auto py-3 px-6 rounded-full border border-black/20 dark:border-white/20 text-neutral-800 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-white/10 text-sm font-medium transition"
+              className="w-full sm:w-auto py-3 px-6 rounded-full border text-[length:max(18px,1rem)] font-normal transition woodland-action woodland-line"
             >
               {pageText.clearBtn || "Clear Form"}
             </button>

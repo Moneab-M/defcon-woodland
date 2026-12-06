@@ -68,3 +68,14 @@ export function getTreeAudio(treeId, language) {
   if (entry.recorded !== true) return null;
   return { src: `${TREE_AUDIO_FOLDER}/${treeId}_${language}.mp3`, cues: entry.cues || null };
 }
+
+// Batch 04 topic recordings are provisional. Never expose them in production,
+// and never substitute a different language or the full-story recording.
+export const TREE_TOPICS = Object.freeze(["meet", "habitat", "role", "neighbours", "fun-fact"]);
+
+export function getTreeTopicAudio(treeId, topicId, language) {
+  if (!Object.prototype.hasOwnProperty.call(TREE_AUDIO, treeId) ||
+      !TREE_TOPICS.includes(topicId) || !["en", "fr"].includes(language)) return null;
+  if (typeof __WOODLAND_LOCAL_SECTION_AUDIO__ === "undefined" || !__WOODLAND_LOCAL_SECTION_AUDIO__) return null;
+  return { src: `/local-audio/trees/${treeId}_${topicId}_${language}.mp3` };
+}

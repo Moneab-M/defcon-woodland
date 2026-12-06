@@ -18,8 +18,8 @@ import Navbar from "../../src/Components/navi.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 
 // ---------- Global constants ----------
-const WIDTHS = [320, 768, 1024, 1050, 1120, 1280];
-const INLINE_WIDTH = 1120;
+const WIDTHS = [320, 390, 768, 1024, 1050, 1120, 1280, 1440];
+const INLINE_WIDTH = 1440;
 
 /**
  * Purpose: Mount the header inside the providers it needs.

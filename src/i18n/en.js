@@ -14,6 +14,8 @@
  * - fr.js and mic.js must use the same keys.
  */
 
+import { treeAdventureEn } from "./treeAdventure";
+
 const en = {
   // Text shared by every page (header, footer, language controls)
   common: {
@@ -450,6 +452,7 @@ const en = {
   },
   // Talking Trees
   trees: {
+    adventure: treeAdventureEn,
     // SCRUM-75: shown after a tree sign is found by scanning
     found: "You found the {name}.",
     // SCRUM-76: found trees and milestones (kept on this device only)

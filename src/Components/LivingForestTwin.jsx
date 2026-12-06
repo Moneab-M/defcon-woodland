@@ -18,6 +18,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { usePageText } from "../context/LanguageContext";
+import { createForestSoundscape } from "../audio/forestSoundscape";
 import { getChronicleSectionId, getSectionAudioId } from "../audio/sectionAudio";
 import { NARRATION_AMBIENT_MULTIPLIER, usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import NarrationButton from "./NarrationButton";
@@ -208,7 +209,7 @@ function WoodlandChronicle({
       sectionTitle={sectionTitle}
       recordings={recordings}
       tone={playingId === getSectionAudioId("chronicle", sectionId) ? "forest" : "neutral"}
-      noticeClassName="text-xs leading-snug text-neutral-600 dark:text-neutral-400"
+      noticeClassName="woodland-copy woodland-line woodland-ink "
       testId={testId}
     />
   );
@@ -236,21 +237,21 @@ function WoodlandChronicle({
 
   return (
     <div
-      className="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#111413] overflow-hidden"
+      className="rounded-3xl border border-black/10 dark:border-white/10 woodland-surface overflow-hidden"
       data-cy="year-chronicle-spotlight"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-6 sm:px-10 pt-8 sm:pt-10">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+          <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink ">
             {twin.chronicleBadge || "THE WOODLAND CHRONICLE"}
           </p>
-          <h3 className="mt-2 text-2xl sm:text-3xl font-normal tracking-tight text-neutral-950 dark:text-white">
+          <h3 className="mt-2 text-2xl sm:text-3xl font-normal tracking-tight woodland-ink ">
             {twin.chronicleSectionTitle || "Eighty years, six chapters."}
           </h3>
         </div>
         <div className="max-w-sm sm:text-right">
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="woodland-copy woodland-ink ">
             {twin.chronicleSectionSubtitle ||
               "Pick a chapter, or drag the timeline above — the story follows the forest."}
           </p>
@@ -263,7 +264,7 @@ function WoodlandChronicle({
         role="tablist"
         aria-label={twin.chronicleBadge || "Woodland chronicle chapters"}
         onKeyDown={handleKeyDown}
-        className="mt-8 px-6 sm:px-10 flex gap-1.5 sm:gap-2"
+        className="mt-8 px-6 sm:px-10 flex flex-wrap gap-2"
       >
         {chapters.map((ch, idx) => {
           const chSpan = ch.endYear - ch.startYear + 1;
@@ -283,12 +284,12 @@ function WoodlandChronicle({
               tabIndex={isActive ? 0 : -1}
               onClick={() => goTo(idx)}
               title={ch.title}
-              style={{ flexGrow: chSpan, flexBasis: 0 }}
-              className="group min-w-0 text-left pt-1 pb-3 focus:outline-none"
+              style={{ flexGrow: chSpan, flexBasis: "5rem" }}
+              className="group min-w-0 min-h-[44px] text-left pt-1 pb-3 focus:outline-none"
             >
               <span className="block h-[3px] w-full bg-black/10 dark:bg-white/10 overflow-hidden">
                 <span
-                  className="block h-full bg-emerald-700 dark:bg-emerald-400 transition-[width] duration-500 ease-out"
+                  className="block h-full woodland-accent-fill transition-[width] duration-500 ease-out"
                   style={{ width: `${fill}%` }}
                 />
               </span>
@@ -301,20 +302,20 @@ function WoodlandChronicle({
                   }`}
                 />
                 <span
-                  className={`text-[11px] tabular-nums transition ${
+                  className={`woodland-copy tabular-nums transition ${
                     isActive
-                      ? "text-neutral-950 dark:text-white font-medium"
-                      : "text-neutral-500 group-hover:text-neutral-800 dark:group-hover:text-neutral-200"
+                      ? "woodland-ink font-normal underline underline-offset-4"
+                      : "woodland-ink "
                   }`}
                 >
                   {ch.startYear}
                 </span>
               </span>
               <span
-                className={`mt-1 hidden lg:block text-xs truncate transition ${
+                className={`mt-1 hidden lg:block woodland-copy transition ${
                   isActive
-                    ? "text-neutral-800 dark:text-neutral-200"
-                    : "text-neutral-400 dark:text-neutral-600 group-hover:text-neutral-600 dark:group-hover:text-neutral-400"
+                    ? "woodland-ink "
+                    : "woodland-ink "
                 }`}
               >
                 {titleCase(parseTag(ch.tag).era)}
@@ -334,30 +335,30 @@ function WoodlandChronicle({
           <div className="flex items-start justify-between gap-4">
             <span
               aria-hidden="true"
-              className="text-7xl sm:text-8xl font-light leading-none tracking-tighter text-black/[0.07] dark:text-white/[0.07] select-none"
+              className="text-7xl sm:text-8xl font-normal leading-none tracking-tighter text-black/[0.07] dark:text-white/[0.07] select-none"
             >
               {pad(activeIdx + 1)}
             </span>
-            <span className="mt-2 text-xs tabular-nums text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
+            <span className="mt-2 woodland-copy tabular-nums woodland-ink whitespace-nowrap">
               {chapter.startYear} — {chapter.endYear}
             </span>
           </div>
 
-          <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+          <p className="mt-4 woodland-copy uppercase tracking-[0.2em] woodland-ink ">
             {chapterWord ? `${titleCase(chapterWord)} ${activeIdx + 1} · ` : ""}
             {titleCase(era)}
           </p>
-          <h4 className="mt-2 text-2xl sm:text-[28px] font-normal leading-snug tracking-tight text-neutral-950 dark:text-white">
+          <h4 className="mt-2 text-2xl sm:text-[28px] font-normal woodland-line tracking-tight woodland-ink ">
             {chapter.title}
           </h4>
           {language !== "mic" && narration(getChronicleSectionId(chapter.startYear, "title"), chapter.title)}
 
-          <div className="mt-5 flex items-center gap-3 text-sm">
+          <div className="mt-5 flex flex-wrap items-center gap-3 woodland-copy">
             <span className="w-1.5 h-1.5 bg-neutral-950 dark:bg-white shrink-0" />
-            <span className="text-neutral-500 dark:text-neutral-400">
+            <span className="woodland-ink ">
               {twin.keySpeciesLabel || "Key species"}
             </span>
-            <span className="text-neutral-900 dark:text-neutral-100 break-words min-w-0">
+            <span className="woodland-ink min-w-0">
               {chapter.keySpecies}
             </span>
           </div>
@@ -366,13 +367,13 @@ function WoodlandChronicle({
 
           {/* Position inside the chapter */}
           <div className="mt-8">
-            <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
-              <span className="tabular-nums text-neutral-900 dark:text-white text-sm">
+            <div className="flex items-center justify-between woodland-copy woodland-ink ">
+              <span className="tabular-nums woodland-ink woodland-copy">
                 {year}
               </span>
               <span>{progressText}</span>
             </div>
-            <div className="mt-2 flex gap-[3px]" role="group" aria-label={twin.yearLabel || "Year in chapter"}>
+            <div className="mt-2 flex flex-wrap gap-[3px]" role="group" aria-label={twin.yearLabel || "Year in chapter"}>
               {Array.from({ length: span }, (_, i) => {
                 const tickYear = chapter.startYear + i;
                 const isExact = i === yearInChapter - 1;
@@ -385,18 +386,18 @@ function WoodlandChronicle({
                     aria-label={String(tickYear)}
                     aria-current={isExact ? "true" : undefined}
                     title={String(tickYear)}
-                    className={`h-5 flex-1 rounded-[2px] transition-all ${
+                    className={`min-h-[44px] min-w-[44px] flex-1 rounded-[2px] transition-all ${
                       isExact
-                        ? "bg-emerald-700 dark:bg-emerald-300 ring-1 ring-neutral-950/30 dark:ring-white/60 scale-y-110"
+                        ? "woodland-selected ring-1 ring-neutral-950/30 dark:ring-white/60 scale-y-110"
                         : isPastOrPresent
-                        ? "bg-emerald-700/65 dark:bg-emerald-400/65 hover:bg-emerald-700 dark:hover:bg-emerald-300"
+                        ? "woodland-accent-fill opacity-70"
                         : "bg-black/[0.06] dark:bg-white/[0.06] hover:bg-black/15 dark:hover:bg-white/15"
                     }`}
                   />
                 );
               })}
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[11px] tabular-nums text-neutral-400 dark:text-neutral-500">
+            <div className="mt-1.5 flex items-center justify-between woodland-copy tabular-nums woodland-ink ">
               <span>{chapter.startYear}</span>
               <span>{chapter.endYear}</span>
             </div>
@@ -409,18 +410,18 @@ function WoodlandChronicle({
               onClick={() => goTo(activeIdx - 1)}
               disabled={activeIdx === 0}
               aria-label={twin.prevChapter || "Previous chapter"}
-              className="w-10 h-10 rounded-full border border-black/15 dark:border-white/20 text-neutral-800 dark:text-neutral-200 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition"
+              className="woodland-action w-11 h-11 rounded-full border border-black/15 dark:border-white/20 woodland-ink flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition"
             >
-              <FaArrowLeft className="text-xs" />
+              <FaArrowLeft className="woodland-copy" />
             </button>
             <button
               type="button"
               onClick={() => goTo(activeIdx + 1)}
               disabled={activeIdx === chapters.length - 1}
               aria-label={twin.nextChapter || "Next chapter"}
-              className="w-10 h-10 rounded-full border border-black/15 dark:border-white/20 text-neutral-800 dark:text-neutral-200 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition"
+              className="woodland-action w-11 h-11 rounded-full border border-black/15 dark:border-white/20 woodland-ink flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition"
             >
-              <FaArrowRight className="text-xs" />
+              <FaArrowRight className="woodland-copy" />
             </button>
           </div>
         </div>
@@ -430,7 +431,7 @@ function WoodlandChronicle({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
-              className="inline-flex items-center gap-1 bg-black/[0.03] dark:bg-white/[0.05] p-1 rounded-full border border-black/5 dark:border-white/10 max-w-full overflow-x-auto"
+              className="flex flex-wrap items-center gap-1 bg-black/[0.03] dark:bg-white/[0.05] p-1 rounded-xl border border-black/5 dark:border-white/10 max-w-full overflow-x-auto"
             >
               {tabs.map((t) => (
                 <button
@@ -442,10 +443,10 @@ function WoodlandChronicle({
                     if (tab !== t.id && activeId?.startsWith(chapterAudioPrefix)) stop(activeId);
                     setTab(t.id);
                   }}
-                  className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition ${
+                  className={`woodland-action px-3.5 sm:px-4 py-1.5 rounded-full woodland-copy transition ${
                     tab === t.id
-                      ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm"
-                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
+                      ? "woodland-selected shadow-sm"
+                      : "woodland-ink "
                   }`}
                 >
                   {t.label}
@@ -468,39 +469,39 @@ function WoodlandChronicle({
           <p
             key={`${activeIdx}-${activeTab.id}`}
             role="tabpanel"
-            className="chronicle-in mt-7 text-lg sm:text-xl font-light leading-relaxed text-neutral-800 dark:text-neutral-200 min-h-[9rem]"
+            className="chronicle-in mt-7 text-lg sm:text-xl font-normal woodland-line woodland-ink min-h-[9rem]"
           >
             {activeTab.text}
           </p>
 
           {/* Snapshot for the currently selected year within this chapter */}
-          <div className="mt-auto pt-8 grid grid-cols-2 gap-px bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden">
-            <div className="bg-white dark:bg-[#111413] p-5">
-              <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="mt-auto pt-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden">
+            <div className="woodland-surface p-5">
+              <div className="woodland-copy woodland-ink ">
                 {metrics.canopyLabel || "Canopy Coverage"} · {year}
               </div>
-              <div className="mt-1.5 flex items-baseline gap-2 text-neutral-950 dark:text-white">
-                <span className="text-2xl font-normal tabular-nums text-emerald-700 dark:text-emerald-300">
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-2 woodland-ink ">
+                <span className="text-2xl font-normal tabular-nums woodland-ink ">
                   {canopyNow}%
                 </span>
-                <span className="text-xs tabular-nums text-neutral-400">
+                <span className="woodland-copy tabular-nums woodland-ink">
                   ({canopyStart}%–{canopyEnd}%)
                 </span>
               </div>
               <div className="mt-3 h-1 w-full bg-black/[0.06] dark:bg-white/[0.08] relative overflow-hidden rounded-full">
                 <span
-                  className="absolute inset-y-0 left-0 bg-emerald-700 dark:bg-emerald-400 transition-all duration-300"
+                  className="absolute inset-y-0 left-0 woodland-accent-fill transition-all duration-300"
                   style={{ width: `${canopyNow}%` }}
                 />
               </div>
             </div>
-            <div className="bg-white dark:bg-[#111413] p-5">
-              <div className="text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="woodland-surface p-5">
+              <div className="woodland-copy woodland-ink ">
                 {metrics.co2Label || "Carbon Sequestered"} · {year}
               </div>
-              <div className="mt-1.5 text-2xl font-normal tabular-nums text-neutral-950 dark:text-white">
+              <div className="mt-1.5 text-2xl font-normal tabular-nums woodland-ink ">
                 {co2Now.toLocaleString()}
-                <span className="ml-1 text-sm text-neutral-500 dark:text-neutral-400">
+                <span className="ml-1 woodland-copy woodland-ink ">
                   t CO₂
                 </span>
               </div>
@@ -545,10 +546,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
   useLayoutEffect(() => () => stop(twinIntroId), [stop]);
 
   const canvasRef = useRef(null);
-  const audioCtxRef = useRef(null);
-  const soundscapeOutputRef = useRef(null);
-  const filterNodeRef = useRef(null);
-  const birdTimerRef = useRef(null);
+  const soundscapeRef = useRef(null);
 
   // Progress ratio 0 (1995) -> 1 (2075)
   const progress = progressFor(year);
@@ -628,123 +626,45 @@ export default function LivingForestTwin({ sectionRecordings }) {
       .catch(() => {});
   }, []);
 
-  // Web Audio API Procedural Forest Wind + Birdsong Synthesizer
   const toggleForestSound = () => {
-    if (soundOn) {
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
-        audioCtxRef.current = null;
-        soundscapeOutputRef.current = null;
-        filterNodeRef.current = null;
-      }
-      if (birdTimerRef.current) {
-        clearInterval(birdTimerRef.current);
-        birdTimerRef.current = null;
-      }
+    if (soundscapeRef.current) {
+      soundscapeRef.current.close();
+      soundscapeRef.current = null;
       setSoundOn(false);
       return;
     }
 
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      audioCtxRef.current = ctx;
-
-      const bufferSize = ctx.sampleRate * 3;
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      let b0 = 0,
-        b1 = 0,
-        b2 = 0,
-        b3 = 0,
-        b4 = 0,
-        b5 = 0,
-        b6 = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        b3 = 0.86650 * b3 + white * 0.3104856;
-        b4 = 0.55000 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.0168980;
-        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.03;
-        b6 = white * 0.115926;
-      }
-
-      const whiteNoise = ctx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 280 + windSpeed * 12;
-      filter.Q.value = 1.8;
-      filterNodeRef.current = filter;
-
-      const gainNode = ctx.createGain();
-      gainNode.gain.value = 0.18;
-      const outputGain = ctx.createGain();
-      outputGain.gain.value = ambientMultiplier;
-      outputGain.connect(ctx.destination);
-      soundscapeOutputRef.current = outputGain;
-
-      whiteNoise.connect(filter);
-      filter.connect(gainNode);
-      gainNode.connect(outputGain);
-      whiteNoise.start(0);
-
-      birdTimerRef.current = setInterval(() => {
-        if (!audioCtxRef.current) return;
-        const now = audioCtxRef.current.currentTime;
-        const osc = audioCtxRef.current.createOscillator();
-        const birdGain = audioCtxRef.current.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(2950, now);
-        osc.frequency.exponentialRampToValueAtTime(2620, now + 0.22);
-        osc.frequency.setValueAtTime(2340, now + 0.28);
-        osc.frequency.exponentialRampToValueAtTime(2280, now + 0.55);
-
-        birdGain.gain.setValueAtTime(0.0001, now);
-        birdGain.gain.linearRampToValueAtTime(0.025, now + 0.05);
-        birdGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-
-        osc.connect(birdGain);
-        birdGain.connect(outputGain);
-        osc.start(now);
-        osc.stop(now + 0.65);
-      }, 3600);
-
+      const soundscape = createForestSoundscape(280 + windSpeed * 12, ambientMultiplier);
+      soundscapeRef.current = soundscape;
       setSoundOn(true);
+      soundscape.ready.catch(() => {
+        if (soundscapeRef.current !== soundscape) return;
+        soundscape.close();
+        soundscapeRef.current = null;
+        setSoundOn(false);
+      });
     } catch {
-      // Ignore audio errors if blocked
+      // Some browsers block Web Audio.
     }
   };
 
   useLayoutEffect(() => {
-    if (soundscapeOutputRef.current) soundscapeOutputRef.current.gain.value = ambientMultiplier;
+    if (soundscapeRef.current) soundscapeRef.current.output.gain.value = ambientMultiplier;
   }, [ambientMultiplier]);
 
   useEffect(() => {
-    if (filterNodeRef.current && audioCtxRef.current) {
-      filterNodeRef.current.frequency.setTargetAtTime(
-        260 + windSpeed * 14 + progress * 120,
-        audioCtxRef.current.currentTime,
-        0.2
-      );
-    }
+    const soundscape = soundscapeRef.current;
+    soundscape?.filter.frequency.setTargetAtTime(
+      260 + windSpeed * 14 + progress * 120,
+      soundscape.context.currentTime,
+      0.2
+    );
   }, [windSpeed, progress]);
 
-  useEffect(() => {
-    return () => {
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
-      }
-      if (birdTimerRef.current) {
-        clearInterval(birdTimerRef.current);
-      }
-    };
+  useLayoutEffect(() => () => {
+    soundscapeRef.current?.close();
+    soundscapeRef.current = null;
   }, []);
 
   // Animated HTML5 Canvas Digital Twin Renderer
@@ -771,12 +691,12 @@ export default function LivingForestTwin({ sectionRecordings }) {
       ctx.translate(x, baseY);
 
       ctx.strokeStyle = isGolden
-        ? "#fde68a"
+        ? "#EADFA8"
         : isBirch
         ? "#d6d3c4"
         : layer === 0
-        ? "#182921"
-        : "#23392e";
+        ? "#26313A"
+        : "#3E5566";
       ctx.lineWidth = Math.max(2, height * 0.045);
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -784,17 +704,17 @@ export default function LivingForestTwin({ sectionRecordings }) {
       ctx.stroke();
 
       const crownColors = isGolden
-        ? ["rgba(251, 191, 36, 0.92)", "rgba(245, 158, 11, 0.85)"]
+        ? ["rgba(201, 162, 39, 0.92)", "rgba(185, 119, 46, 0.85)"]
         : isBirch
         ? [
-            layer === 2 ? "#2d5a40" : "#1f422f",
-            layer === 2 ? "#3b7352" : "#27523b",
+            layer === 2 ? "#5F7A8A" : "#3E5566",
+            layer === 2 ? "#758B99" : "#465C6B",
           ]
         : layer === 0
-        ? ["#12241b", "#162c21"]
+        ? ["#202B33", "#293843"]
         : layer === 1
-        ? ["#183326", "#1e3f2f"]
-        : ["#1f4734", "#285942"];
+        ? ["#304450", "#3E5566"]
+        : ["#5F7A8A", "#526C7A"];
 
       for (let tier = 0; tier < 3; tier++) {
         const tierRatio = tier / 3;
@@ -813,9 +733,9 @@ export default function LivingForestTwin({ sectionRecordings }) {
       }
 
       if (isGolden) {
-        ctx.shadowColor = "rgba(251, 191, 36, 0.75)";
+        ctx.shadowColor = "rgba(201, 162, 39, 0.75)";
         ctx.shadowBlur = 14;
-        ctx.fillStyle = "#fef08a";
+        ctx.fillStyle = "#EADFA8";
         ctx.beginPath();
         ctx.arc(sway, -height - 6, 3.5, 0, Math.PI * 2);
         ctx.fill();
@@ -830,14 +750,14 @@ export default function LivingForestTwin({ sectionRecordings }) {
       const h = canvas.height;
 
       const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      skyGrad.addColorStop(0, progress > 0.5 ? "#0c1914" : "#16211d");
-      skyGrad.addColorStop(0.55, progress > 0.5 ? "#163025" : "#24352e");
-      skyGrad.addColorStop(1, "#0a0c0b");
+      skyGrad.addColorStop(0, progress > 0.5 ? "#172027" : "#242B30");
+      skyGrad.addColorStop(0.55, progress > 0.5 ? "#263741" : "#323B43");
+      skyGrad.addColorStop(1, "#171717");
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, w, h);
 
       // Distant St. Margaret's Bay ridgeline
-      ctx.fillStyle = "#111f19";
+      ctx.fillStyle = "#222D34";
       ctx.beginPath();
       ctx.moveTo(0, h * 0.72);
       for (let x = 0; x <= w; x += 30) {
@@ -853,7 +773,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
       ctx.fill();
 
       // Pioneer Bracken Fern ground layer (always visible from 1995 onward)
-      ctx.fillStyle = "rgba(34, 87, 58, 0.55)";
+      ctx.fillStyle = "rgba(107, 79, 58, 0.55)";
       for (let fx = 20; fx < w; fx += 28) {
         const fernH = 8 + Math.sin(fx + t * 1.4) * 2;
         ctx.beginPath();
@@ -903,14 +823,14 @@ export default function LivingForestTwin({ sectionRecordings }) {
         const alpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 1.8 + p.phase));
         ctx.fillStyle =
           i % 3 === 0
-            ? `rgba(253, 224, 71, ${alpha})`
-            : `rgba(167, 243, 208, ${alpha * 0.8})`;
+            ? `rgba(234, 223, 168, ${alpha})`
+            : `rgba(201, 183, 156, ${alpha * 0.8})`;
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      ctx.fillStyle = "#0a0c0b";
+      ctx.fillStyle = "#171717";
       ctx.fillRect(0, h * 0.92, w, h * 0.08);
 
       animId = requestAnimationFrame(render);
@@ -931,17 +851,17 @@ export default function LivingForestTwin({ sectionRecordings }) {
 
   return (
     <section
-      className="bg-[#f4f6f4] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-20 px-6 border-t border-black/10 dark:border-white/10"
+      className="woodland-page woodland-content py-20 px-6 border-t border-black/10 dark:border-white/10"
       data-cy="living-forest-twin"
     >
       <div className="mx-auto max-w-6xl space-y-10">
         {/* Top Header + Audio, Auto-Play & Wind Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400 mb-2">
+            <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink mb-2">
               {twin.badge || "INTERACTIVE ECOLOGICAL DIGITAL TWIN"}
             </p>
-            <h2 className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950 dark:text-white leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-normal tracking-tight woodland-ink woodland-line">
               {twinHeading}
             </h2>
             <div className="mt-3 flex flex-col-reverse sm:flex-row sm:items-start gap-2.5 max-w-2xl">
@@ -964,18 +884,18 @@ export default function LivingForestTwin({ sectionRecordings }) {
                   tone={playingId === twinIntroId ? "forest" : "neutral"}
                   testId="twin-subtitle-listen"
                   className="mt-0.5"
-                  noticeClassName="text-xs leading-snug text-neutral-600 dark:text-neutral-400"
+                  noticeClassName="woodland-copy woodland-line woodland-ink "
                 />
               )}
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <p className="woodland-copy woodland-ink woodland-line">
                 {twin.subtitle}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="rounded-full bg-white dark:bg-[#151816] border border-black/10 dark:border-white/15 px-4 py-2 text-xs text-neutral-700 dark:text-neutral-300 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+            <div className="rounded-full woodland-surface border border-black/10 dark:border-white/15 px-4 py-2 woodland-copy woodland-ink flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full woodland-accent-fill" />
               <span>
                 {twin.windLabel || "Bay Wind"}: <strong>{windSpeed} km/h</strong>
               </span>
@@ -984,10 +904,10 @@ export default function LivingForestTwin({ sectionRecordings }) {
             <button
               type="button"
               onClick={handleToggleAutoPlay}
-              className={`rounded-full px-5 py-2.5 text-xs font-medium transition shadow ${
+              className={`rounded-full px-5 py-2.5 woodland-copy font-normal transition shadow ${
                 isAutoPlaying
-                  ? "bg-amber-300 text-neutral-950"
-                  : "bg-white text-neutral-950 border border-black/15 hover:bg-black/5 dark:bg-[#151816] dark:text-white dark:border-white/20 dark:hover:bg-white/10"
+                  ? "woodland-selected"
+                  : "woodland-action"
               }`}
             >
               {isAutoPlaying
@@ -998,10 +918,10 @@ export default function LivingForestTwin({ sectionRecordings }) {
             <button
               type="button"
               onClick={toggleForestSound}
-              className={`rounded-full px-5 py-2.5 text-xs font-medium transition shadow ${
+              className={`rounded-full px-5 py-2.5 woodland-copy font-normal transition shadow ${
                 soundOn
-                  ? "bg-emerald-400 text-neutral-950"
-                  : "bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+                  ? "woodland-selected"
+                  : "woodland-action"
               }`}
             >
               {soundOn
@@ -1012,7 +932,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
         </div>
 
         {/* Live Animated Digital Twin Canvas + Overlay HUD (always a night scene) */}
-        <div className="relative rounded-3xl overflow-hidden border border-black/15 dark:border-white/15 bg-[#111714] shadow-2xl">
+        <div className="relative rounded-3xl overflow-hidden border border-black/15 dark:border-white/15 woodland-surface shadow-2xl">
           <canvas
             ref={canvasRef}
             width={1100}
@@ -1021,26 +941,26 @@ export default function LivingForestTwin({ sectionRecordings }) {
           />
 
           {/* Top-Left Year Badge Overlay */}
-          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-black/70 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 max-w-xs sm:max-w-sm">
-            <div className="text-[11px] uppercase tracking-widest text-neutral-400">
+          <div className="woodland-surface border woodland-status rounded-2xl px-4 py-3 m-4">
+            <div className="woodland-copy uppercase tracking-widest woodland-ink">
               {twin.yearLabel || "SIMULATION YEAR"}
             </div>
-            <div className="flex items-baseline gap-3">
-              <span className="text-3xl sm:text-4xl font-normal text-white tracking-tight">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="text-3xl sm:text-4xl font-normal woodland-ink tracking-tight">
                 {year}
               </span>
-              <span className="text-xs text-emerald-300 font-medium truncate">
+              <span className="woodland-copy woodland-ink font-normal">
                 {activeChapter?.title || eraDescription}
               </span>
             </div>
-            <div className="text-xs text-neutral-300 mt-0.5">
+            <div className="woodland-copy woodland-ink mt-0.5">
               {eraDescription}
             </div>
           </div>
 
           {/* Interactive Timeline Scrubber Bar at Bottom of Canvas */}
-          <div className="bg-[#121614]/95 backdrop-blur-md border-t border-white/10 p-5 sm:p-6">
-            <div className="relative h-9 text-xs text-neutral-400 mb-1.5 select-none">
+          <div className="woodland-surface border-t woodland-status p-5 sm:p-6">
+            <div className="flex flex-wrap justify-between gap-2 woodland-copy mb-1.5 select-none">
               {[
                 { year: 1995, note: "Inception", align: "start" },
                 { year: 2005, note: "", align: "center" },
@@ -1053,20 +973,12 @@ export default function LivingForestTwin({ sectionRecordings }) {
                   (tick.year - RANGE_START) / (RANGE_END - RANGE_START);
                 const thumbPos = `calc(${pct * 100}% + ${(0.5 - pct) * 16}px)`;
                 const isSelected = year === tick.year;
-                const posStyle =
-                  tick.align === "start"
-                    ? { left: 0 }
-                    : tick.align === "end"
-                    ? { right: 0 }
-                    : { left: thumbPos, transform: "translateX(-50%)" };
-
                 return (
                   <React.Fragment key={tick.year}>
                     <button
                       type="button"
                       onClick={() => jumpToYear(tick.year)}
-                      style={posStyle}
-                      className={`absolute top-0 flex flex-col leading-tight transition cursor-pointer ${
+                      className={`woodland-action rounded-lg px-2 flex flex-col woodland-line transition cursor-pointer ${
                         tick.align === "start"
                           ? "items-start"
                           : tick.align === "end"
@@ -1074,13 +986,13 @@ export default function LivingForestTwin({ sectionRecordings }) {
                           : "items-center"
                       } ${
                         isSelected
-                          ? "text-white font-semibold"
+                          ? "woodland-selected"
                           : tick.isToday
-                          ? "text-emerald-400 font-medium hover:text-emerald-300"
-                          : "text-neutral-400 hover:text-neutral-200"
+                          ? "woodland-ink font-normal woodland-ink"
+                          : "woodland-ink "
                       }`}
                     >
-                      <span className="h-3.5 text-[10px] opacity-80 hidden sm:block whitespace-nowrap">
+                      <span className="woodland-copy hidden sm:block">
                         {tick.note || "\u00A0"}
                       </span>
                       <span className="tabular-nums whitespace-nowrap">
@@ -1090,11 +1002,11 @@ export default function LivingForestTwin({ sectionRecordings }) {
                     <span
                       aria-hidden="true"
                       style={{ left: thumbPos, transform: "translateX(-50%)" }}
-                      className={`absolute bottom-0 w-px h-1.5 ${
+                      className={`hidden ${
                         isSelected
                           ? "bg-white"
                           : tick.isToday
-                          ? "bg-emerald-400/80"
+                          ? "woodland-accent-fill"
                           : "bg-white/25"
                       }`}
                     />
@@ -1110,7 +1022,7 @@ export default function LivingForestTwin({ sectionRecordings }) {
               value={year}
               onChange={(e) => jumpToYear(Number(e.target.value))}
               aria-label={twin.yearLabel || "Simulation Year"}
-              className="w-full accent-emerald-400 cursor-pointer h-2 bg-white/15 rounded-lg"
+              className="w-full woodland-range cursor-pointer h-2 bg-white/15 rounded-lg"
             />
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
@@ -1120,10 +1032,10 @@ export default function LivingForestTwin({ sectionRecordings }) {
                       key={presetYear}
                       type="button"
                       onClick={() => jumpToYear(presetYear)}
-                      className={`px-3 py-1 rounded-full text-xs transition ${
+                      className={`px-3 py-1 rounded-full woodland-copy transition ${
                         year === presetYear
-                          ? "bg-white text-black font-medium"
-                          : "bg-white/5 text-neutral-300 hover:bg-white/15"
+                          ? "woodland-selected"
+                          : "woodland-action"
                       }`}
                     >
                       {presetYear}
@@ -1139,10 +1051,10 @@ export default function LivingForestTwin({ sectionRecordings }) {
                   return (
                     <span
                       key={i}
-                      className={`px-2.5 py-1 rounded-full text-xs border transition ${
+                      className={`px-2.5 py-1 rounded-full woodland-copy border transition ${
                         unlocked
-                          ? "bg-emerald-950/80 border-emerald-400/40 text-emerald-200"
-                          : "bg-white/[0.02] border-white/10 text-neutral-600 line-through"
+                          ? "woodland-selected"
+                          : "woodland-action line-through"
                       }`}
                     >
                       {unlocked ? "🐾 " : ""}
@@ -1156,36 +1068,36 @@ export default function LivingForestTwin({ sectionRecordings }) {
         </div>
 
         {/* 4 Live Ecological Telemetry Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 p-5 rounded-2xl">
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
+            <div className="woodland-copy woodland-ink ">
               {metrics.co2Label || "Carbon Sequestered"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white mt-1">
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
               {co2Tonnes.toLocaleString()} t CO₂
             </div>
           </div>
-          <div className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 p-5 rounded-2xl">
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
+            <div className="woodland-copy woodland-ink ">
               {metrics.canopyLabel || "Canopy Coverage"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal text-emerald-700 dark:text-emerald-300 mt-1">
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
               {canopyPct}%
             </div>
           </div>
-          <div className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 p-5 rounded-2xl">
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
+            <div className="woodland-copy woodland-ink ">
               {metrics.waterLabel || "Groundwater Filtered / Yr"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white mt-1">
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
               {waterMillions}M L
             </div>
           </div>
-          <div className="bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10 p-5 rounded-2xl">
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="woodland-surface border border-black/10 dark:border-white/10 p-5 rounded-2xl">
+            <div className="woodland-copy woodland-ink ">
               {metrics.speciesLabel || "Returning Wildlife"}
             </div>
-            <div className="text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white mt-1">
+            <div className="text-2xl sm:text-3xl font-normal woodland-ink mt-1">
               {activeSpeciesCount}
             </div>
           </div>

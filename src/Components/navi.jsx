@@ -44,7 +44,7 @@ export default function Navbar() {
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   return (
-    <header className="sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent">
+    <header className="woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent">
       <nav
         aria-label={t("common.nav.mainLabel")}
         onKeyDown={(event) => {
@@ -54,20 +54,20 @@ export default function Navbar() {
           }
         }}
       >
-        <div className="mx-auto max-w-7xl rounded-full bg-white/85 dark:bg-neutral-900/90 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2">
+        <div className="mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2">
           {/* Brand Logo (Rooted / Woodland style) */}
           <Link
             to="/"
-            className="flex items-center gap-1 sm:gap-2 text-base sm:text-lg font-semibold tracking-tight text-neutral-900 dark:text-white shrink-0"
+            className="flex items-center gap-1 sm:gap-2 woodland-copy sm:text-lg font-normal tracking-tight woodland-ink shrink-0"
           >
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-950/10 dark:bg-white/10 text-emerald-900 dark:text-emerald-300">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full woodland-action">
               <TbTrees className="text-xl" aria-hidden="true" />
             </span>
-            <span className="sr-only min-[360px]:not-sr-only">{commonText.brandName || "Woodland"}</span>
+            <span className="sr-only min-[420px]:not-sr-only">{commonText.brandName || "Woodland"}</span>
           </Link>
 
           {/* Desktop Links */}
-          <ul className="hidden min-[1120px]:flex items-center gap-1 xl:gap-2 text-sm text-neutral-700 dark:text-neutral-200">
+          <ul className="woodland-desktop-nav hidden min-[1440px]:flex items-center gap-1 xl:gap-2 woodland-copy woodland-ink ">
             <NavItem to="/">{nav.home || "Home"}</NavItem>
             <NavItem to="/about">{nav.about || "About"}</NavItem>
             <NavItem to="/ecosystem">{nav.ecosystem || "Ecosystem"}</NavItem>
@@ -89,7 +89,7 @@ export default function Navbar() {
               aria-label={
                 themeLabels.toggleAria || "Toggle light and dark mode"
               }
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] gap-1.5 whitespace-nowrap rounded-full border border-black/10 dark:border-white/20 px-2 sm:px-3 py-1 text-xs sm:text-sm text-neutral-800 dark:text-neutral-100 hover:bg-black/5 dark:hover:bg-white/10 transition"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] gap-1.5 whitespace-nowrap rounded-full woodland-action px-2 sm:px-3 py-1 woodland-copy woodland-ink hover:bg-black/5 dark:hover:bg-white/10 transition"
               title={t("common.theme.title")}
             >
               {theme === "dark" ? <FaSun /> : <FaMoon />}
@@ -102,7 +102,7 @@ export default function Navbar() {
 
             <Link
               to="/contacts"
-              className="hidden xl:inline-flex items-center whitespace-nowrap rounded-full bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white border border-black/15 dark:border-white/20 px-4 py-1.5 text-xs sm:text-sm font-medium shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
+              className="hidden min-[1600px]:inline-flex items-center whitespace-nowrap rounded-full woodland-action px-4 py-1.5 woodland-copy font-normal shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
             >
               {nav.contactUsBtn || "Contact Us"}
             </Link>
@@ -115,7 +115,7 @@ export default function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               data-cy="menu-button"
-              className="min-[1120px]:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-black/10 dark:border-white/20 text-neutral-800 dark:text-neutral-100"
+              className="woodland-mobile-toggle min-[1440px]:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-full woodland-action"
             >
               {mobileOpen ? <FaTimes /> : <FaBars />}
             </button>
@@ -123,9 +123,9 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Dropdown Menu */}
-        <div id="mobile-navigation" hidden={!mobileOpen} className="min-[1120px]:hidden mx-auto max-w-7xl mt-2 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md shadow-xl border border-black/10 dark:border-white/15 p-4">
+        <div id="mobile-navigation" hidden={!mobileOpen} className="woodland-mobile-menu min-[1440px]:hidden mx-auto max-w-7xl mt-2 rounded-2xl woodland-surface backdrop-blur-md shadow-xl border border-black/10 dark:border-white/15 p-4">
           <ul
-            className="flex flex-col gap-2 text-sm"
+            className="flex flex-col gap-2 woodland-copy"
             onClick={() => setMobileOpen(false)}
           >
             <NavItem to="/">{nav.home || "Home"}</NavItem>
@@ -153,10 +153,10 @@ function NavItem({ to, children }) {
       <Link
         to={to}
         aria-current={isActive ? "page" : undefined}
-        className={`inline-block whitespace-nowrap px-3 py-1.5 rounded-full transition ${
+        className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-3 py-1.5 rounded-full transition ${
           isActive
-            ? "bg-black/10 dark:bg-white/15 text-neutral-950 dark:text-white font-medium underline underline-offset-4"
-            : "text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
+            ? "woodland-selected underline underline-offset-4"
+            : "woodland-ink hover:bg-black/5 dark:hover:bg-white/5"
         }`}
       >
         {children}
@@ -183,16 +183,16 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#e9ecea] dark:bg-neutral-950 pt-6 pb-8 px-3 sm:px-6 transition-colors duration-300">
-      <div className="mx-auto max-w-7xl rounded-3xl bg-white text-neutral-950 dark:bg-[#0b0d0c] dark:text-white p-8 sm:p-12 shadow-2xl border border-black/10 dark:border-white/10">
+    <footer className="w-full woodland-page pt-6 pb-8 px-3 sm:px-6 transition-colors duration-300">
+      <div className="mx-auto max-w-7xl rounded-3xl woodland-surface p-8 sm:p-12 shadow-2xl border border-black/10 dark:border-white/10">
         {/* Top Row: Newsletter & Navigation Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-black/10 dark:border-white/10">
           {/* Left: Stay connected to the earth */}
           <div className="lg:col-span-6 space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-neutral-950 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-tight woodland-ink ">
               {footer.stayConnected || "Stay connected to the earth."}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-md leading-relaxed">
+            <p className="woodland-copy woodland-ink max-w-md woodland-line">
               {footer.newsletterSub ||
                 "Receive updates on our woodland restoration progress and be the first to know about upcoming community stewardship events."}
             </p>
@@ -206,48 +206,48 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={footer.emailPlaceholder || "Enter your email"}
                 aria-label={footer.emailPlaceholder || "Enter your email"}
-                className="flex-1 rounded-full bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-neutral-950 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-black/20 dark:bg-white/10 dark:border-white/15 dark:text-white dark:placeholder-neutral-400 dark:focus:ring-white/40"
+                className="flex-1 rounded-full woodland-field border px-4 py-2.5 woodland-copy woodland-ink placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-black/20 dark:placeholder-neutral-400 dark:focus:ring-white/40"
               />
               <button
                 type="submit"
-                className="min-h-[44px] rounded-full bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-6 py-2.5 text-sm font-medium transition shrink-0"
+                className="min-h-[44px] rounded-full woodland-action px-6 py-2.5 woodland-copy font-normal transition shrink-0"
               >
                 {footer.subscribe || "Subscribe"}
               </button>
             </form>
             {subscribed && (
-              <p className="text-xs text-emerald-700 dark:text-emerald-300">
+              <p className="woodland-copy woodland-ink ">
                 {footer.subscribedMsg || "Thank you for subscribing!"}
               </p>
             )}
           </div>
 
           {/* Right: 3 Menu Columns */}
-          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs sm:text-sm">
+          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 woodland-copy ">
             <div className="space-y-2.5">
-              <h3 className="text-neutral-950 dark:text-white font-medium">
+              <h3 className="woodland-ink font-normal">
                 {footer.menuTitle || "Menu"}
               </h3>
-              <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
+              <ul className="space-y-2 woodland-ink ">
                 <li>
-                  <Link to="/" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/" className="woodland-ink transition">
                     {nav.home || "Home"}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/about" className="woodland-ink transition">
                     {nav.about || "About"}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/ecosystem" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/ecosystem" className="woodland-ink transition">
                     {nav.ecosystem || "Ecosystem"}
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/naturalburial"
-                    className="hover:text-neutral-950 dark:hover:text-white transition"
+                    className="woodland-ink transition"
                   >
                     {nav.naturalBurial || "Natural Burial"}
                   </Link>
@@ -256,22 +256,22 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="text-neutral-950 dark:text-white font-medium">
+              <h3 className="woodland-ink font-normal">
                 {footer.resourceTitle || "Resources"}
               </h3>
-              <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
+              <ul className="space-y-2 woodland-ink ">
                 <li>
-                  <Link to="/gallery" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/gallery" className="woodland-ink transition">
                     {nav.gallery || "Gallery"}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/map" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/map" className="woodland-ink transition">
                     {nav.map || "Map"}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contacts" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/contacts" className="woodland-ink transition">
                     {nav.contact || "Contact"}
                   </Link>
                 </li>
@@ -279,22 +279,22 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="text-neutral-950 dark:text-white font-medium">
+              <h3 className="woodland-ink font-normal">
                 {footer.otherTitle || "Legal & Info"}
               </h3>
-              <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
+              <ul className="space-y-2 woodland-ink ">
                 <li>
-                  <Link to="/about" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/about" className="woodland-ink transition">
                     {footer.privacyPolicy || "Privacy Policy"}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contacts" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/contacts" className="woodland-ink transition">
                     {footer.termsAndService || "Terms & Service"}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="hover:text-neutral-950 dark:hover:text-white transition">
+                  <Link to="/about" className="woodland-ink transition">
                     {footer.cookiesSetting || "Accessibility"}
                   </Link>
                 </li>
@@ -304,19 +304,19 @@ export function Footer() {
         </div>
 
         {/* Bottom Row: Brand, Address, Copyright & Socials */}
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 woodland-copy woodland-ink ">
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/"
-              className="flex items-center gap-2 text-neutral-950 dark:text-white font-medium text-sm"
+              className="flex items-center gap-2 woodland-ink font-normal woodland-copy"
             >
-              <TbTrees className="text-lg text-emerald-700 dark:text-emerald-400" />
+              <TbTrees className="text-lg woodland-ink " />
               <span>{commonText.brandName || "Woodland"}</span>
             </Link>
             <span>•</span>
             <p>{footer.address || "Head Of St Margarets Bay, NS B3Z 2C9"}</p>
             <span>•</span>
-            <p>{footer.copyright || "© 2024 SMU, CSCI 3428 Group25G"}</p>
+            <p>{footer.copyright || "© 2026 SMU, CSCI 3428 DEFCON"}</p>
           </div>
 
           {/* Socials */}
@@ -327,7 +327,7 @@ export function Footer() {
               rel="noopener noreferrer"
               aria-label={t("common.footer.facebook")}
               data-cy="footer-facebook"
-              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
+              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full woodland-action transition"
             >
               <FaFacebook size={18} />
             </a>
@@ -337,7 +337,7 @@ export function Footer() {
               rel="noopener noreferrer"
               aria-label={t("common.footer.instagram")}
               data-cy="footer-instagram"
-              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
+              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full woodland-action transition"
             >
               <FaSquareInstagram size={18} />
             </a>
@@ -347,7 +347,7 @@ export function Footer() {
               rel="noopener noreferrer"
               aria-label={t("common.footer.youtube")}
               data-cy="footer-youtube"
-              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/5 hover:bg-black/10 text-neutral-800 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition"
+              className="inline-grid place-items-center min-w-[44px] min-h-[44px] p-2 rounded-full woodland-action transition"
             >
               <FaYoutube size={18} />
             </a>

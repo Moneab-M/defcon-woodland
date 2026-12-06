@@ -113,53 +113,53 @@ function WeatherWidget({ weatherText, imageAlts }) {
 
   return (
     <section className="w-full h-full">
-      <div className="h-full rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#151816] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+      <div className="h-full rounded-2xl border border-black/10 dark:border-white/10 p-6 sm:p-8 shadow-sm flex flex-col justify-between woodland-surface">
         <div>
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <h3 className="text-xl font-medium flex items-center gap-2 text-neutral-900 dark:text-white">
-              <FaMapMarkerAlt className="text-emerald-800 dark:text-emerald-400" />
+            <h3 className="text-xl font-normal flex items-center gap-2 woodland-line">
+              <FaMapMarkerAlt className="" />
               <span>{weatherText?.title || "Weather"}</span> —{" "}
-              <span className="text-neutral-500 dark:text-neutral-300">
+              <span className="">
                 {locationLabel}
               </span>
             </h3>
             <button
               type="button"
               onClick={requestLocation}
-              className="text-xs sm:text-sm px-4 py-1.5 rounded-full border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/10 transition"
+              className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] px-4 py-1.5 rounded-full border transition woodland-action woodland-line"
             >
               {weatherText?.useMyLocation || "Use my location"}
             </button>
           </div>
 
-          <div className="mt-6 text-sm text-neutral-600 dark:text-neutral-300">
+          <div className="mt-6 text-[length:max(18px,1rem)] woodland-line">
             {loading && (
               <p>{weatherText?.loading || "Loading current conditions…"}</p>
             )}
             {!loading && errorMessage && <p>{errorMessage}</p>}
             {!loading && !errorMessage && data && (
-              <div className="grid grid-cols-3 gap-4 pt-2">
-                <div className="p-3 rounded-xl bg-[#f4f6f4] dark:bg-black/30">
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div className="p-3 rounded-xl woodland-surface">
+                  <div className="text-[length:max(18px,1rem)] woodland-line">
                     {weatherText?.temperature || "Temperature"}
                   </div>
-                  <div className="text-xl font-semibold text-neutral-900 dark:text-white mt-1">
+                  <div className="text-xl font-normal mt-1 woodland-line">
                     {Math.round(data.temp)}°C
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f4f6f4] dark:bg-black/30">
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                <div className="p-3 rounded-xl woodland-surface">
+                  <div className="text-[length:max(18px,1rem)] woodland-line">
                     {weatherText?.wind || "Wind"}
                   </div>
-                  <div className="text-xl font-semibold text-neutral-900 dark:text-white mt-1">
+                  <div className="text-xl font-normal mt-1 woodland-line">
                     {Math.round(data.wind)} km/h
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f4f6f4] dark:bg-black/30">
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                <div className="p-3 rounded-xl woodland-surface">
+                  <div className="text-[length:max(18px,1rem)] woodland-line">
                     {weatherText?.timezone || "Timezone"}
                   </div>
-                  <div className="text-sm font-medium text-neutral-900 dark:text-white mt-1 truncate">
+                  <div className="text-[length:max(18px,1rem)] font-normal mt-1 woodland-line">
                     {data.tz}
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export default function Home({ sectionRecordings }) {
 
   return (
     <div
-      className="min-h-screen bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100"
+      className="min-h-screen woodland-page"
       data-cy="home-page"
     >
       {/* ============================ [H3] HERO (Rooted Theme) ============================ */}
@@ -225,42 +225,28 @@ export default function Home({ sectionRecordings }) {
         style={{ backgroundImage: `url(${image})` }}
       >
         {/* Atmospheric mist gradient: soft white mist at top, forest depth at bottom */}
-        <div
-          className="absolute inset-0 pointer-events-none hidden dark:block"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.68) 38%, rgba(16,28,22,0.55) 78%, rgba(10,12,11,1) 100%)",
-          }}
-        />
-        {/* Light mode: mist fades into the light "About" section instead of black */}
-        <div
-          className="absolute inset-0 pointer-events-none dark:hidden"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.7) 38%, rgba(238,241,238,0.62) 78%, rgba(238,241,238,1) 100%)",
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none woodland-photo-overlay" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 pt-10 sm:pt-14 text-center">
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-neutral-700 font-medium mb-3">
+          <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] uppercase tracking-[0.22em] font-normal mb-3 woodland-line">
             {pageText.heroBadge || "ST. MARGARET'S BAY STEWARDSHIP"}
           </p>
 
           {/* Editorial Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-neutral-950 leading-[1.08] whitespace-pre-line">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight whitespace-pre-line woodland-line">
             {pageText.heroHeadline ||
               "Rooted in purpose,\ngrowing for tomorrow."}
           </h1>
 
           {/* Subtitle / Welcome line (preserves baseline test string in English) */}
-          <p data-cy="home-welcome" className="mt-4 text-base sm:text-xl font-medium text-neutral-900">
+          <p data-cy="home-welcome" className="mt-4 text-[length:max(18px,1rem)] sm:text-xl font-normal woodland-line">
             {welcomePrefix}{" "}
-            <span className="underline decoration-emerald-800/60 underline-offset-4">
+            <span className="underline decoration-current underline-offset-4">
               {welcomeHighlight}
             </span>
           </p>
 
-          <div className="mt-3 max-w-xl mx-auto grid grid-cols-[auto_1fr] items-center gap-x-2 text-sm sm:text-base text-neutral-800 [&>div]:contents [&>div>p]:order-last [&>div>p]:col-span-2">
+          <div className="mt-3 max-w-xl mx-auto grid grid-cols-[auto_1fr] items-center gap-x-2 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] [&>div]:contents [&>div>p]:order-last [&>div>p]:col-span-2 woodland-line">
             <SectionAudioButton
               pageId="home"
               sectionId="hero"
@@ -275,13 +261,13 @@ export default function Home({ sectionRecordings }) {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
               href="/contacts"
-              className="rounded-full bg-black text-white px-7 py-3 text-xs sm:text-sm font-medium shadow-md hover:bg-neutral-800 transition"
+              className="rounded-full px-7 py-3 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] font-normal shadow-md transition woodland-action woodland-line"
             >
               {pageText.joinCommunityBtn || "Join Community"}
             </a>
             <a
               href="#our-impact"
-              className="rounded-full bg-white text-neutral-950 px-7 py-3 text-xs sm:text-sm font-medium shadow-md border border-black/10 hover:bg-neutral-100 transition"
+              className="rounded-full px-7 py-3 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] font-normal shadow-md border transition woodland-action woodland-line"
             >
               {pageText.seeImpactBtn || "See Our Impact"}
             </a>
@@ -302,12 +288,12 @@ export default function Home({ sectionRecordings }) {
       </section>
 
       {/* ======================= DARK "ABOUT US / WHAT WE DO" SECTION ======================== */}
-      <section className="relative bg-[#eef1ee] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-20 sm:py-24 px-6 overflow-hidden">
+      <section className="relative py-20 sm:py-24 px-6 overflow-hidden woodland-surface">
         <PineWatermark />
 
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="mb-6 flex flex-wrap items-center gap-3">
-            <h2 className="text-[11px] uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
+            <h2 className="text-[length:max(18px,1rem)] uppercase tracking-[0.2em] woodland-line">
               {hasBatchNarration ? pageText.whatWeDoHeading : pageText.aboutLabel}
             </h2>
             {hasBatchNarration && (
@@ -315,11 +301,11 @@ export default function Home({ sectionRecordings }) {
             )}
           </div>
 
-          <p className="text-2xl sm:text-3xl lg:text-[34px] font-normal leading-[1.32] text-neutral-950 dark:text-white max-w-4xl">
+          <p className="text-2xl sm:text-3xl lg:text-[34px] font-normal max-w-4xl woodland-line">
             {pageText.missionStatement}
           </p>
 
-          <p className="mt-6 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl">
+          <p className="mt-6 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] max-w-3xl woodland-line">
             {pageText.missionSubtext}
           </p>
 
@@ -331,16 +317,16 @@ export default function Home({ sectionRecordings }) {
               <div
                 key={card.id || i}
                 data-cy={`home-card-${card.id}`}
-                className="bg-white dark:bg-[#151816] border border-black/[0.08] dark:border-white/[0.08] p-7 sm:p-8 flex flex-col justify-between min-h-[220px] hover:border-black/25 dark:hover:border-white/25 transition"
+                className="border border-black/[0.08] dark:border-white/[0.08] p-7 sm:p-8 flex flex-col justify-between min-h-[220px] hover:border-black/25 dark:hover:border-white/25 transition woodland-surface"
               >
                 <div>
-                  <p className="text-[11px] uppercase tracking-widest text-emerald-700 dark:text-emerald-400/80 mb-1">
+                  <p className="text-[length:max(18px,1rem)] uppercase tracking-widest mb-1 woodland-line">
                     {card.subtitle}
                   </p>
-                  <h3 className="text-lg sm:text-xl font-normal text-neutral-950 dark:text-white mb-3">
+                  <h3 className="text-lg sm:text-xl font-normal mb-3 woodland-line">
                     {card.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] woodland-line">
                     {card.description}
                   </p>
                 </div>
@@ -384,20 +370,20 @@ export default function Home({ sectionRecordings }) {
       {/* ===================== STEWARDSHIP QUOTE & OUR IMPACT SECTION ==================== */}
       <section
         id="our-impact"
-        className="bg-[#f4f6f4] dark:bg-[#111413] pt-14 pb-16 px-6"
+        className="pt-14 pb-16 px-6 woodland-surface"
       >
         {/* Quote Card (top of right panel in theme image) */}
-        <div className="mx-auto max-w-4xl bg-white dark:bg-[#171a18] rounded-2xl p-5 sm:p-6 shadow-sm border border-black/5 dark:border-white/10 flex flex-col sm:flex-row items-center gap-6 mb-16">
+        <div className="mx-auto max-w-4xl rounded-2xl p-5 sm:p-6 shadow-sm border border-black/5 dark:border-white/10 flex flex-col sm:flex-row items-center gap-6 mb-16 woodland-surface">
           <img
             src={quotePhoto}
             alt=""
             className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover shrink-0"
           />
           <div>
-            <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-200 leading-relaxed italic">
+            <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] italic woodland-line">
               {pageText.quoteText}
             </p>
-            <p className="mt-3 text-xs font-medium text-neutral-500 dark:text-neutral-400">
+            <p className="mt-3 text-[length:max(18px,1rem)] font-normal woodland-line">
               — {pageText.quoteAuthor}
             </p>
           </div>
@@ -405,13 +391,13 @@ export default function Home({ sectionRecordings }) {
 
         {/* Misty Impact Header */}
         <div className="mx-auto max-w-6xl text-center py-8 px-4 rounded-3xl bg-gradient-to-b from-neutral-200/70 via-neutral-300/40 to-transparent dark:from-white/5 dark:via-white/[0.02] dark:to-transparent">
-          <p className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-2">
+          <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] uppercase tracking-[0.22em] mb-2 woodland-line">
             {pageText.impactLabel || "OUR IMPACT"}
           </p>
-          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-neutral-900 dark:text-white">
+          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight woodland-line">
             {pageText.impactHeading || "Measurable change, organic growth."}
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-lg mx-auto">
+          <p className="mt-2 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] max-w-lg mx-auto woodland-line">
             {pageText.impactSubtitle}
           </p>
 
@@ -419,10 +405,10 @@ export default function Home({ sectionRecordings }) {
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-black/10 dark:divide-white/10">
             {stats.map((st, idx) => (
               <div key={idx} className="py-4 px-4 text-center">
-                <div className="text-2xl sm:text-4xl font-normal text-neutral-950 dark:text-white tracking-tight">
+                <div className="text-2xl sm:text-4xl font-normal tracking-tight woodland-line">
                   {st.value}
                 </div>
-                <div className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <div className="mt-1 text-[length:max(18px,1rem)] woodland-line">
                   {st.label}
                 </div>
               </div>
@@ -435,13 +421,13 @@ export default function Home({ sectionRecordings }) {
       <section className="py-16 px-6 mx-auto max-w-6xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-2">
+            <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] uppercase tracking-[0.22em] mb-2 woodland-line">
               {pageText.articlesLabel || "LATEST EVENTS & STORIES"}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-950 dark:text-white">
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight woodland-line">
               {pageText.articlesSubheading || "Grow with Woodland."}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] mt-1 woodland-line">
               {pageText.articlesHeading || "Relevant Articles"} —{" "}
               {pageText.articlesIntro}
             </p>
@@ -449,7 +435,7 @@ export default function Home({ sectionRecordings }) {
 
           <a
             href="/ecosystem"
-            className="self-start sm:self-auto rounded-full bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 text-xs font-medium hover:opacity-90 transition shrink-0"
+            className="self-start sm:self-auto rounded-full px-5 py-2.5 text-[length:max(18px,1rem)] font-normal transition shrink-0 woodland-action woodland-line"
           >
             {pageText.exploreAllBtn || "Explore Ecosystem"}
           </a>
@@ -462,7 +448,7 @@ export default function Home({ sectionRecordings }) {
             return (
               <div
                 key={art.id || idx}
-                className="group relative h-[380px] rounded-2xl overflow-hidden shadow-md border border-black/10 dark:border-white/10 flex flex-col justify-between p-5"
+                className="group relative min-h-[380px] rounded-2xl overflow-hidden shadow-md border border-black/10 dark:border-white/10 flex flex-col justify-between p-5"
               >
                 <img
                   src={bgImg}
@@ -474,18 +460,18 @@ export default function Home({ sectionRecordings }) {
 
                 {/* Top-left date pill */}
                 <div className="relative z-10">
-                  <span className="inline-block rounded-md bg-white/95 text-neutral-900 px-3 py-1 text-[11px] font-medium shadow">
+                  <span className="inline-block rounded-md woodland-surface px-3 py-1 text-[length:max(18px,1rem)] font-normal shadow woodland-line">
                     {art.date}
                   </span>
                 </div>
 
                 {/* Bottom content + white pill CTA */}
-                <div className="relative z-10 flex flex-col gap-3">
+                <div className="relative z-10 flex flex-col gap-3 woodland-surface rounded-xl p-3">
                   <div>
-                    <h3 className="text-lg sm:text-xl font-medium text-white leading-snug">
+                    <h3 className="text-lg sm:text-xl font-normal woodland-line">
                       {art.title}
                     </h3>
-                    <p className="mt-1.5 text-xs text-neutral-200 leading-relaxed line-clamp-3">
+                    <p className="mt-1.5 text-[length:max(18px,1rem)] woodland-line">
                       {art.description}
                     </p>
                   </div>
@@ -494,7 +480,7 @@ export default function Home({ sectionRecordings }) {
                       href={art.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full bg-white text-neutral-950 px-4 py-1.5 text-xs font-medium shadow hover:bg-neutral-200 transition"
+                      className="rounded-full px-4 py-1.5 text-[length:max(18px,1rem)] font-normal shadow transition woodland-action woodland-line"
                     >
                       {art.cta || commonText.tts?.readMore || "Read More"}
                     </a>
@@ -516,12 +502,12 @@ export default function Home({ sectionRecordings }) {
 
           {/* Featured species column */}
           <div className="lg:col-span-5">
-            <div className="h-full rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#151816] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div className="h-full rounded-2xl border border-black/10 dark:border-white/10 p-6 sm:p-8 shadow-sm flex flex-col justify-between woodland-surface">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-1">
+                <p className="text-[length:max(18px,1rem)] uppercase tracking-[0.2em] mb-1 woodland-line">
                   SPOTLIGHT
                 </p>
-                <h2 className="text-2xl font-medium text-neutral-900 dark:text-white mb-4">
+                <h2 className="text-2xl font-normal mb-4 woodland-line">
                   {featuredSpecies.sectionTitle || "Featured Species"}
                 </h2>
 
@@ -533,13 +519,13 @@ export default function Home({ sectionRecordings }) {
                     className="mb-4 h-44 w-full rounded-xl object-cover"
                   />
                 )}
-                <div className="rounded-xl bg-[#f4f6f4] dark:bg-black/40 p-4 border border-black/5 dark:border-white/5">
+                <div className="rounded-xl p-4 border border-black/5 dark:border-white/5 woodland-surface">
                   <div className="flex flex-wrap items-start gap-4">
                     <div>
-                      <h3 className="text-lg font-medium text-neutral-900 dark:text-white">
+                      <h3 className="text-lg font-normal woodland-line">
                         {featuredName}
                       </h3>
-                      <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-1 leading-relaxed">
+                      <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] mt-1 woodland-line">
                         {featuredSpecies.shortDesc}
                       </p>
                     </div>
@@ -555,7 +541,7 @@ export default function Home({ sectionRecordings }) {
                 label={`${featuredSpecies.learnMore || commonText.tts?.learnMore}: ${featuredName}`}
                 onClick={(event) => setFeaturedOpener(event.currentTarget)}
                 data-cy="detail-open-featured-yellow-birch"
-                className="mt-6 w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs sm:text-sm font-medium hover:opacity-90 transition"
+                className="mt-6 w-full py-2.5 rounded-full text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] font-normal transition woodland-action woodland-line"
               >
                 {featuredSpecies.learnMore ||
                   commonText.tts?.learnMore ||
@@ -571,34 +557,28 @@ export default function Home({ sectionRecordings }) {
         className="relative w-full py-24 px-6 mt-8 bg-cover bg-center overflow-hidden"
         style={{ backgroundImage: `url(${image})` }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.95) 0%, rgba(233,236,234,0.78) 50%, rgba(233,236,234,0.95) 100%)",
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none woodland-photo-overlay" aria-hidden="true" />
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <p className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-neutral-600 mb-3">
+          <p className="text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] uppercase tracking-[0.22em] mb-3 woodland-line">
             {pageText.ctaSection?.badge || "READY TO LEAVE YOUR MARK?"}
           </p>
-          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-neutral-950 leading-snug">
+          <h2 className="text-2xl sm:text-4xl font-normal tracking-tight woodland-line">
             {pageText.ctaSection?.heading ||
               "Join our mission to restore nature's balance and secure a sustainable future."}
           </h2>
-          <p className="mt-3 text-xs sm:text-sm text-neutral-700 max-w-xl mx-auto">
+          <p className="mt-3 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] max-w-xl mx-auto woodland-line">
             {pageText.ctaSection?.subtitle}
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href="/contacts"
-              className="rounded-full bg-black text-white px-6 py-2.5 text-xs sm:text-sm font-medium shadow hover:bg-neutral-800 transition"
+              className="rounded-full px-6 py-2.5 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] font-normal shadow transition woodland-action woodland-line"
             >
               {pageText.joinCommunityBtn || "Join Community"}
             </a>
             <a
               href="/about"
-              className="rounded-full bg-white text-neutral-900 px-6 py-2.5 text-xs sm:text-sm font-medium shadow border border-black/10 hover:bg-neutral-100 transition"
+              className="rounded-full px-6 py-2.5 text-[length:max(18px,1rem)] sm:text-[length:max(18px,1rem)] font-normal shadow border transition woodland-action woodland-line"
             >
               {pageText.seeImpactBtn || "See Our Impact"}
             </a>

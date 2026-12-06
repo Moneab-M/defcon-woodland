@@ -50,9 +50,9 @@ const Ecosystem = ({ sectionRecordings }) => {
     return <NarrationButton label={`${action}: ${heading}`} playing={playing} aria-pressed={playing} tone={tone} onClick={() => toggleMikmaqSpeech(speechId, text)} />;
   };
   const pillarIcons = {
-    flora: <PiPlantFill className="text-emerald-700 dark:text-emerald-400 text-4xl" />,
-    fauna: <IoPaw className="text-amber-600 dark:text-amber-400 text-4xl" />,
-    fungi: <TbMushroomFilled className="text-stone-500 dark:text-stone-300 text-4xl" />,
+    flora: <PiPlantFill className="woodland-ink  text-4xl" />,
+    fauna: <IoPaw className="woodland-ink  text-4xl" />,
+    fungi: <TbMushroomFilled className="woodland-ink  text-4xl" />,
   };
 
   const speciesCards = [
@@ -82,7 +82,7 @@ const Ecosystem = ({ sectionRecordings }) => {
 
   return (
     <div
-      className="min-h-screen bg-[#f4f6f4] text-neutral-900 dark:bg-[#0d0f0e] dark:text-neutral-100"
+      className="woodland-content min-h-screen woodland-page"
       data-cy="ecosystem-page"
     >
       {/* Misty Hero Header */}
@@ -90,39 +90,26 @@ const Ecosystem = ({ sectionRecordings }) => {
         className="relative w-full bg-cover bg-center -mt-20 pt-28 pb-16 px-6"
         style={{ backgroundImage: `url(${fern})` }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none hidden dark:block"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.75) 55%, rgba(10,12,11,1) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none dark:hidden"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(244,246,244,0.92) 0%, rgba(244,246,244,0.75) 55%, rgba(238,241,238,1) 100%)",
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none woodland-photo-overlay" />
         <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-700 mb-2">
+          <p className="woodland-copy uppercase tracking-[0.22em] woodland-ink mb-2">
             {pageText.badge || "BIODIVERSITÉ & HABITATS"}
           </p>
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 text-neutral-900">
-            <TbTrees className="text-emerald-900 text-4xl sm:text-5xl" />
-            <h1 className="text-4xl sm:text-6xl font-normal tracking-tight text-neutral-950">
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 woodland-ink">
+            <TbTrees className="woodland-ink text-4xl sm:text-5xl" />
+            <h1 className="text-4xl sm:text-6xl font-normal tracking-tight woodland-ink">
               {title}
             </h1>
             {narration("intro", pageText.intro, title, "light")}
           </div>
-          <p className="mt-4 text-sm sm:text-lg text-neutral-800 max-w-3xl mx-auto leading-relaxed">
+          <p className="mt-4 woodland-copy sm:text-lg woodland-ink max-w-3xl mx-auto woodland-line">
             {pageText.intro}
           </p>
         </div>
       </section>
 
       {/* Dark Rooted Section: Lake Showcase + Interactive Species Cards */}
-      <section className="bg-[#eef1ee] text-neutral-950 dark:bg-[#0a0c0b] dark:text-white py-16 sm:py-20 px-6">
+      <section className="woodland-page py-16 sm:py-20 px-6">
         <div className="mx-auto max-w-6xl space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
@@ -133,21 +120,21 @@ const Ecosystem = ({ sectionRecordings }) => {
               />
             </div>
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
+              <p className="woodland-copy uppercase tracking-[0.2em] woodland-ink ">
                 {pageText.badge || "BIODIVERSITY & HABITATS"}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-normal leading-snug text-neutral-950 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-normal woodland-line woodland-ink ">
                 {pageText.keyFeaturesHeading || "Key features of our ecosystem:"}
               </h2>
-              <ul className="space-y-4 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              <ul className="space-y-4 woodland-copy woodland-ink  woodland-line">
                 {features.map((feat, idx) => (
                   <li
                     key={feat.id || idx}
-                    className="p-4 rounded-xl bg-white dark:bg-[#151816] border border-black/10 dark:border-white/10"
+                    className="p-4 rounded-xl woodland-surface border border-black/10 dark:border-white/10"
                   >
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 [&>div:nth-child(2)]:contents [&>div:nth-child(2)>p]:col-span-2">
                       <div>
-                        <strong className="text-neutral-950 dark:text-white font-medium">
+                        <strong className="woodland-ink  font-normal">
                           {feat.label}
                         </strong>{" "}
                         <span>{feat.text}</span>
@@ -181,15 +168,15 @@ const Ecosystem = ({ sectionRecordings }) => {
                 )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
 
-                <div className="pointer-events-none relative z-10 flex justify-end text-right text-white [&_button]:pointer-events-auto">
+                <div className="pointer-events-none relative z-10 flex justify-end text-right woodland-ink [&_button]:pointer-events-auto">
                   {narration(sp.id, sp.text, sp.title, "lightImage")}
                 </div>
 
-                <div className="pointer-events-none relative z-10">
-                  <h3 className="text-xl font-medium text-white mb-1.5">
+                <div className="pointer-events-none relative z-10 woodland-photo-copy rounded-xl p-3">
+                  <h3 className="text-xl font-normal woodland-ink mb-1.5">
                     {sp.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+                  <p className="woodland-copy woodland-ink woodland-line">
                     {sp.text}
                   </p>
                 </div>
@@ -205,7 +192,7 @@ const Ecosystem = ({ sectionRecordings }) => {
           {pillars.map((pillar, idx) => (
             <div
               key={pillar.id || idx}
-              className="bg-white text-neutral-950 dark:bg-[#151816] dark:text-white p-8 rounded-2xl border border-black/10 dark:border-white/10 shadow-md flex flex-col justify-between min-h-[240px]"
+              className="woodland-surface p-8 rounded-2xl border border-black/10 dark:border-white/10 shadow-md flex flex-col justify-between min-h-[240px]"
             >
               <div>
                 <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 [&>div]:contents [&>div>p]:col-span-2">
@@ -214,7 +201,7 @@ const Ecosystem = ({ sectionRecordings }) => {
                       title={pillar.title}
                       data-cy={`detail-open-${pillar.id}`}
                       onClick={(event) => setSelection({ id: pillar.id, opener: event.currentTarget })}
-                      className="inline-flex items-center gap-2 justify-self-start rounded-lg px-1.5 hover:bg-black/5 dark:hover:bg-white/10"
+                      className="inline-flex items-center gap-2 justify-self-start rounded-lg px-1.5 woodland-action"
                     >
                       <span aria-hidden="true">{pillarIcons[pillar.id]}</span>
                       {pillarImages[pillar.id] && (
@@ -226,10 +213,10 @@ const Ecosystem = ({ sectionRecordings }) => {
                   )}
                   {narration(pillar.id, pillar.text, pillar.title)}
                 </div>
-                <h3 className="text-2xl font-normal text-neutral-950 dark:text-white mb-3">
+                <h3 className="text-2xl font-normal woodland-ink  mb-3">
                   {pillar.title}
                 </h3>
-                <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                <p className="woodland-copy woodland-ink  woodland-line">
                   {pillar.text}
                 </p>
               </div>

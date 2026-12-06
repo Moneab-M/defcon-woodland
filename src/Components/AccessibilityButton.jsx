@@ -21,7 +21,7 @@ const AccessibilityButton = () => {
         aria-controls="accessibility-panel"
         data-cy="settings-button"
         onClick={() => setIsOpen((open) => !open)}
-        className="fixed bottom-5 right-5 z-50 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 border border-white/20 dark:border-black/15 p-3.5 rounded-full shadow-xl hover:scale-105 transition"
+        className="fixed bottom-5 right-5 z-50 woodland-settings-toggle p-3.5 rounded-full shadow-xl hover:scale-105 transition"
       >
         <FiSettings size={22} aria-hidden="true" />
       </button>

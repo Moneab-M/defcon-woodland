@@ -21,6 +21,7 @@ export function PrerecordedAudioProvider({ children }) {
   const active = useRef(null);
   const [activeId, setActiveId] = useState(null);
   const [playingId, setPlayingId] = useState(null);
+  const [pausedId, setPausedId] = useState(null);
   const [unavailableId, setUnavailableId] = useState(null);
   const [currentTime, setCurrentTime] = useState(0);
 
@@ -32,12 +33,13 @@ export function PrerecordedAudioProvider({ children }) {
       attempt.release?.();
       setActiveId(null);
       setPlayingId(null);
+      setPausedId(null);
       setCurrentTime(0);
     }
     setUnavailableId((previous) => (id === undefined || previous === id ? null : previous));
   }, []);
 
-  const start = useCallback((id, play, { onUnavailable, restart = false } = {}) => {
+  const start = useCallback((id, play, { onUnavailable, onEnded, restart = false } = {}) => {
     const sameAttempt = active.current?.id === id;
     stop();
     if (sameAttempt && !restart) return;
@@ -64,6 +66,7 @@ export function PrerecordedAudioProvider({ children }) {
       if (active.current !== attempt) return;
       stop(id);
       if (failed) markUnavailable();
+      else onEnded?.();
     };
 
     try {
@@ -76,7 +79,9 @@ export function PrerecordedAudioProvider({ children }) {
   const toggle = useCallback((id, src, options) => {
     start(id, src ? (attempt, started, suspended, finish) => {
       // A media element belongs to a single attempt, including across retries.
-      const audio = new Audio();
+      const audio = options?.mediaElement || new Audio();
+      attempt.audio = audio;
+      if (Number.isFinite(options?.volume)) audio.volume = Math.max(0, Math.min(1, options.volume));
       attempt.release = () => {
         audio.onended = audio.onerror = audio.onplaying = audio.onwaiting = audio.onpause = audio.ontimeupdate = null;
         audio.pause();
@@ -85,15 +90,51 @@ export function PrerecordedAudioProvider({ children }) {
       };
       audio.onended = () => finish(false);
       audio.onerror = () => finish(true);
-      audio.onplaying = started;
+      audio.onplaying = () => { if (!attempt.paused) started(); };
       audio.onwaiting = audio.onpause = suspended;
       audio.ontimeupdate = () => {
         if (active.current === attempt) setCurrentTime(audio.currentTime || 0);
       };
       audio.src = src;
-      audio.play()?.then(started, () => finish(true));
+      attempt.resume = () => {
+        attempt.paused = false;
+        setPausedId(null);
+        const run = (attempt.playRun || 0) + 1;
+        attempt.playRun = run;
+        try {
+          audio.play()?.then(
+            () => { if (attempt.playRun === run && !attempt.paused) started(); },
+            () => { if (attempt.playRun === run && !attempt.paused) finish(true); }
+          );
+        } catch { if (!attempt.paused) finish(true); }
+      };
+      attempt.resume();
     } : null, options);
   }, [start]);
+
+  // Scoped transport controls are opt-in; existing section and image buttons
+  // retain their original play/stop behaviour.
+  const pauseRecording = useCallback((id) => {
+    const attempt = active.current;
+    if (attempt?.id !== id || !attempt.audio) return false;
+    attempt.paused = true;
+    attempt.playRun = (attempt.playRun || 0) + 1;
+    attempt.audio.pause();
+    setPlayingId(null);
+    setPausedId(id);
+    return true;
+  }, []);
+  const resumeRecording = useCallback((id) => {
+    const attempt = active.current;
+    if (attempt?.id !== id || !attempt.audio) return false;
+    attempt.resume();
+    return true;
+  }, []);
+  const setRecordingVolume = useCallback((id, volume) => {
+    const attempt = active.current;
+    if (attempt?.id !== id || !attempt.audio || !Number.isFinite(volume)) return;
+    attempt.audio.volume = Math.max(0, Math.min(1, volume));
+  }, []);
 
   // Preserve only the existing Mi'kmaq browser speech. It shares ownership
   // and cleanup with recordings, but never supplies an EN/FR fallback.
@@ -133,8 +174,8 @@ export function PrerecordedAudioProvider({ children }) {
   useLayoutEffect(() => () => stop(), [language, stop]);
 
   const value = useMemo(
-    () => ({ activeId, playingId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause }),
-    [activeId, playingId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause]
+    () => ({ activeId, playingId, pausedId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause, pauseRecording, resumeRecording, setRecordingVolume }),
+    [activeId, playingId, pausedId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause, pauseRecording, resumeRecording, setRecordingVolume]
   );
 
   return (

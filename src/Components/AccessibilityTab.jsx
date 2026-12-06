@@ -65,20 +65,20 @@ const AccessibilityTab = () => {
   }, [textSize, contrast, lineSpace]);
 
   return (
-    <div className="fixed bottom-20 right-4 p-5 bg-white text-neutral-950 border border-black/10 dark:bg-[#121413] dark:text-white dark:border-white/15 shadow-2xl rounded-2xl z-50 w-72">
-      <h3 className="font-semibold text-base mb-3 tracking-wide">
+    <div className="woodland-settings fixed bottom-20 right-4 p-5 shadow-2xl rounded-2xl z-50">
+      <h3 className="font-normal mb-3 tracking-wide">
         {acc.settingsTitle || "Accessibility Settings"}
       </h3>
 
       {/* TEXT SIZE SELECTOR */}
-      <label htmlFor={`${id}-text-size`} className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
+      <label htmlFor={`${id}-text-size`} className="block mb-1">
         {acc.textSize || "Text Size:"}
       </label>
       <select
         id={`${id}-text-size`}
         value={textSize}
         onChange={(e) => setTextSize(e.target.value)}
-        className="mb-3 border border-black/15 dark:border-white/20 rounded-lg px-3 py-1.5 w-full bg-[#f4f6f4] text-neutral-950 dark:bg-neutral-900 dark:text-white text-sm"
+        className="mb-3 border rounded-lg px-3 py-1.5 w-full"
       >
         <option value="small">{acc.small || "Small"}</option>
         <option value="medium">{acc.medium || "Medium"}</option>
@@ -87,14 +87,14 @@ const AccessibilityTab = () => {
       </select>
 
       {/* CONTRAST SELECTOR */}
-      <label htmlFor={`${id}-contrast`} className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
+      <label htmlFor={`${id}-contrast`} className="block mb-1">
         {acc.contrast || "Contrast:"}
       </label>
       <select
         id={`${id}-contrast`}
         value={contrast}
         onChange={(e) => setContrast(e.target.value)}
-        className="mb-3 border border-black/15 dark:border-white/20 rounded-lg px-3 py-1.5 w-full bg-[#f4f6f4] text-neutral-950 dark:bg-neutral-900 dark:text-white text-sm"
+        className="mb-3 border rounded-lg px-3 py-1.5 w-full"
       >
         <option value="default">{acc.default || "Default"}</option>
         <option value="dark">{acc.darkMode || "Dark Mode"}</option>
@@ -103,14 +103,14 @@ const AccessibilityTab = () => {
       </select>
 
       {/* LINE SPACING SELECTOR */}
-      <label htmlFor={`${id}-line-spacing`} className="block text-xs text-neutral-600 dark:text-neutral-300 mb-1">
+      <label htmlFor={`${id}-line-spacing`} className="block mb-1">
         {acc.lineSpacing || "Line Spacing:"}
       </label>
       <select
         id={`${id}-line-spacing`}
         value={lineSpace}
         onChange={(e) => setLineSpace(e.target.value)}
-        className="border border-black/15 dark:border-white/20 rounded-lg px-3 py-1.5 w-full bg-[#f4f6f4] text-neutral-950 dark:bg-neutral-900 dark:text-white text-sm"
+        className="border rounded-lg px-3 py-1.5 w-full"
       >
         <option value="default">{acc.default || "Default"}</option>
         <option value="2">2</option>

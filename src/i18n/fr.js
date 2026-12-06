@@ -16,6 +16,8 @@
  *   proper names) stay unchanged unless a well-known French name exists.
  */
 
+import { treeAdventureFr } from "./treeAdventure";
+
 const fr = {
   // NEEDS REVIEW BY A FLUENT SPEAKER
   common: {
@@ -472,6 +474,7 @@ const fr = {
   // NEEDS REVIEW BY A FLUENT SPEAKER
   // Arbres parlants
   trees: {
+    adventure: treeAdventureFr,
     // NEEDS REVIEW BY A FLUENT SPEAKER
     // SCRUM-75 : après la lecture d'une affiche
     found: "Tu as trouvé cet arbre : {name}.",

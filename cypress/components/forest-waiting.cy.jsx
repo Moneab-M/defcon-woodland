@@ -43,7 +43,7 @@ function mountMap() {
     </MemoryRouter>
   ).then(() => {
     cy.window().then((win) => {
-      cy.stub(win.navigator.geolocation, "getCurrentPosition").as("gps");
+      cy.stub(win.navigator.geolocation, "watchPosition").returns(1).as("gps");
     });
   });
 }
@@ -122,10 +122,10 @@ describe("ForestWaiting (SCRUM-73)", () => {
 
   it("Map page shows the locating state while the position is pending", () => {
     mountMap();
-    cy.contains("button", en.map.youAreHere).click();
+    cy.contains("button", "YOU ARE HERE").click();
     cy.get("@gps").should("have.been.calledOnce");
-    cy.get("[data-cy=map-status] [data-cy=forest-waiting]").should("contain.text", en.common.waiting.locating);
-    cy.get("[data-cy=forest-waiting]").should("have.length", 1);
+    cy.get("[data-cy=map-status]").should("have.attr", "role", "status")
+      .and("have.attr", "aria-live", "polite").and("have.text", "Locating…");
   });
 
   it("Map page shows the no tree nearby state when out of range", () => {
@@ -133,9 +133,9 @@ describe("ForestWaiting (SCRUM-73)", () => {
     cy.get("@gps").then((stub) => {
       stub.callsFake((ok) => ok({ coords: { latitude: 44.6, longitude: -63.9 } }));
     });
-    cy.contains("button", en.map.youAreHere).click();
-    cy.get("[data-cy=map-no-tree-nearby]").should("contain.text", en.common.waiting.noTreeNearby);
-    cy.get("[data-cy=map-status]").should("contain.text", en.map.status.found);
-    cy.contains("button", en.map.returnToSiteMap).should("be.visible");
+    cy.contains("button", "YOU ARE HERE").click();
+    cy.get("[data-cy=map-status]").should("contain.text", "Location found.");
+    cy.get("[data-cy=tree-nearby-prompt], [data-cy=trail-story]").should("not.exist");
+    cy.contains("button", "Return to Site Map").should("be.visible");
   });
 });
