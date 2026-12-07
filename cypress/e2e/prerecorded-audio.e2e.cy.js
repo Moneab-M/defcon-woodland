@@ -1,3 +1,8 @@
+/**
+ * Production browser media playback, language transitions and failure feedback.
+ * Final release regression updates: Sharwen Ahmed (DEFCON)
+ * COTS: Cypress (https://docs.cypress.io/)
+ */
 const treeButton = () => cy.get('[data-cy="tree-audio-button"]');
 const treeStatus = () => cy.get('[data-cy="tree-audio-status"]');
 
@@ -93,6 +98,42 @@ describe("Production prerecorded audio", () => {
     verifyPlayback(2, "/audio/trees/yellow-birch-1_habitat_fr.mp3");
     cy.get("@speak").should("not.have.been.called");
   });
+  it("shows saved Mi'kmaq drafts and releases English narration without playing a fallback", () => {
+    cy.intercept("GET", "https://api.open-meteo.com/**", { statusCode: 503 });
+    cy.intercept("GET", "**/cms-api/v2/images/**", { body: { items: [] } });
+    cy.on("window:before:load", (win) => {
+      cy.spy(win.HTMLMediaElement.prototype, "play").as("nativePlay");
+      cy.spy(win.speechSynthesis, "speak").as("speak");
+    });
+    cy.visit("/");
+    const hero = () => cy.get("[data-cy=section-audio-home-hero]");
+    const notice = () => cy.get("[data-cy=language-notice]");
+    hero().click().should("have.attr", "data-narration-state", "playing");
+    verifyPlayback(0, "/audio/sections/home_hero_en.mp3");
+    cy.get("[data-cy=language-option-mic]").click().should("have.attr", "aria-pressed", "true");
+    verifyReleased(0);
+    notice().should("be.visible").and("contain.text", "unverified drafts");
+    cy.get("[data-cy=home-welcome]").should("contain.text", "Pjila'si wla");
+    hero().should("have.attr", "aria-disabled", "true").click({ scrollBehavior: "center" });
+    cy.get("@nativePlay").should("have.been.calledOnce");
+    cy.get("@speak").should("not.have.been.called");
+
+    cy.visit("/about");
+    cy.get("[data-cy=language-option-mic]").should("have.attr", "aria-pressed", "true");
+    notice().should("be.visible");
+    cy.get("[data-cy=image-audio-button-about]").should("have.attr", "aria-disabled", "true").click();
+    cy.get("[data-cy=image-audio-unavailable-about]").should("be.visible");
+    cy.get("@nativePlay").should("not.have.been.called");
+    cy.get("@speak").should("not.have.been.called");
+
+    cy.visit("/trees/yellow-birch-1");
+    notice().should("be.visible");
+    treeButton().should("have.attr", "aria-disabled", "true").click();
+    treeStatus().should("not.be.empty");
+    cy.get("@nativePlay").should("not.have.been.called");
+    cy.get("@speak").should("not.have.been.called");
+  });
+
 });
 
 function verifyPlayback(index, path) {

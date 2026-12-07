@@ -61,12 +61,16 @@ describe("Language confirmation", () => {
     cy.focused().should("have.attr", "data-cy", "language-option-fr");
   });
 
-  it("shows nothing for Mi'kmaq", () => {
+  it("shows the persistent draft notice when Mi'kmaq is selected", () => {
     mountApp("/about");
     cy.get('[data-cy="language-option-fr"]').click();
     cy.get('[data-cy="language-confirmation"]').should("exist");
     cy.get('[data-cy="language-option-mic"]').click();
     cy.get('[data-cy="language-confirmation"]').should("not.exist");
+    cy.get('[data-cy="language-notice"]').should("be.visible").and("contain.text", "unverified drafts");
+    cy.get('a[href="/gallery"]').first().click({ force: true });
+    cy.get('[data-cy="language-notice"]').should("be.visible");
+    cy.window().its("localStorage").invoke("getItem", "wc_selected_language").should("equal", "mic");
   });
 
   it("goes away on the next navigation", () => {

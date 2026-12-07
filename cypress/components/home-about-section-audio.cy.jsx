@@ -1,3 +1,4 @@
+import { MULTILINGUAL_CONTENT_STORE } from "../../src/content/multilingualContentStore";
 import { mount } from "cypress/react";
 import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 import LanguageSelector from "../../src/Components/LanguageSelector";
@@ -73,11 +74,11 @@ const narrationFaq = {
 
 const control = (page, section) => cy.get(`[data-cy="section-audio-${page}-${section}"]`);
 
-function mountPages(path, language, sectionRecordings = recordings, initialMikmaqVerified) {
+function mountPages(path, language, sectionRecordings = recordings) {
   cy.window().then((win) => win.localStorage.setItem("wc_selected_language", language));
   mount(
     <MemoryRouter initialEntries={[path]}>
-      <LanguageProvider initialMikmaqVerified={initialMikmaqVerified}>
+      <LanguageProvider>
         <PrerecordedAudioProvider>
           <header className="relative z-50">
             <LanguageSelector />
@@ -353,16 +354,19 @@ describe("About Story prerecorded narration", () => {
     cy.get("@speak").should("not.have.been.called");
   });
 
-  it("preserves the unverified Mi'kmaq About Story gate and stops the preceding recording", () => {
+  it("shows Mi'kmaq About Story drafts and stops the preceding recording", () => {
     const attempts = mockMedia();
-    mountPages("/about", "en", storyRecordings, false);
+    mountPages("/about", "en", storyRecordings);
     control("about", "spotlight-red-maple").click({ scrollBehavior: "center" })
       .should("have.attr", "aria-pressed", "true");
 
     cy.get('[data-cy="language-option-mic"]').click().should("have.attr", "aria-pressed", "true");
     cy.get('[data-cy^="about-story-"]').should("not.exist");
     cy.get('[data-cy^="section-audio-about-"]').should("have.length", 3);
-    cy.contains("h3", "[Mi'kmaq unavailable — unverified]").should("be.visible");
+    cy.contains(".woodland-copy", MULTILINGUAL_CONTENT_STORE.mic.about.species[0].name).should("be.visible");
+    cy.get('[data-cy="image-audio-button-about"]')
+      .should("have.attr", "aria-disabled", "true").click({ scrollBehavior: "center" });
+    cy.get('[data-cy="image-audio-unavailable-about"]').should("be.visible");
     expectReleased(attempts, 0);
     cy.get("@audio").should("have.been.calledOnce");
 

@@ -5,6 +5,7 @@
  * during playback stops it.
  *
  * Author: Moneab Milad (DEFCON)
+ * Final release corrections: Sharwen Ahmed (DEFCON)
  * Jira: SCRUM-9, SCRUM-10, SCRUM-11 | SRS: [ID 103], [ID 305], [ID 307], [ID 317]
  *
  * COTS (Commercial Off-The-Shelf Software):
@@ -52,7 +53,7 @@ export default function ImageAudioButton({ imageId, imageTitle, src, onUnavailab
     ["en", "fr"].includes(language)
     ? `/local-audio/images/${imageId}_${language}.mp3`
     : null;
-  const file = src || localFile || getImageAudioSrc(imageId, language);
+  const file = language === "mic" ? null : src || localFile || getImageAudioSrc(imageId, language);
   const action = t(active ? "common.imageAudio.stop" : "common.imageAudio.play");
 
   useLayoutEffect(() => () => stop(id), [id, file, stop]);
@@ -76,7 +77,7 @@ export default function ImageAudioButton({ imageId, imageTitle, src, onUnavailab
         onClick={handleClick}
       />
       {unavailable && (
-        <p id={noticeId} role="status" className="text-lg leading-[1.2]" data-cy={`image-audio-unavailable-${imageId}`}>
+        <p id={noticeId} role="status" lang={language === "mic" ? "en" : undefined} className="text-lg leading-[1.2]" data-cy={`image-audio-unavailable-${imageId}`}>
           {t("common.imageAudio.unavailable")}
         </p>
       )}

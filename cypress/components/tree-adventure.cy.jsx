@@ -1,3 +1,8 @@
+/**
+ * Talking Trees component interactions, audio coordination and responsive motion.
+ * Final release regression updates: Sharwen Ahmed (DEFCON)
+ * COTS: Cypress (https://docs.cypress.io/)
+ */
 import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "../../src/App";
@@ -102,6 +107,24 @@ it("keeps the scene, written topics and target sizes when motion is disabled", (
     expect(rect.height).to.be.at.least(44);
   });
   cy.document().its("documentElement").should((html) => {
+    expect(html.scrollWidth).to.be.at.most(html.clientWidth);
+  });
+  cy.get("[data-cy=settings-button]").click();
+  cy.get('#accessibility-panel select[id$="-text-size"]').select("large");
+  cy.get("[data-cy=settings-button]").click();
+  cy.document().its("documentElement").should((html) => {
+    expect(html).to.have.class("text-large");
+    const menu = html.querySelector("[data-cy=menu-button]").getBoundingClientRect();
+    expect(menu.right, "mobile menu right edge").to.be.at.most(html.clientWidth);
+    expect(html.scrollWidth).to.be.at.most(html.clientWidth);
+  });
+
+  cy.viewport(420, 800);
+  cy.get("[data-cy=settings-button]").click();
+  cy.get('#accessibility-panel select[id$="-text-size"]').select("massive");
+  cy.get("[data-cy=settings-button]").click();
+  cy.document().its("documentElement").should((html) => {
+    expect(html).to.have.class("text-massive");
     expect(html.scrollWidth).to.be.at.most(html.clientWidth);
   });
 });

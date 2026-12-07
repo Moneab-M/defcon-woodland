@@ -75,7 +75,8 @@ describe("Living Forest Twin and Woodland Chronicle", () => {
     cy.contains(`${quickSelection} button`, "2075").click();
     assertSelection(2075, 2055, "Year 21 of 21");
     assertMetrics({ canopy: "96%", carbon: "9,400", water: "84.0M L", species: "42" });
-    cy.get('[data-cy="woodland-model-note"]').should("include.text", "Illustrative ecological model");
+    cy.get('[data-cy="woodland-model-note"]').should("contain.text", "hypothetical estimates");
+    cy.get('[data-cy="chronicle-model-note"]').should("be.visible").and("contain.text", "official statistics");
   });
 
   it("aligns marker centers with thumb travel at desktop and mobile widths", () => {
@@ -135,7 +136,8 @@ describe("Living Forest Twin and Woodland Chronicle", () => {
     cy.get('[aria-label="Aller à une année de simulation"]').should("be.visible");
     cy.get('[aria-label="Années de ce chapitre"]').should("be.visible");
     cy.get('[aria-label="Sujets du chapitre"]').should("be.visible");
-    cy.get('[data-cy="woodland-model-note"]').should("include.text", "Modèle écologique illustratif");
+    cy.get('[data-cy="woodland-model-note"]').should("contain.text", "estimations hypothétiques");
+    cy.get('[data-cy="chronicle-model-note"]').should("be.visible").and("contain.text", "statistiques officielles");
   });
 
   it("advances through chapters, stops at 2075, and allows manual interruption and replay", () => {

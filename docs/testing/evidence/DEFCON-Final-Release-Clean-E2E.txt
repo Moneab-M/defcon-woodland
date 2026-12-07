@@ -1,0 +1,631 @@
+Detached candidate full production E2E suite
+Warning: We failed to trash the existing run results.
+
+This error will not affect or change the exit code.
+
+Error: spawn Unknown system error -86
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at spawn (node:child_process:800:9)
+    at execFile (node:child_process:349:17)
+    at execFile (node:child_process:245:21)
+    at execFile (node:electron/js2c/node_init:2:3936)
+    at s.exports (<embedded>:1293:996353)
+    at s.exports (<embedded>:1293:996954)
+    at s.exports (<embedded>:1293:1024213)
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          18 found (about.e2e.cy.js, batch-2a-images.e2e.cy.js, contact.e2e.cy.js, ecosy │
+  │                 stem.e2e.cy.js, gallery.e2e.cy.js, home-about-section-audio.e2e.cy.js, home.e2 │
+  │                 e.cy.js, id-106-unavailable-audio.e2e.cy.js, map.e2e.cy.js, narration-buttons. │
+  │                 e2e.cy.js, natural-buri...)                                                    │
+  │ Searched:       cypress/e2e/**/*.cy.{js,jsx,ts,tsx}                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  about.e2e.cy.js                                                                (1 of 18)
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+  About Page (E2E)
+    ✓ loads successfully (273ms)
+    ✓ shows the About Us section (132ms)
+
+
+  2 passing (606ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     about.e2e.cy.js                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  batch-2a-images.e2e.cy.js                                                      (2 of 18)
+
+
+  ✓ shows inherited woodland images and the bundled Yellow Birch photograph (1119ms)
+  ✓ shows the three About panels and restored species with French alternatives (1185ms)
+  ✓ describes Gallery photos and loads only approved CMS items through portable URLs (421ms)
+
+  3 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     batch-2a-images.e2e.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  contact.e2e.cy.js                                                              (3 of 18)
+
+
+  Contact Page (E2E)
+    ✓ loads successfully (193ms)
+    ✓ detects the form fields (67ms)
+
+
+  2 passing (389ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     contact.e2e.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  ecosystem.e2e.cy.js                                                            (4 of 18)
+
+
+  Ecosystem Page (E2E)
+    ✓ loads successfully (192ms)
+    ✓ shows at least one ecosystem section (79ms)
+
+
+  2 passing (319ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     ecosystem.e2e.cy.js                                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  gallery.e2e.cy.js                                                              (5 of 18)
+
+
+  Gallery Page (E2E)
+    ✓ loads successfully (197ms)
+    ✓ loads at least one gallery image (89ms)
+
+
+  2 passing (324ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     gallery.e2e.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  home-about-section-audio.e2e.cy.js                                             (6 of 18)
+
+
+  Home and About production narration
+    ✓ offers bilingual home recordings and excludes the local audio directory (1651ms)
+    ✓ offers bilingual about recordings and excludes the local audio directory (638ms)
+
+
+  2 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     home-about-section-audio.e2e.cy.js                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  home.e2e.cy.js                                                                 (7 of 18)
+
+
+  Home Page (E2E)
+    ✓ loads successfully (229ms)
+    ✓ shows the main navigation (113ms)
+
+
+  2 passing (513ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     home.e2e.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  id-106-unavailable-audio.e2e.cy.js                                             (8 of 18)
+
+
+  SRS ID 106 - Unavailable section recording
+    ✓ handles an unavailable Home hero recording gracefully (517ms)
+
+
+  1 passing (562ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     id-106-unavailable-audio.e2e.cy.js                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  map.e2e.cy.js                                                                  (9 of 18)
+
+
+  Map Page (E2E)
+    ✓ loads successfully (200ms)
+    ✓ renders at least one marker or map element (101ms)
+
+
+  2 passing (341ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     map.e2e.cy.js                                                                    │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  narration-buttons.e2e.cy.js                                                   (10 of 18)
+
+
+  Website narration buttons
+[46959:1206/234447.875143:ERROR:sandbox/mac/system_services.cc:35] SetApplicationIsDaemon: Error Domain=NSOSStatusErrorDomain Code=-50 "paramErr: error in user parameter list" (-50)
+    ✓ preserves the selected Chronicle narration at 1440px in light mode (1421ms)
+    ✓ preserves the selected Chronicle narration at 320px in dark mode (685ms)
+    ✓ standardizes existing French controls and keeps ambient sound and dialogs separate (1131ms)
+    ✓ keeps the nearby Map point visible and shows the shared unavailable feedback (325ms)
+
+
+  4 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     narration-buttons.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  natural-burial.e2e.cy.js                                                      (11 of 18)
+
+
+  Natural Burial Page (E2E)
+    ✓ loads successfully (191ms)
+    ✓ shows burial-related content (85ms)
+
+
+  2 passing (308ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     natural-burial.e2e.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  prerecorded-audio.e2e.cy.js                                                   (12 of 18)
+
+
+  Production prerecorded audio
+    ✓ keeps the localized transcript available if a tree recording fails in either language (724ms)
+    ✓ plays production section MP3s natively in English and French and releases the previous language (1262ms)
+    ✓ plays the French story and a topic through one native player (781ms)
+    ✓ shows saved Mi'kmaq drafts and releases English narration without playing a fallback (987ms)
+
+
+  4 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     prerecorded-audio.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  release-layout.e2e.cy.js                                                      (13 of 18)
+
+
+  Rooted responsive and accessibility release checks
+    ✓ fits all primary routes and a Talking Trees story at 320px (999ms)
+    ✓ fits all primary routes and a Talking Trees story at 390px (1017ms)
+    ✓ fits all primary routes and a Talking Trees story at 768px (1077ms)
+    ✓ fits all primary routes and a Talking Trees story at 1024px (962ms)
+    ✓ fits all primary routes and a Talking Trees story at 1440px (1063ms)
+
+
+  5 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     release-layout.e2e.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  shared-infrastructure.e2e.cy.js                                               (14 of 18)
+
+
+  Rooted shared infrastructure
+    ✓ navigates the seven public pages through the Rooted header in both languages (2150ms)
+    ✓ opens / directly in the saved language with one main landmark (132ms)
+    ✓ opens /about directly in the saved language with one main landmark (102ms)
+    ✓ opens /ecosystem directly in the saved language with one main landmark (93ms)
+    ✓ opens /gallery directly in the saved language with one main landmark (91ms)
+    ✓ opens /naturalburial directly in the saved language with one main landmark (138ms)
+    ✓ opens /map directly in the saved language with one main landmark (162ms)
+    ✓ opens /contacts directly in the saved language with one main landmark (312ms)
+    ✓ opens /NaturalBurial directly in the saved language with one main landmark (101ms)
+    ✓ opens /natural-burial/ directly in the saved language with one main landmark (88ms)
+    ✓ switches languages on / at 320px (366ms)
+    ✓ switches languages on /gallery at 320px (397ms)
+    ✓ switches languages on /naturalburial at 320px (310ms)
+    ✓ switches languages on /contacts at 320px (299ms)
+    ✓ switches languages on / at 1440px (314ms)
+    ✓ switches languages on /gallery at 1440px (297ms)
+    ✓ switches languages on /naturalburial at 1440px (291ms)
+    ✓ switches languages on /contacts at 1440px (282ms)
+    ✓ discovers the Talking Trees from the Map and localizes linked and direct tree routes (586ms)
+    ✓ recovers from an unknown direct URL with a localized heading and links (396ms)
+    ✓ offers the skip link on the first Tab and sends focus to the main content (282ms)
+    ✓ uses immediate section navigation when reduced motion is preferred (194ms)
+    ✓ keeps the mobile menu and language controls usable from the keyboard (325ms)
+
+
+  23 passing (8s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        23                                                                               │
+  │ Passing:      23                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     8 seconds                                                                        │
+  │ Spec Ran:     shared-infrastructure.e2e.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  spec-copy-1.cy.js                                                             (15 of 18)
+
+
+  template spec
+    ✓ passes (163ms)
+
+
+  1 passing (383ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     spec-copy-1.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  spec.cy.js                                                                    (16 of 18)
+
+
+  template spec
+    ✓ passes (429ms)
+
+
+  1 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     spec.cy.js                                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  talking-trees-adventure.e2e.cy.js                                             (17 of 18)
+
+
+  ✓ renders the yellow-birch-1 desktop scene with readable light-mode controls (2010ms)
+  ✓ renders the red-maple-1 desktop scene with readable light-mode controls (1708ms)
+  ✓ renders the red-spruce-1 desktop scene with readable light-mode controls (1781ms)
+  ✓ renders the white-pine-1 desktop scene with readable light-mode controls (1854ms)
+  ✓ fits the French dark-mode adventure and controls at 390 px (1564ms)
+  ✓ keeps the French Talking Trees roster and recording failure usable on mobile (390ms)
+  ✓ fits the adventure at every release width (en, motion off) (215ms)
+  ✓ fits the adventure at every release width (en, motion on) (206ms)
+  ✓ fits the adventure at every release width (fr, motion off) (229ms)
+  ✓ fits the adventure at every release width (fr, motion on) (207ms)
+
+  10 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  5                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     talking-trees-adventure.e2e.cy.js                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-clean-e2e-screens/talking-trees-adventure.e2e.cy.js/ta    (2252x1756)
+     lking-trees-yellow-birch-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-e2e-screens/talking-trees-adventure.e2e.cy.js/ta    (2252x1756)
+     lking-trees-red-maple-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-e2e-screens/talking-trees-adventure.e2e.cy.js/ta    (2252x1799)
+     lking-trees-red-spruce-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-e2e-screens/talking-trees-adventure.e2e.cy.js/ta    (2252x1897)
+     lking-trees-white-pine-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-e2e-screens/talking-trees-adventure.e2e.cy.js/ta     (708x3498)
+     lking-trees-red-maple-mobile-dark (1).png
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  woodland-timeline.e2e.cy.js                                                   (18 of 18)
+
+
+  Living Forest Twin and Woodland Chronicle
+    ✓ uses every chapter start and end for slider, chapter, progress and species selection (1414ms)
+    ✓ aligns marker centers with thumb travel at desktop and mobile widths (237ms)
+    ✓ supports the native slider and chapter rail keyboard controls with French labels on mobile (533ms)
+    ✓ advances through chapters, stops at 2075, and allows manual interruption and replay (749ms)
+
+
+  4 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     woodland-timeline.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  about.e2e.cy.js                          605ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  batch-2a-images.e2e.cy.js                00:02        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  contact.e2e.cy.js                        392ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ecosystem.e2e.cy.js                      321ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  gallery.e2e.cy.js                        327ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  home-about-section-audio.e2e.cy.js       00:02        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  home.e2e.cy.js                           516ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  id-106-unavailable-audio.e2e.cy.js       564ms        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  map.e2e.cy.js                            339ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  narration-buttons.e2e.cy.js              00:03        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  natural-burial.e2e.cy.js                 311ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  prerecorded-audio.e2e.cy.js              00:03        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  release-layout.e2e.cy.js                 00:05        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  shared-infrastructure.e2e.cy.js          00:08       23       23        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  spec-copy-1.cy.js                        385ms        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  spec.cy.js                               00:01        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  talking-trees-adventure.e2e.cy.js        00:10       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  woodland-timeline.e2e.cy.js              00:03        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:44       72       72        -        -        -

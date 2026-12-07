@@ -4,6 +4,8 @@
  * interactive dialogs, prerecorded narration, and image-based learning cards,
  * recreated in the "Rooted" woodland theme and localized via LanguageContext.
  *
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React (https://react.dev/)
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
 
@@ -14,34 +16,24 @@ import markerImage from "../assets/Marker.png";
 import gpsImage from "../assets/Gps.png";
 import { useState } from "react";
 import { usePageText } from "../context/LanguageContext";
-import { getSectionAudioId } from "../audio/sectionAudio";
-import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import { useText } from "../i18n/useText";
 import DetailDialog from "../Components/DetailDialog";
 import DetailTrigger from "../Components/DetailTrigger";
-import NarrationButton from "../Components/NarrationButton";
 import SectionAudioButton from "../Components/SectionAudioButton";
 
 const burialImages = { types: coffinImage, markers: markerImage, locations: gpsImage };
 
 const NaturalBurial = ({ sectionRecordings }) => {
-  const { pageText, commonText, language } = usePageText("naturalBurial");
+  const { pageText, language } = usePageText("naturalBurial");
   const t = useText();
   const cards = pageText.cards || {};
   const descriptionHeading = pageText.descriptionHeading || "Description of Natural burial";
   const hasRecordings = language !== "mic";
   const [selection, setSelection] = useState(null);
-  const { activeId, toggleMikmaqSpeech } = usePrerecordedAudio();
 
-  const narration = (id, text, heading, tone) => {
-    if (hasRecordings) {
-      return <SectionAudioButton pageId="naturalburial" sectionId={id} sectionTitle={heading} recordings={sectionRecordings} tone={tone} />;
-    }
-    const speechId = getSectionAudioId("naturalburial", id);
-    const playing = activeId === speechId;
-    const action = playing ? commonText.tts?.pause : commonText.tts?.readOutLoud;
-    return <NarrationButton label={`${action}: ${heading}`} playing={playing} aria-pressed={playing} tone={tone} onClick={() => toggleMikmaqSpeech(speechId, text, { rate: 0.95, pitch: 1.05, matchVoice: true })} />;
-  };
+  const narration = (id, heading, tone) => (
+    <SectionAudioButton pageId="naturalburial" sectionId={id} sectionTitle={heading} recordings={sectionRecordings} tone={tone} />
+  );
 
   const openDetail = (event, id) => setSelection({ id, opener: event.currentTarget });
   const detail = selection && cards[selection.id];
@@ -81,7 +73,7 @@ const NaturalBurial = ({ sectionRecordings }) => {
               <h2 className="text-2xl sm:text-3xl font-normal woodland-ink ">
                 {descriptionHeading}
               </h2>
-              {narration("description", pageText.descriptionBody, descriptionHeading)}
+              {narration("description", descriptionHeading)}
             </div>
             <p className="woodland-copy woodland-ink  woodland-line max-w-4xl">
               {pageText.descriptionBody}
@@ -112,7 +104,7 @@ const NaturalBurial = ({ sectionRecordings }) => {
                       <img src={burialImages[id]} alt={card.imageAlt || card.title} className="card-image h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
                     </DetailTrigger>
                     <div className="pointer-events-none absolute inset-x-3 top-3 text-right [&_button]:pointer-events-auto [&_[role=status]:not(.sr-only)]:rounded [&_[role=status]:not(.sr-only)]:p-1 woodland-photo-status">
-                      {narration(id, card.tts, card.title, "darkImage")}
+                      {narration(id, card.title, "darkImage")}
                     </div>
                   </div>
 

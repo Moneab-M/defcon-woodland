@@ -6,6 +6,8 @@
  * "Rooted" woodland theme and localized via Localized Page & Tree Text Lookup.
  *
  * Author: Patrick Gosse (A00463761) | Multilingual & Theme: DEFCON
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: Leaflet (https://leafletjs.com/)
  * Course: CSCI 3428 – Software Engineering
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
@@ -26,13 +28,10 @@ import L from "leaflet";
 import { defaultIcon } from "../leaflet-icon";
 import { usePageText } from "../context/LanguageContext";
 import { useText } from "../i18n/useText";
-import NarrationButton from "../Components/NarrationButton";
 import TreeNearbyPrompt from "../Components/TreeNearbyPrompt";
 import ImmersiveTrail from "../Components/ImmersiveTrail";
 import { getTreeByMapPoiId } from "../talkingTrees/trees";
 import SectionAudioButton from "../Components/SectionAudioButton";
-import { getSectionAudioId } from "../audio/sectionAudio";
-import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 
 const COORDS = {
   dock: [44.620807, -63.914325],
@@ -160,8 +159,6 @@ export default function MapView() {
   const [userLocation, setUserLocation] = useState(null);
   const [statusKey, setStatusKey] = useState("defaultStatus");
   const [nearestPoi, setNearestPoi] = useState(null);
-  const { activeId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
-  const poiAudioId = nearestPoi && getSectionAudioId("map", nearestPoi.id);
   const [openPoiId, setOpenPoiId] = useState(null);
   const [dismissedTreeId, setDismissedTreeId] = useState(null);
   const [tracking, setTracking] = useState(false);
@@ -269,10 +266,6 @@ export default function MapView() {
       });
     }
   };
-
-  useLayoutEffect(() => () => {
-    if (language === "mic" && poiAudioId) stop(poiAudioId);
-  }, [language, poiAudioId, stop]);
 
   const siteBounds = siteBoundsRef.current || L.latLngBounds(SITE_BOUNDS_COORDS);
   const initialCenter = [44.6255, -63.9222];
@@ -389,14 +382,7 @@ export default function MapView() {
         <section className="mx-auto max-w-6xl mb-4 woodland-surface woodland-status border rounded-2xl p-4 space-y-3" data-cy="map-nearby-info">
           <h2 className="text-xl font-normal" role="status" aria-live="polite">{nearestTreeText.name}</h2>
           <p className="woodland-copy">{nearestTreeText.tts || nearestTreeText.desc}</p>
-          {language === "mic" ? (
-            <NarrationButton
-              data-cy="map-poi-narration" tone="lightImage"
-              playing={activeId === poiAudioId} aria-pressed={activeId === poiAudioId}
-              label={`${pageText.playAudioPrefix} ${nearestTreeText.name}`}
-              onClick={() => toggleMikmaqSpeech(poiAudioId, nearestTreeText.tts, { restart: true })}
-            />
-          ) : !trailActive && openPoiId !== nearestPoi.id && poiNarration(nearestPoi.id, nearestTreeText, "map-poi-narration")}
+          {!trailActive && openPoiId !== nearestPoi.id && poiNarration(nearestPoi.id, nearestTreeText, "map-poi-narration")}
           {nearbyTree && dismissedTreeId !== nearbyTree.id && (
             <>
               <p className="woodland-copy">{t(`trees.species.${nearbyTree.species}.greeting`)}</p>

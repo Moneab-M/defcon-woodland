@@ -4,6 +4,7 @@
  * and a full transcript that is always available.
  *
  * Author: Moneab Milad (DEFCON)
+ * Final release corrections: Sharwen Ahmed (DEFCON)
  * Jira: SCRUM-57 | SRS: Talking Tree, [ID 103], [ID 307], [ID 317]
  *
  * COTS (Commercial Off-The-Shelf Software):
@@ -46,7 +47,7 @@ export default function TreeAudio({
   const playing = playingId === id;
   const active = activeId === id;
   const paused = pausedId === id;
-  const audio = audioOverride || getTreeAudio(tree.id, language);
+  const audio = language === "mic" ? null : audioOverride || getTreeAudio(tree.id, language);
   const showNotice = !audio || unavailableId === id;
   const action = t(active ? "trees.audio.stop" : "trees.audio.play");
   const treeName = t(`trees.species.${tree.species}.name`);
@@ -117,12 +118,12 @@ export default function TreeAudio({
         </label>
       )}
       {showNotice && (
-        <p id={noticeId} className="text-lg woodland-line" data-cy="tree-audio-unavailable">
+        <p id={noticeId} lang={language === "mic" ? "en" : undefined} className="text-lg woodland-line" data-cy="tree-audio-unavailable">
           {t("trees.audio.unavailable")}
         </p>
       )}
       {/* Live region: empty until the visitor activates the button, then announces the notice */}
-      <p role="status" className="sr-only" data-cy="tree-audio-status">
+      <p role="status" lang={language === "mic" ? "en" : undefined} className="sr-only" data-cy="tree-audio-status">
         {unavailableId === id ? t("trees.audio.unavailable") : transport && active
           ? t(`trees.adventure.playback.${playbackState}`) : ""}
       </p>

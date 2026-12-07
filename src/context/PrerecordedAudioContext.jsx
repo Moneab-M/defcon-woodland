@@ -1,5 +1,7 @@
 /**
- * Shared playback for section, image and tree narration.
+ * Shared playback for English and French section, image and tree narration.
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React Context (https://react.dev/reference/react/createContext)
  * Jira: SCRUM-9 | SRS: [ID 103], [ID 307]
  */
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -16,7 +18,7 @@ function StopOnNavigation({ stop }) {
 }
 
 export function PrerecordedAudioProvider({ children }) {
-  const { language, speechLang } = useLanguage();
+  const { language } = useLanguage();
   const inRouter = useInRouterContext();
   const active = useRef(null);
   const [activeId, setActiveId] = useState(null);
@@ -77,7 +79,7 @@ export function PrerecordedAudioProvider({ children }) {
   }, [stop]);
 
   const toggle = useCallback((id, src, options) => {
-    start(id, src ? (attempt, started, suspended, finish) => {
+    start(id, (language === "en" || language === "fr") && src ? (attempt, started, suspended, finish) => {
       // A media element belongs to a single attempt, including across retries.
       const audio = options?.mediaElement || new Audio();
       attempt.audio = audio;
@@ -110,7 +112,7 @@ export function PrerecordedAudioProvider({ children }) {
       };
       attempt.resume();
     } : null, options);
-  }, [start]);
+  }, [language, start]);
 
   // Scoped transport controls are opt-in; existing section and image buttons
   // retain their original play/stop behaviour.
@@ -136,46 +138,11 @@ export function PrerecordedAudioProvider({ children }) {
     attempt.audio.volume = Math.max(0, Math.min(1, volume));
   }, []);
 
-  // Preserve only the existing Mi'kmaq browser speech. It shares ownership
-  // and cleanup with recordings, but never supplies an EN/FR fallback.
-  const toggleMikmaqSpeech = useCallback((id, text, { rate = 1, pitch = 1, matchVoice = false, restart = false } = {}) => {
-    if (language !== "mic" || !window.speechSynthesis || !text) return;
-    start(id, (attempt, started, suspended, finish) => {
-      const synth = window.speechSynthesis;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = speechLang;
-      utterance.rate = rate;
-      utterance.pitch = pitch;
-      if (matchVoice) {
-        const voice = synth.getVoices().find((entry) => entry.lang === speechLang);
-        if (voice) utterance.voice = voice;
-      }
-      attempt.synth = synth;
-      attempt.release = () => {
-        utterance.onstart = utterance.onpause = utterance.onresume = utterance.onend = utterance.onerror = null;
-        synth.cancel();
-      };
-      utterance.onstart = utterance.onresume = started;
-      utterance.onpause = suspended;
-      utterance.onend = utterance.onerror = () => finish(false);
-      if (synth.paused) synth.resume();
-      synth.speak(utterance);
-    }, { restart });
-  }, [language, speechLang, start]);
-
-  const toggleMikmaqPause = useCallback((id) => {
-    const attempt = active.current;
-    if (attempt?.id !== id || !attempt.synth) return false;
-    if (attempt.synth.paused) attempt.synth.resume();
-    else if (attempt.synth.speaking) attempt.synth.pause();
-    return true;
-  }, []);
-
   useLayoutEffect(() => () => stop(), [language, stop]);
 
   const value = useMemo(
-    () => ({ activeId, playingId, pausedId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause, pauseRecording, resumeRecording, setRecordingVolume }),
-    [activeId, playingId, pausedId, unavailableId, currentTime, toggle, stop, toggleMikmaqSpeech, toggleMikmaqPause, pauseRecording, resumeRecording, setRecordingVolume]
+    () => ({ activeId, playingId, pausedId, unavailableId, currentTime, toggle, stop, pauseRecording, resumeRecording, setRecordingVolume }),
+    [activeId, playingId, pausedId, unavailableId, currentTime, toggle, stop, pauseRecording, resumeRecording, setRecordingVolume]
   );
 
   return (

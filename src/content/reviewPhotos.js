@@ -1,12 +1,15 @@
-// These five photographs are pending client publication approval (SRS 318/411).
-// Vite serves the source files in development. Production builds have no URLs
-// or asset imports for them. See docs/image-asset-inventory.md for attribution.
-const reviewFolder = `${import.meta.env.BASE_URL}src/assets/review`;
+/**
+ * @file reviewPhotos.js
+ * @description Bundled educational photographs. See docs/image-asset-inventory.md
+ * for reuse terms and client publication approval status (SRS [ID 318], [ID 411]).
+ * Author: Sharwen Ahmed (DEFCON)
+ * COTS: Vite static asset imports (https://vite.dev/guide/assets)
+ */
 
-export const reviewPhotos = import.meta.env.DEV ? {
-  chickadee: `${reviewFolder}/black-capped-chickadee.jpg`,
-  brackenFern: `${reviewFolder}/bracken-fern.jpg`,
-  yellowBirch: `${reviewFolder}/yellow-birch-bark.jpg`,
-  fungi: `${reviewFolder}/mushrooms-on-dead-log.jpg`,
-  mission: `${reviewFolder}/regenerating-woodland.jpg`,
-} : {};
+import chickadee from "../assets/review/black-capped-chickadee.jpg";
+import brackenFern from "../assets/review/bracken-fern.jpg";
+import yellowBirch from "../assets/review/yellow-birch-bark.jpg";
+import fungi from "../assets/review/mushrooms-on-dead-log.jpg";
+import mission from "../assets/review/regenerating-woodland.jpg";
+
+export const reviewPhotos = { chickadee, brackenFern, yellowBirch, fungi, mission };

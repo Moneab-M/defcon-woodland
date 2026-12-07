@@ -1,3 +1,8 @@
+/**
+ * Production Talking Trees artwork, motion, narration and responsive controls.
+ * Final release regression updates: Sharwen Ahmed (DEFCON)
+ * COTS: Cypress (https://docs.cypress.io/)
+ */
 const characters = [
   ["yellow-birch-1", "yellowBirch"],
   ["red-maple-1", "redMaple"],
@@ -5,12 +10,18 @@ const characters = [
   ["white-pine-1", "whitePine"],
 ];
 
-function visit(path, language, theme, width, height) {
+function visit(path, language, theme, width, height, reducedMotion) {
   cy.viewport(width, height);
   cy.visit(path, {
     onBeforeLoad(win) {
       win.localStorage.setItem("wc_selected_language", language);
       win.localStorage.setItem("theme", theme);
+      if (reducedMotion !== undefined) {
+        const matchMedia = win.matchMedia.bind(win);
+        cy.stub(win, "matchMedia").callsFake((query) => query === "(prefers-reduced-motion: reduce)"
+          ? { matches: reducedMotion, addEventListener() {}, removeEventListener() {} }
+          : matchMedia(query));
+      }
       cy.spy(win.speechSynthesis, "speak").as("speech");
       cy.spy(win.HTMLMediaElement.prototype, "play").as("play");
     },
@@ -103,3 +114,21 @@ it("keeps the French Talking Trees roster and recording failure usable on mobile
   }
   cy.get("@speech").should("not.have.been.called");
 });
+
+for (const language of ["en", "fr"]) {
+  for (const reducedMotion of [true, false]) {
+    it(`fits the adventure at every release width (${language}, motion ${reducedMotion ? "off" : "on"})`, () => {
+      visit("/trees/red-spruce-1", language, "light", 320, 900, reducedMotion);
+      cy.get("[data-cy=tree-scene]").should("have.attr", "data-motion", reducedMotion ? "off" : "on");
+      cy.get(".tree-scenery-drift").should("have.css", "animation-name",
+        reducedMotion ? "none" : "tree-scene-drift");
+      cy.get("[data-cy=tree-feature-foliage]").click().should("have.attr", "aria-pressed", "true");
+      for (const width of [320, 390, 768, 1024, 1440]) {
+        cy.viewport(width, 900);
+        noHorizontalOverflow();
+        cy.get("[data-cy=tree-wave]").should("be.visible");
+      }
+      cy.get("@play").should("not.have.been.called");
+    });
+  }
+}

@@ -2,6 +2,8 @@
  * @file App.js
  * @description The main application entry point that renders the Navbar and manages routes for various pages of the Woodland Conservation Site.
  * @author Raish Raj Joshi
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React Router (https://reactrouter.com/)
  */
 
 import React from "react";
@@ -15,6 +17,7 @@ import Contact from "./pages/Contact";
 import MapView from "./pages/MapView";
 import { Route, Routes, useLocation } from "react-router-dom";
 import AccessibilityButton from "./Components/AccessibilityButton";
+import LanguageNotice from "./Components/LanguageNotice";
 import LanguageChangeMessage from "./Components/LanguageChangeMessage";
 import PageTitle from "./Components/PageTitle";
 import { useText } from "./i18n/useText";
@@ -48,6 +51,7 @@ function App() {
 
       {/* Main Content */}
       <main id="main-content" tabIndex={-1} className="flex-grow">
+        <LanguageNotice />
         <LanguageChangeMessage />
         <Routes>
           <Route path="/" element={<Home />} />

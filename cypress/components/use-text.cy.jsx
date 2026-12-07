@@ -1,7 +1,7 @@
 /**
  * @file use-text.cy.jsx
  * @description Component tests for the Localized Page Text Lookup (useText)
- * and the Mi'kmaq "not available yet" notice.
+ * and the persistent Mi'kmaq draft notice.
  *
  * Author: Moneab Milad (DEFCON)
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 410]
@@ -14,10 +14,9 @@ import React from "react";
 import { mount } from "cypress/react";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
 import { useText, lookupText } from "../../src/i18n/useText.js";
-import { LANGUAGE_STATUS } from "../../src/i18n/languageStatus.js";
 import LanguageNotice from "../../src/Components/LanguageNotice.jsx";
 import fr from "../../src/i18n/fr.js";
-import { MULTILINGUAL_CONTENT_STORE } from "../../src/content/multilingualContentStore.js";
+import { isLanguageVerified, MIKMAQ_DIALECT_VERIFIED, MULTILINGUAL_CONTENT_STORE } from "../../src/content/multilingualContentStore.js";
 
 // ---------- Global constants ----------
 const TEST_KEY = "common.nav.trees";
@@ -105,17 +104,21 @@ describe("useText lookup (SCRUM-8)", () => {
     cy.get("@warn").should("have.been.calledWithMatch", /Missing "fr" text for "common\.nav\.trees"/);
   });
 
-  it("shows English, not Mi'kmaq, while Mi'kmaq is unverified ([ID 410])", () => {
-    expect(LANGUAGE_STATUS.mic.verified).to.equal(false);
+  it("keeps Mi'kmaq drafts available while verification is pending ([ID 410])", () => {
+    expect(MIKMAQ_DIALECT_VERIFIED).to.equal(false);
+    expect(isLanguageVerified("mic")).to.equal(false);
+    expect(lookupText("mic", "common.nav.about")).to.equal(MULTILINGUAL_CONTENT_STORE.mic.common.nav.about);
+    // The draft has no label for Talking Trees, so this key still falls back.
 
     mountProbe();
     cy.get("[data-cy=language-notice]").should("not.exist");
 
     cy.get("[data-cy=set-mic]").click();
     cy.get("[data-cy=probe-text]").should("have.text", ENGLISH_TEXT);
-    cy.get("[data-cy=language-notice]")
-      .should("have.text", "Mi'kmaq text is not available yet.")
-      .and("have.attr", "lang", "en");
+    cy.get("[role=status] [data-cy=language-notice]").within(() => {
+      cy.get('[lang="en"]').should("contain.text", "Mi’kmaq audio narration is unavailable.");
+      cy.get('[lang="fr"]').should("contain.text", "La narration audio en mi’kmaq est indisponible.");
+    });
 
     cy.document().its("documentElement").should("have.attr", "lang", "mic");
 

@@ -3,6 +3,9 @@
  * @description Interactive Ecological Digital Twin & 80-Year Canopy Time-Travel Simulator
  * for the St. Margaret's Bay Woodland Conservation Site.
  *
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React (https://react.dev/)
+ *
  * Features:
  * 1. Interactive 1995–2075 Reforestation Scrubber + Auto-Play Timeline with animated
  *    multi-layer forest canvas, wind-reactive swaying trees, drifting coastal mist,
@@ -26,7 +29,6 @@ import {
   REFERENCE_YEAR, TIMELINE_MILESTONE_YEARS, getEcologicalMetrics, progressFor,
 } from "../content/woodlandModel";
 import { NARRATION_AMBIENT_MULTIPLIER, usePrerecordedAudio } from "../context/PrerecordedAudioContext";
-import NarrationButton from "./NarrationButton";
 import SectionAudioButton from "./SectionAudioButton";
 import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
@@ -76,8 +78,8 @@ function WoodlandChronicle({
   metrics,
   recordings,
 }) {
-  const { language, commonText } = usePageText("home");
-  const { activeId, playingId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
+  const { language } = usePageText("home");
+  const { activeId, playingId, stop } = usePrerecordedAudio();
   const [tab, setTab] = useState("overview");
 
   const chapter = chapters[activeIdx];
@@ -110,8 +112,6 @@ function WoodlandChronicle({
   const activeTab = tabs.find((t) => t.id === tab) || tabs[0];
   const subsectionId = getChronicleSectionId(chapter.startYear, activeTab.id);
   const subsectionAudioId = getSectionAudioId("chronicle", subsectionId);
-  const legacyPlaying = activeId === subsectionAudioId;
-  const legacyAction = legacyPlaying ? commonText.tts?.pause : commonText.tts?.readOutLoud;
 
   useLayoutEffect(() => () => stop(subsectionAudioId), [subsectionAudioId, stop]);
 
@@ -177,6 +177,10 @@ function WoodlandChronicle({
           {language !== "mic" && narration("intro", twin.chronicleSectionTitle)}
         </div>
       </div>
+
+      <p className="mx-6 mt-4 rounded-xl border woodland-status p-3 woodland-copy sm:mx-10" data-cy="chronicle-model-note" lang={language === "mic" ? "en" : undefined}>
+        {twin.timeline?.modelNote || MULTILINGUAL_CONTENT_STORE.en.home.digitalTwin.timeline.modelNote}
+      </p>
 
       {/* Chapter rail (proportional to each chapter's length) */}
       <div
@@ -374,16 +378,7 @@ function WoodlandChronicle({
               ))}
             </div>
 
-            {language === "mic" ? (
-              <NarrationButton
-                label={`${legacyAction}: ${chapter.title} · ${activeTab.label}`}
-                playing={legacyPlaying}
-                tone={legacyPlaying ? "forest" : "neutral"}
-                aria-pressed={legacyPlaying}
-                data-cy="chronicle-listen-btn"
-                onClick={() => toggleMikmaqSpeech(subsectionAudioId, `${chapter.title}. ${activeTab.text}`)}
-              />
-            ) : narration(subsectionId, `${chapter.title} · ${activeTab.label}`, "chronicle-listen-btn")}
+            {narration(subsectionId, `${chapter.title} · ${activeTab.label}`, "chronicle-listen-btn")}
           </div>
 
           <p
@@ -440,8 +435,8 @@ function WoodlandChronicle({
 }
 
 export default function LivingForestTwin({ sectionRecordings }) {
-  const { pageText, commonText, language } = usePageText("home");
-  const { activeId, playingId, stop, toggleMikmaqSpeech } = usePrerecordedAudio();
+  const { pageText, language } = usePageText("home");
+  const { activeId, playingId, stop } = usePrerecordedAudio();
   const ambientMultiplier = playingId ? NARRATION_AMBIENT_MULTIPLIER : 1;
   const twin = pageText.digitalTwin || MULTILINGUAL_CONTENT_STORE.en.home.digitalTwin;
   const twinHeading = twin.heading || "Time-Travel the St. Margaret's Bay Canopy.";
@@ -458,8 +453,6 @@ export default function LivingForestTwin({ sectionRecordings }) {
   const [windSpeed, setWindSpeed] = useState(14);
   const [soundOn, setSoundOn] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
-  const speakingSubtitle = activeId === twinIntroId;
-  const subtitleAction = speakingSubtitle ? commonText.tts?.pause : commonText.tts?.readOutLoud;
 
   useLayoutEffect(() => {
     if (playingId) setIsAutoPlaying(false);
@@ -761,37 +754,23 @@ export default function LivingForestTwin({ sectionRecordings }) {
               {twinHeading}
             </h2>
             <div className="mt-3 flex flex-col-reverse sm:flex-row sm:items-start gap-2.5 max-w-2xl">
-              {language === "mic" ? (
-                <NarrationButton
-                  label={`${subtitleAction}: ${twinHeading}`}
-                  playing={speakingSubtitle}
-                  tone={speakingSubtitle ? "forest" : "neutral"}
-                  aria-pressed={speakingSubtitle}
-                  data-cy="twin-subtitle-listen"
-                  className="mt-0.5"
-                  onClick={() => toggleMikmaqSpeech(twinIntroId, twin.subtitle)}
-                />
-              ) : (
-                <SectionAudioButton
-                  pageId="forest-twin"
-                  sectionId="intro"
-                  sectionTitle={twinHeading}
-                  recordings={sectionRecordings}
-                  tone={playingId === twinIntroId ? "forest" : "neutral"}
-                  testId="twin-subtitle-listen"
-                  className="mt-0.5"
-                  noticeClassName="woodland-copy woodland-line woodland-ink "
-                />
-              )}
+              <SectionAudioButton
+                pageId="forest-twin"
+                sectionId="intro"
+                sectionTitle={twinHeading}
+                recordings={sectionRecordings}
+                tone={playingId === twinIntroId ? "forest" : "neutral"}
+                testId="twin-subtitle-listen"
+                className="mt-0.5"
+                noticeClassName="woodland-copy woodland-line woodland-ink "
+              />
               <p className="woodland-copy woodland-ink woodland-line">
                 {twin.subtitle}
               </p>
             </div>
-            {language !== "mic" && (
-              <p className="mt-3 max-w-2xl woodland-copy woodland-ink woodland-line" data-cy="woodland-model-note">
-                {timeline.modelNote}
-              </p>
-            )}
+            <p className="mt-3 max-w-2xl rounded-xl border woodland-status woodland-surface p-3 woodland-copy" data-cy="woodland-model-note" lang={language === "mic" ? "en" : undefined}>
+              {timeline.modelNote || MULTILINGUAL_CONTENT_STORE.en.home.digitalTwin.timeline.modelNote}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 min-w-0 max-w-full xl:flex-1">

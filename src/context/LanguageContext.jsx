@@ -5,6 +5,7 @@
  * hooks for Localized Page & Tree Text Lookup.
  *
  * Author: Moneab Milad (DEFCON)
+ * Final release corrections: Sharwen Ahmed (DEFCON)
  * Jira: SCRUM-6, SCRUM-8 | SRS: [ID 101], [ID 201], [ID 304], [ID 410]
  *
  * COTS (Commercial Off-The-Shelf Software):
@@ -54,16 +55,6 @@ export function getStoredLanguage() {
 }
 
 /**
- * Purpose: Return the appropriate Web Speech API BCP-47 voice tag for the
- * current Selected Language.
- */
-export function getSpeechLang(language) {
-  if (language === "fr") return "fr-CA";
-  if (language === "mic") return "en-CA";
-  return "en-CA";
-}
-
-/**
  * Purpose: Provide the Selected Language to every component inside it.
  */
 export function LanguageProvider({ children, initialMikmaqVerified }) {
@@ -107,7 +98,6 @@ export function LanguageProvider({ children, initialMikmaqVerified }) {
       mikmaqVerified,
       setMikmaqVerified,
       isMikmaqUnverified,
-      speechLang: getSpeechLang(language),
       getPageText: (pageKey) => getLocalizedPageText(pageKey, language),
       getTreeText: (treeId) => getLocalizedTreeText(treeId, language),
       t: (path) => lookupLocalizedText(path, language),
@@ -138,7 +128,6 @@ export function useLanguage() {
       mikmaqVerified: isLanguageVerified("mic"),
       setMikmaqVerified: setMikmaqDialectVerified,
       isMikmaqUnverified: fallbackLang === "mic" && !isVerified,
-      speechLang: getSpeechLang(fallbackLang),
       getPageText: (pageKey) => getLocalizedPageText(pageKey, fallbackLang),
       getTreeText: (treeId) => getLocalizedTreeText(treeId, fallbackLang),
       t: (path) => lookupLocalizedText(path, fallbackLang),

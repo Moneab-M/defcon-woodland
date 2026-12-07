@@ -4,6 +4,7 @@
  * Provides English ("en"), French ("fr"), and Mi'kmaq ("mic" — L'nui'suti) content
  * across all pages, UI views, Digital Twin, and Talking Tree / species entries.
  *
+ * Final release corrections: Sharwen Ahmed (DEFCON)
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  * Architecture: Page Text & UI View -> Localized Page & Tree Text Lookup -> Multilingual Content Store
  */
@@ -17,10 +18,8 @@ const referenceCanopy = getEcologicalMetrics(REFERENCE_YEAR).canopyPct;
 const midCenturyWater = getEcologicalMetrics(MID_CENTURY_YEAR).waterMillions;
 const finalMetrics = getEcologicalMetrics(RANGE_END);
 
-// [ID 410]: Mi'kmaq St. Margaret's Bay dialect verification flag.
-// Set to true so full Mi'kmaq (L'nui'suti) translations display across all pages;
-// can also be toggled via setMikmaqDialectVerified(false) to demonstrate the [ID 410] gate.
-export let MIKMAQ_DIALECT_VERIFIED = true;
+// [ID 410]: Drafts are visible while qualified local-dialect verification is pending.
+export let MIKMAQ_DIALECT_VERIFIED = false;
 
 export function setMikmaqDialectVerified(verified) {
   MIKMAQ_DIALECT_VERIFIED = Boolean(verified);
@@ -28,17 +27,14 @@ export function setMikmaqDialectVerified(verified) {
 }
 
 export const MIKMAQ_UNVERIFIED_NOTICE = {
-  bannerTitle:
-    "Mi'kmaq (L'nui'suti • St. Margaret's Bay Dialect) — Active",
-  bannerBody:
-    "Viewing page text in Mi'kmaq (L'nui'suti). St. Margaret's Bay dialect verification status ([ID 410]) can be toggled for client review.",
-  unverifiedTitle:
-    "Mi'kmaq (St. Margaret's Bay Dialect) — Pending Client Verification",
-  unverifiedBody:
-    "Mi'kmaq page text is hidden and unavailable until verified by the client in the St. Margaret's Bay dialect ([ID 410]).",
-  unavailableText:
-    "[Mi'kmaq text unavailable — pending St. Margaret's Bay dialect verification]",
-  unavailableShort: "[Mi'kmaq unavailable — unverified]",
+  en: {
+    title: "Mi’kmaq translations are unverified drafts.",
+    body: "A qualified reviewer has yet to confirm their linguistic accuracy and suitability for the local dialect. Mi’kmaq audio narration is unavailable.",
+  },
+  fr: {
+    title: "Les traductions en mi’kmaq sont des versions provisoires non vérifiées.",
+    body: "Une personne qualifiée doit encore confirmer leur exactitude linguistique et leur adéquation au dialecte local. La narration audio en mi’kmaq est indisponible.",
+  },
 };
 
 export const MULTILINGUAL_CONTENT_STORE = {
@@ -83,6 +79,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         subscribe: "Subscribe",
         subscribeUnavailable: "Newsletter subscriptions are currently unavailable.",
         attribution: "Narration credits",
+        photoCredits: "Photo credits",
         menuTitle: "Menu",
         resourceTitle: "Resources",
         otherTitle: "Legal & Info",
@@ -243,7 +240,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
           quickSelection: "Jump to a simulation year",
           chapterYears: "Years in this chapter",
           chapterTopics: "Chapter topics",
-          modelNote: "Illustrative ecological model. Site data and historical details are pending verification.",
+          modelNote: "Illustrative simulation only. These values are hypothetical estimates from an educational model. They are neither measured environmental data, verified scientific projections, nor official statistics for the Woodland Conservation Area.",
           waterUnit: "{value}M L",
         },
         soundOff: "🔊 Listen to Live Forest Wind",
@@ -858,6 +855,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
         subscribe: "S'abonner",
         subscribeUnavailable: "Les inscriptions à l’infolettre sont actuellement indisponibles.",
         attribution: "Crédits de narration",
+        photoCredits: "Crédits photo",
         menuTitle: "Menu",
         resourceTitle: "Ressources",
         otherTitle: "Informations",
@@ -1018,7 +1016,7 @@ export const MULTILINGUAL_CONTENT_STORE = {
           quickSelection: "Aller à une année de simulation",
           chapterYears: "Années de ce chapitre",
           chapterTopics: "Sujets du chapitre",
-          modelNote: "Modèle écologique illustratif. Les données du site et les détails historiques restent à vérifier.",
+          modelNote: "Simulation à titre illustratif seulement. Ces valeurs sont des estimations hypothétiques issues d’un modèle éducatif. Elles ne constituent ni des mesures environnementales, ni des projections scientifiques vérifiées, ni des statistiques officielles de l’aire de conservation Woodland.",
           waterUnit: "{value} M L",
         },
         soundOff: "🔊 Écouter le vent de la forêt",
@@ -2229,42 +2227,6 @@ II. Kelu'lk Tel-lukuti
 };
 
 /**
- * Purpose: Recursively replace unverified string values with the unavailable
- * placeholder while preserving keys, arrays, images, URLs, and IDs when
- * MIKMAQ_DIALECT_VERIFIED is false ([ID 410]).
- */
-const PRESERVED_KEYS = new Set([
-  "id",
-  "imgSrc",
-  "audioDescSrc",
-  "url",
-  "value",
-]);
-
-function maskUnverifiedTree(node, keyName = "") {
-  if (node === null || node === undefined) return node;
-  if (typeof node === "string") {
-    if (PRESERVED_KEYS.has(keyName)) return node;
-    return node.length <= 28
-      ? MIKMAQ_UNVERIFIED_NOTICE.unavailableShort
-      : MIKMAQ_UNVERIFIED_NOTICE.unavailableText;
-  }
-  if (Array.isArray(node)) {
-    return node.map((item) => maskUnverifiedTree(item, keyName));
-  }
-  if (typeof node === "object") {
-    const masked = {};
-    for (const [k, v] of Object.entries(node)) {
-      masked[k] = maskUnverifiedTree(v, k);
-    }
-    return masked;
-  }
-  return node;
-}
-
-const UNVERIFIED_MIKMAQ_CACHE = maskUnverifiedTree(MULTILINGUAL_CONTENT_STORE.en);
-
-/**
  * Purpose: Check whether a language's content is verified for deployment.
  */
 export function isLanguageVerified(language) {
@@ -2281,12 +2243,9 @@ export function isLanguageVerified(language) {
  *
  * [ID 101]: Displays in Selected Language (en, fr, mic)
  * [ID 201]: Synchronous in-memory lookup (< 1 ms, well under 200 ms)
- * [ID 410]: Supports both verified Mi'kmaq L'nui'suti text and unverified gate mode
+ * [ID 410]: Draft availability is independent of qualified verification.
  */
 export function getLocalizedPageText(pageKey, language = "en") {
-  if (language === "mic" && !isLanguageVerified("mic")) {
-    return UNVERIFIED_MIKMAQ_CACHE[pageKey] || {};
-  }
   const langStore =
     MULTILINGUAL_CONTENT_STORE[language] || MULTILINGUAL_CONTENT_STORE.en;
   return langStore[pageKey] || MULTILINGUAL_CONTENT_STORE.en[pageKey] || {};

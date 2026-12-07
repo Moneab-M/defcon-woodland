@@ -1,3 +1,8 @@
+/**
+ * Shared section narration control and unavailable status.
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React (https://react.dev/)
+ */
 import { useId, useLayoutEffect } from "react";
 import { getLocalSectionAudioSrc, getSectionAudioId, getSectionAudioSrc } from "../audio/sectionAudio";
 import { useLanguage } from "../context/LanguageContext";
@@ -41,7 +46,7 @@ export default function SectionAudioButton({
         data-section-audio-id={id}
         onClick={() => toggle(id, src)}
       />
-      <p id={noticeId} role="status" className={unavailable ? noticeClassName : "sr-only"}>
+      <p id={noticeId} role="status" lang={language === "mic" ? "en" : undefined} className={unavailable ? noticeClassName : "sr-only"}>
         {unavailable ? t("common.sectionAudio.unavailable") : ""}
       </p>
     </div>

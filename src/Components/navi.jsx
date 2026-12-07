@@ -1,4 +1,8 @@
-// src/Components/navi.jsx
+/**
+ * Shared site navigation and footer.
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: Tailwind CSS (https://tailwindcss.com/) and React Router (https://reactrouter.com/)
+ */
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, matchPath } from "react-router-dom";
 import { FaMoon, FaSun, FaFacebook, FaYoutube, FaBars, FaTimes } from "react-icons/fa";
@@ -44,7 +48,7 @@ export default function Navbar() {
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   return (
-    <header className="woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent">
+    <header className="woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent max-[420px]:px-[8px]">
       <nav
         aria-label={t("common.nav.mainLabel")}
         onKeyDown={(event) => {
@@ -54,16 +58,16 @@ export default function Navbar() {
           }
         }}
       >
-        <div className="mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2">
+        <div className="mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2 max-[420px]:gap-[3px] max-[420px]:px-[4px]">
           {/* Brand Logo (Rooted / Woodland style) */}
           <Link
             to="/"
-            className="flex items-center gap-1 sm:gap-2 woodland-copy sm:text-lg font-normal tracking-tight woodland-ink shrink-0"
+            className="flex items-center gap-1 sm:gap-2 woodland-copy sm:text-lg font-normal tracking-tight woodland-ink min-w-0"
           >
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full woodland-action">
+            <span className="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-full woodland-action max-[420px]:w-[44px]">
               <TbTrees className="text-xl" aria-hidden="true" />
             </span>
-            <span className="sr-only min-[420px]:not-sr-only">{commonText.brandName || "Woodland"}</span>
+            <span className="sr-only min-[420px]:not-sr-only min-[420px]:truncate">{commonText.brandName || "Woodland"}</span>
           </Link>
 
           {/* Desktop Links */}
@@ -80,7 +84,7 @@ export default function Navbar() {
           </ul>
 
           {/* Right Controls: Language Selector + Theme Toggle + Contact Pill */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0 max-[420px]:gap-[3px]">
             <LanguageSelector />
 
             <button
@@ -89,7 +93,7 @@ export default function Navbar() {
               aria-label={
                 themeLabels.toggleAria || "Toggle light and dark mode"
               }
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] gap-1.5 whitespace-nowrap rounded-full woodland-action px-2 sm:px-3 py-1 woodland-copy woodland-ink hover:bg-black/5 dark:hover:bg-white/10 transition"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] gap-1.5 whitespace-nowrap rounded-full woodland-action px-2 sm:px-3 py-1 woodland-copy woodland-ink hover:bg-black/5 dark:hover:bg-white/10 transition max-[420px]:w-[44px] max-[420px]:px-0"
               title={t("common.theme.title")}
             >
               {theme === "dark" ? <FaSun /> : <FaMoon />}
@@ -284,6 +288,11 @@ export function Footer() {
                 <li>
                   <a href="/audio/credits.txt" className="woodland-ink transition">
                     {t("common.footer.attribution")}
+                  </a>
+                </li>
+                <li>
+                  <a href={`${import.meta.env.BASE_URL}photo-credits.txt`} className="woodland-ink transition">
+                    {t("common.footer.photoCredits")}
                   </a>
                 </li>
                 <li>

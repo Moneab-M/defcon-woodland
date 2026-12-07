@@ -4,6 +4,8 @@
  * and prerecorded narration, recreated in the "Rooted" woodland theme and localized
  * via LanguageContext.
  *
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React (https://react.dev/)
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  */
 
@@ -12,13 +14,10 @@ import { IoPaw } from "react-icons/io5";
 import { PiPlantFill } from "react-icons/pi";
 import { TbMushroomFilled, TbTrees } from "react-icons/tb";
 import { usePageText } from "../context/LanguageContext";
-import { getSectionAudioId } from "../audio/sectionAudio";
-import { usePrerecordedAudio } from "../context/PrerecordedAudioContext";
 import { reviewPhotos } from "../content/reviewPhotos";
 import { useText } from "../i18n/useText";
 import DetailDialog from "../Components/DetailDialog";
 import DetailTrigger from "../Components/DetailTrigger";
-import NarrationButton from "../Components/NarrationButton";
 import SectionAudioButton from "../Components/SectionAudioButton";
 
 import deer from "../assets/deer.jpg";
@@ -31,24 +30,17 @@ const featureIds = ["birch", "wetlands", "artifacts"];
 const pillarImages = { flora: fern, fauna: deer, fungi: reviewPhotos.fungi };
 
 const Ecosystem = ({ sectionRecordings }) => {
-  const { pageText, commonText, language, getPageText } = usePageText("ecosystem");
+  const { pageText, language, getPageText } = usePageText("ecosystem");
   const t = useText();
   const [selection, setSelection] = useState(null);
   const hasRecordings = language !== "mic";
-  const { activeId, toggleMikmaqSpeech } = usePrerecordedAudio();
 
   const features = pageText.features || [];
   const pillars = pageText.pillars || [];
   const title = pageText.title || "Ecosystem";
-  const narration = (id, text, heading, tone) => {
-    if (hasRecordings) {
-      return <SectionAudioButton pageId="ecosystem" sectionId={id} sectionTitle={heading} recordings={sectionRecordings} tone={tone} />;
-    }
-    const speechId = getSectionAudioId("ecosystem", id);
-    const playing = activeId === speechId;
-    const action = playing ? commonText.tts?.pause : commonText.tts?.readOutLoud;
-    return <NarrationButton label={`${action}: ${heading}`} playing={playing} aria-pressed={playing} tone={tone} onClick={() => toggleMikmaqSpeech(speechId, text)} />;
-  };
+  const narration = (id, heading, tone) => (
+    <SectionAudioButton pageId="ecosystem" sectionId={id} sectionTitle={heading} recordings={sectionRecordings} tone={tone} />
+  );
   const pillarIcons = {
     flora: <PiPlantFill className="woodland-ink  text-4xl" />,
     fauna: <IoPaw className="woodland-ink  text-4xl" />,
@@ -100,7 +92,7 @@ const Ecosystem = ({ sectionRecordings }) => {
             <h1 className="text-4xl sm:text-6xl font-normal tracking-tight woodland-ink">
               {title}
             </h1>
-            {narration("intro", pageText.intro, title, "light")}
+            {narration("intro", title, "light")}
           </div>
           <p className="mt-4 woodland-copy sm:text-lg woodland-ink max-w-3xl mx-auto woodland-line">
             {pageText.intro}
@@ -140,7 +132,7 @@ const Ecosystem = ({ sectionRecordings }) => {
                         </strong>{" "}
                         <span>{feat.text}</span>
                       </div>
-                      {narration(feat.id || featureIds[idx], `${feat.label} ${feat.text}`, feat.label.replace(/\s*:\s*$/, ""))}
+                      {narration(feat.id || featureIds[idx], feat.label.replace(/\s*:\s*$/, ""))}
                     </div>
                   </li>
                 ))}
@@ -170,7 +162,7 @@ const Ecosystem = ({ sectionRecordings }) => {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
 
                 <div className="pointer-events-none relative z-10 flex justify-end text-right woodland-ink [&_button]:pointer-events-auto">
-                  {narration(sp.id, sp.text, sp.title, "lightImage")}
+                  {narration(sp.id, sp.title, "lightImage")}
                 </div>
 
                 <div className="pointer-events-none relative z-10 woodland-photo-copy rounded-xl p-3">
@@ -212,7 +204,7 @@ const Ecosystem = ({ sectionRecordings }) => {
                   ) : (
                     pillarIcons[pillar.id]
                   )}
-                  {narration(pillar.id, pillar.text, pillar.title)}
+                  {narration(pillar.id, pillar.title)}
                 </div>
                 <h3 className="text-2xl font-normal woodland-ink  mb-3">
                   {pillar.title}

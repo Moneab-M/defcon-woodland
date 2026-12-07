@@ -1,0 +1,171 @@
+Supplemental run with the media assertion harness error
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          1 found (production-probe.cy.js)                                               │
+  │ Searched:       cypress/e2e/**/*.cy.{js,jsx,ts,tsx}                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  production-probe.cy.js                                                          (1 of 1)
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+[26577:1206/233132.122337:ERROR:sandbox/mac/system_services.cc:35] SetApplicationIsDaemon: Error Domain=NSOSStatusErrorDomain Code=-50 "paramErr: error in user parameter list" (-50)
+  1) plays the original Mission image description natively in en
+  ✓ fits 320px at Massive text with the browser reduced-motion preference in en (808ms)
+  2) plays the original Mission image description natively in fr
+  ✓ fits 320px at Massive text with the browser reduced-motion preference in fr (637ms)
+  3) loads and plays the English Talking Trees story natively
+
+  2 passing (19s)
+  3 failing
+
+  1) plays the original Mission image description natively in en:
+     AssertionError: Timed out retrying after 4000ms: Expected to find element: `undefined`, but never found it.
+      at Object.proxyGetter [as get] (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:80772:22)
+      at Context.eval (webpack:///./cypress/e2e/production-probe.cy.js:9:27)
+      at <unknown> (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:121881:17)
+      at tryCatcher (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:4285:29)
+
+  2) plays the original Mission image description natively in fr:
+     AssertionError: Timed out retrying after 4000ms: Expected to find element: `undefined`, but never found it.
+      at Object.proxyGetter [as get] (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:80772:22)
+      at Context.eval (webpack:///./cypress/e2e/production-probe.cy.js:9:27)
+      at <unknown> (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:121881:17)
+      at tryCatcher (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:4285:29)
+
+  3) loads and plays the English Talking Trees story natively:
+     AssertionError: Timed out retrying after 4000ms: Expected to find element: `undefined`, but never found it.
+      at Object.proxyGetter [as get] (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:80772:22)
+      at Context.eval (webpack:///./cypress/e2e/production-probe.cy.js:9:27)
+      at <unknown> (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:121881:17)
+      at tryCatcher (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:4181/__cypress/runner/cypress_runner.js:4285:29)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      3                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  3                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     19 seconds                                                                       │
+  │ Spec Ran:     production-probe.cy.js                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-native-probe-screens/production-probe.cy.js/plays the     (2560x1440)
+     original Mission image description natively in en (failed).png
+  -  /private/tmp/defcon-final-native-probe-screens/production-probe.cy.js/plays the     (2560x1440)
+     original Mission image description natively in fr (failed).png
+  -  /private/tmp/defcon-final-native-probe-screens/production-probe.cy.js/loads and     (2560x1440)
+     plays the English Talking Trees story natively (failed).png
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  production-probe.cy.js                   00:19        5        2        3        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     00:19        5        2        3        -        -
+
+
+Corrected supplemental production media and reduced-motion checks
+Warning: We failed to trash the existing run results.
+
+This error will not affect or change the exit code.
+
+Error: spawn Unknown system error -86
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at spawn (node:child_process:800:9)
+    at execFile (node:child_process:349:17)
+    at execFile (node:child_process:245:21)
+    at execFile (node:electron/js2c/node_init:2:3936)
+    at s.exports (<embedded>:1293:996353)
+    at s.exports (<embedded>:1293:996954)
+    at s.exports (<embedded>:1293:1024213)
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          1 found (production-probe.cy.js)                                               │
+  │ Searched:       cypress/e2e/**/*.cy.{js,jsx,ts,tsx}                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  production-probe.cy.js                                                          (1 of 1)
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+[39886:1206/233930.479697:ERROR:sandbox/mac/system_services.cc:35] SetApplicationIsDaemon: Error Domain=NSOSStatusErrorDomain Code=-50 "paramErr: error in user parameter list" (-50)
+  ✓ plays the original Mission image description natively in en (5534ms)
+  ✓ fits 320–768px at Massive text with the browser reduced-motion preference in en (1227ms)
+  ✓ plays the original Mission image description natively in fr (942ms)
+  ✓ fits 320–768px at Massive text with the browser reduced-motion preference in fr (869ms)
+  ✓ loads and plays the English Talking Trees story natively (759ms)
+
+  5 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     9 seconds                                                                        │
+  │ Spec Ran:     production-probe.cy.js                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  production-probe.cy.js                   00:09        5        5        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:09        5        5        -        -        -

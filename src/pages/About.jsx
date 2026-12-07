@@ -6,6 +6,8 @@
  * styled in the "Rooted" woodland theme and localized via LanguageContext.
  *
  * Author: Patrick Gosse (A00463761) | Multilingual & Theme: DEFCON
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * COTS: React (https://react.dev/)
  * Course: CSCI 3428 – Software Engineering
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 401]–[ID 410]
  */
@@ -19,7 +21,6 @@ import { useText } from "../i18n/useText";
 import DetailDialog from "../Components/DetailDialog";
 import DetailTrigger from "../Components/DetailTrigger";
 import ImageAudioButton from "../Components/ImageAudioButton";
-import NarrationButton from "../Components/NarrationButton";
 import SectionAudioButton from "../Components/SectionAudioButton";
 import usePrefersReducedMotion from "../Components/usePrefersReducedMotion";
 import heroBg from "../assets/Light BG Image.jpg";
@@ -27,7 +28,6 @@ import deerPhoto from "../assets/deer.jpg";
 import woodlandPhoto from "../assets/woodland/image1.jpg";
 import lakePhoto from "../assets/lake.jpg";
 import missionPhoto from "../assets/woodland/image4.jpg";
-
 
 const panelPhotos = { about: woodlandPhoto, mission: missionPhoto, vision: lakePhoto };
 
@@ -58,7 +58,7 @@ const pillBtn =
 export default function About({ sectionRecordings }) {
   const { language, pageText } = usePageText("about");
   const t = useText();
-  const { activeId, playingId, toggleMikmaqSpeech, toggleMikmaqPause } = usePrerecordedAudio();
+  const { playingId } = usePrerecordedAudio();
   const effectiveAmbientVolume = ambientVolume * (playingId ? NARRATION_AMBIENT_MULTIPLIER : 1);
   const scrollBehavior = usePrefersReducedMotion() ? "auto" : "smooth";
   const sections = pageText.sections || [];
@@ -66,7 +66,6 @@ export default function About({ sectionRecordings }) {
   const timeline = pageText.timeline || [];
   const faqs = pageText.faqs || [];
   const hasStoryNarration = language === "en" || language === "fr";
-  const imageAction = (language === "mic" && pageText.imageAudio?.replace(/^🔊 /u, "")) || t("common.imageAudio.play");
 
   const [textSize, setTextSize] = useState("woodland-copy");
   const [dyslexic, setDyslexic] = useState(false);
@@ -228,17 +227,6 @@ export default function About({ sectionRecordings }) {
 
     return () => observer.disconnect();
   }, [sections]);
-
-  // Preserve the Mi'kmaq image description pause/resume shortcut.
-  useEffect(() => {
-    if (language !== "mic" || !activeId?.startsWith("about-image:")) return;
-    const onKey = (event) => {
-      if (event.code !== "Space" || event.target?.closest?.("button")) return;
-      if (toggleMikmaqPause(activeId)) event.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [language, activeId, toggleMikmaqPause]);
 
   const toggleFaq = (index) => {
     setFaqOpenIndex((prev) => (prev === index ? null : index));
@@ -408,16 +396,7 @@ export default function About({ sectionRecordings }) {
                     ) : (
                       <p className="woodland-copy">{t("common.detail.imageUnavailable")}</p>
                     )}
-                    {language === "mic" ? (
-                      <NarrationButton
-                        label={`${imageAction}: ${sec.title}`}
-                        data-cy={`about-image-narration-${sec.id}`}
-                        playing={playingId === `about-image:${sec.id}`}
-                        aria-pressed={activeId === `about-image:${sec.id}`}
-                        className="relative overflow-hidden"
-                        onClick={handleButtonClick(() => toggleMikmaqSpeech(`about-image:${sec.id}`, sec.ttsFallback, { restart: true }))}
-                      />
-                    ) : image && (
+                    {image && (
                       <ImageAudioButton
                         imageId={sec.id}
                         imageTitle={sec.title}
@@ -426,6 +405,17 @@ export default function About({ sectionRecordings }) {
                           typeof __WOODLAND_LOCAL_SECTION_AUDIO__ !== "undefined" && __WOODLAND_LOCAL_SECTION_AUDIO__
                           ? `/local-audio/images/gallery-4_${language}.mp3` : undefined}
                       />
+                    )}
+                    {sec.id === "mission" && sec.reviewImage && (
+                      <figure className="mt-2 space-y-2">
+                        <img
+                          src={reviewPhotos.mission}
+                          alt={sec.reviewImage.alt}
+                          loading="lazy"
+                          className="w-full md:w-[240px] h-[165px] object-cover rounded-lg border border-black/10 dark:border-white/10"
+                        />
+                        <figcaption className="woodland-copy italic woodland-ink">{sec.reviewImage.caption}</figcaption>
+                      </figure>
                     )}
                   </div>
 
