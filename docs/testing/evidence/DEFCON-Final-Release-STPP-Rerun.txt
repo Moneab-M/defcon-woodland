@@ -1,0 +1,217 @@
+Detached candidate STPP component and integration rerun
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          4 found (section-audio-manual.cy.jsx, SectionAudioButton.reference.cy.jsx, Acc │
+  │                 essibilityTab.ai.cy.jsx, integration/section-audio.int.cy.jsx)                 │
+  │ Searched:       cypress/components/section-audio-manual.cy.jsx, cypress/components/SectionAudi │
+  │                 oButton.reference.cy.jsx, cypress/components/AccessibilityTab.ai.cy.jsx, cypre │
+  │                 ss/components/integration/section-audio.int.cy.jsx                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  section-audio-manual.cy.jsx                                                     (1 of 4)
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+  Section Audio Button - Manual Component Test
+    ✓ identifies the button, plays and stops audio, handles unavailable recordings and language changes (586ms)
+
+
+  1 passing (615ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     section-audio-manual.cy.jsx                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  SectionAudioButton.reference.cy.jsx                                             (2 of 4)
+
+
+  SectionAudioButton component
+    ✓ has the correct identifier and initial play state (49ms)
+    ✓ changes to the stop state during playback (180ms)
+    ✓ shows an unavailable message when no recording exists (95ms)
+    ✓ stops playback when the selected language changes (175ms)
+
+
+  4 passing (539ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     SectionAudioButton.reference.cy.jsx                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  AccessibilityTab.ai.cy.jsx                                                      (3 of 4)
+
+
+  AccessibilityTab AI component test
+    ✓ shows the default accessibility settings (60ms)
+    ✓ applies and saves the selected text size (169ms)
+    ✓ applies and saves the selected contrast (147ms)
+    ✓ applies and saves the selected line spacing (143ms)
+    ✓ restores all preferences after remounting (416ms)
+
+
+  5 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     AccessibilityTab.ai.cy.jsx                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  integration/section-audio.int.cy.jsx                                            (4 of 4)
+
+
+  Section audio bottom-up integration
+    ✓ selects the correct English recording (135ms)
+    ✓ stops the first recording before starting the second (1005ms)
+    ✓ stops English playback and selects French audio (256ms)
+    ✓ does not resolve an unapproved Mi'kmaq recording (13ms)
+
+
+  4 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     integration/section-audio.int.cy.jsx                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  section-audio-manual.cy.jsx              617ms        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  SectionAudioButton.reference.cy.jsx      542ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  AccessibilityTab.ai.cy.jsx               00:01        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  integration/section-audio.int.cy.js      00:01        4        4        -        -        - │
+  │    x                                                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:03       14       14        -        -        -
+
+
+Detached candidate ID 106 E2E rerun
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          1 found (id-106-unavailable-audio.e2e.cy.js)                                   │
+  │ Searched:       cypress/e2e/id-106-unavailable-audio.e2e.cy.js                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  id-106-unavailable-audio.e2e.cy.js                                              (1 of 1)
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+  SRS ID 106 - Unavailable section recording
+    ✓ handles an unavailable Home hero recording gracefully (1472ms)
+
+
+  1 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     id-106-unavailable-audio.e2e.cy.js                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  id-106-unavailable-audio.e2e.cy.js       00:01        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:01        1        1        -        -        -

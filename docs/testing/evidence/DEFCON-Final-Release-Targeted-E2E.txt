@@ -1,0 +1,399 @@
+Final candidate targeted E2E attempt with concurrent browser runs
+Warning: We failed to trash the existing run results.
+
+This error will not affect or change the exit code.
+
+Error: spawn Unknown system error -86
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at spawn (node:child_process:800:9)
+    at execFile (node:child_process:349:17)
+    at execFile (node:child_process:245:21)
+    at execFile (node:electron/js2c/node_init:2:3936)
+    at s.exports (<embedded>:1293:996353)
+    at s.exports (<embedded>:1293:996954)
+    at s.exports (<embedded>:1293:1024213)
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          4 found (batch-2a-images.e2e.cy.js, prerecorded-audio.e2e.cy.js, talking-trees │
+  │                 -adventure.e2e.cy.js, woodland-timeline.e2e.cy.js)                             │
+  │ Searched:       cypress/e2e/batch-2a-images.e2e.cy.js, cypress/e2e/prerecorded-audio.e2e.cy.js │
+  │                 , cypress/e2e/talking-trees-adventure.e2e.cy.js, cypress/e2e/woodland-timeline │
+  │                 .e2e.cy.js                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  batch-2a-images.e2e.cy.js                                                       (1 of 4)
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+  ✓ shows inherited woodland images and the bundled Yellow Birch photograph (4329ms)
+  ✓ shows the three About panels and restored species with French alternatives (3387ms)
+  ✓ describes Gallery photos and loads only approved CMS items through portable URLs (1317ms)
+
+  3 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     9 seconds                                                                        │
+  │ Spec Ran:     batch-2a-images.e2e.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  prerecorded-audio.e2e.cy.js                                                     (2 of 4)
+
+
+  Production prerecorded audio
+    ✓ keeps the localized transcript available if a tree recording fails in either language (6060ms)
+[38334:1206/233856.509659:ERROR:sandbox/mac/system_services.cc:35] SetApplicationIsDaemon: Error Domain=NSOSStatusErrorDomain Code=-50 "paramErr: error in user parameter list" (-50)
+    1) plays production section MP3s natively in English and French and releases the previous language
+    ✓ plays the French story and a topic through one native player (1298ms)
+    ✓ shows saved Mi'kmaq drafts and releases English narration without playing a fallback (1613ms)
+
+
+  3 passing (16s)
+  1 failing
+
+  1) Production prerecorded audio
+       plays production section MP3s natively in English and French and releases the previous language:
+
+      Timed out retrying after 4050ms
+      + expected - actual
+
+      -'loading'
+      +'playing'
+
+      at Context.eval (webpack://woodland-conservation/./cypress/e2e/prerecorded-audio.e2e.cy.js:66:19)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     15 seconds                                                                       │
+  │ Spec Ran:     prerecorded-audio.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/prerecorded-audio.e2e.cy.js/P    (2560x1440)
+     roduction prerecorded audio -- plays production section MP3s natively in English
+      and French and releases the previous language (failed).png
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  talking-trees-adventure.e2e.cy.js                                               (3 of 4)
+
+
+  ✓ renders the yellow-birch-1 desktop scene with readable light-mode controls (9894ms)
+  ✓ renders the red-maple-1 desktop scene with readable light-mode controls (6422ms)
+  ✓ renders the red-spruce-1 desktop scene with readable light-mode controls (3894ms)
+  ✓ renders the white-pine-1 desktop scene with readable light-mode controls (5467ms)
+  ✓ fits the French dark-mode adventure and controls at 390 px (2592ms)
+  ✓ keeps the French Talking Trees roster and recording failure usable on mobile (494ms)
+  ✓ fits the adventure at every release width (en, motion off) (298ms)
+  ✓ fits the adventure at every release width (en, motion on) (293ms)
+  ✓ fits the adventure at every release width (fr, motion off) (227ms)
+  ✓ fits the adventure at every release width (fr, motion on) (218ms)
+
+  10 passing (31s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  5                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     30 seconds                                                                       │
+  │ Spec Ran:     talking-trees-adventure.e2e.cy.js                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1756)
+     y.js/talking-trees-yellow-birch-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1756)
+     y.js/talking-trees-red-maple-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1799)
+     y.js/talking-trees-red-spruce-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1897)
+     y.js/talking-trees-white-pine-1-desktop (1).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c     (708x3498)
+     y.js/talking-trees-red-maple-mobile-dark (1).png
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  woodland-timeline.e2e.cy.js                                                     (4 of 4)
+
+
+  Living Forest Twin and Woodland Chronicle
+    ✓ uses every chapter start and end for slider, chapter, progress and species selection (3369ms)
+    ✓ aligns marker centers with thumb travel at desktop and mobile widths (852ms)
+    ✓ supports the native slider and chapter rail keyboard controls with French labels on mobile (1112ms)
+    ✓ advances through chapters, stops at 2075, and allows manual interruption and replay (1067ms)
+
+
+  4 passing (7s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     woodland-timeline.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  batch-2a-images.e2e.cy.js                00:09        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✖  prerecorded-audio.e2e.cy.js              00:15        4        3        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  talking-trees-adventure.e2e.cy.js        00:30       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  woodland-timeline.e2e.cy.js              00:06        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 4 failed (25%)                      01:02       21       20        1        -        -
+
+
+Final candidate targeted production E2E rerun
+Warning: We failed to trash the existing run results.
+
+This error will not affect or change the exit code.
+
+Error: spawn Unknown system error -86
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at spawn (node:child_process:800:9)
+    at execFile (node:child_process:349:17)
+    at execFile (node:child_process:245:21)
+    at execFile (node:electron/js2c/node_init:2:3936)
+    at s.exports (<embedded>:1293:996353)
+    at s.exports (<embedded>:1293:996954)
+    at s.exports (<embedded>:1293:1024213)
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          4 found (batch-2a-images.e2e.cy.js, prerecorded-audio.e2e.cy.js, talking-trees │
+  │                 -adventure.e2e.cy.js, woodland-timeline.e2e.cy.js)                             │
+  │ Searched:       cypress/e2e/batch-2a-images.e2e.cy.js, cypress/e2e/prerecorded-audio.e2e.cy.js │
+  │                 , cypress/e2e/talking-trees-adventure.e2e.cy.js, cypress/e2e/woodland-timeline │
+  │                 .e2e.cy.js                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  batch-2a-images.e2e.cy.js                                                       (1 of 4)
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+  ✓ shows inherited woodland images and the bundled Yellow Birch photograph (1278ms)
+  ✓ shows the three About panels and restored species with French alternatives (1155ms)
+  ✓ describes Gallery photos and loads only approved CMS items through portable URLs (432ms)
+
+  3 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     batch-2a-images.e2e.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  prerecorded-audio.e2e.cy.js                                                     (2 of 4)
+
+
+  Production prerecorded audio
+    ✓ keeps the localized transcript available if a tree recording fails in either language (1509ms)
+[45266:1206/234400.320831:ERROR:sandbox/mac/system_services.cc:35] SetApplicationIsDaemon: Error Domain=NSOSStatusErrorDomain Code=-50 "paramErr: error in user parameter list" (-50)
+    ✓ plays production section MP3s natively in English and French and releases the previous language (1726ms)
+    ✓ plays the French story and a topic through one native player (892ms)
+    ✓ shows saved Mi'kmaq drafts and releases English narration without playing a fallback (951ms)
+
+
+  4 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     prerecorded-audio.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  talking-trees-adventure.e2e.cy.js                                               (3 of 4)
+
+
+  ✓ renders the yellow-birch-1 desktop scene with readable light-mode controls (2002ms)
+  ✓ renders the red-maple-1 desktop scene with readable light-mode controls (1728ms)
+  ✓ renders the red-spruce-1 desktop scene with readable light-mode controls (1822ms)
+  ✓ renders the white-pine-1 desktop scene with readable light-mode controls (1846ms)
+  ✓ fits the French dark-mode adventure and controls at 390 px (1642ms)
+  ✓ keeps the French Talking Trees roster and recording failure usable on mobile (387ms)
+  ✓ fits the adventure at every release width (en, motion off) (216ms)
+  ✓ fits the adventure at every release width (en, motion on) (203ms)
+  ✓ fits the adventure at every release width (fr, motion off) (199ms)
+  ✓ fits the adventure at every release width (fr, motion on) (198ms)
+
+  10 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  5                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     talking-trees-adventure.e2e.cy.js                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1756)
+     y.js/talking-trees-yellow-birch-1-desktop (2).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1756)
+     y.js/talking-trees-red-maple-1-desktop (2).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1799)
+     y.js/talking-trees-red-spruce-1-desktop (2).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c    (2252x1897)
+     y.js/talking-trees-white-pine-1-desktop (2).png
+  -  /private/tmp/defcon-final-clean-target-e2e-screens/talking-trees-adventure.e2e.c     (708x3498)
+     y.js/talking-trees-red-maple-mobile-dark (2).png
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  woodland-timeline.e2e.cy.js                                                     (4 of 4)
+
+
+  Living Forest Twin and Woodland Chronicle
+    ✓ uses every chapter start and end for slider, chapter, progress and species selection (1385ms)
+    ✓ aligns marker centers with thumb travel at desktop and mobile widths (222ms)
+    ✓ supports the native slider and chapter rail keyboard controls with French labels on mobile (408ms)
+    ✓ advances through chapters, stops at 2075, and allows manual interruption and replay (657ms)
+
+
+  4 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     woodland-timeline.e2e.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  batch-2a-images.e2e.cy.js                00:02        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  prerecorded-audio.e2e.cy.js              00:05        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  talking-trees-adventure.e2e.cy.js        00:10       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  woodland-timeline.e2e.cy.js              00:02        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:21       21       21        -        -        -

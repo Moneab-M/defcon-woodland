@@ -1,0 +1,21 @@
+Pre-change baseline versus working, checkout and built assets
+Working copy: 236 MP3s, zero missing, extra or changed files
+  sections: 87 EN, 87 FR
+  images: 7 EN, 7 FR
+  trees: 24 EN, 24 FR
+Detached checkout: 236 MP3s, zero missing, extra or changed files
+  sections: 87 EN, 87 FR
+  images: 7 EN, 7 FR
+  trees: 24 EN, 24 FR
+Built production site: 236 MP3s, zero missing, extra or changed files
+  sections: 87 EN, 87 FR
+  images: 7 EN, 7 FR
+  trees: 24 EN, 24 FR
+Published audio manifest: 236 unique entries, all present in the SHA-256 baseline
+black-capped-chickadee.jpg: source and output byte match, decoded OK
+bracken-fern.jpg: source and output byte match, decoded OK
+mushrooms-on-dead-log.jpg: source and output byte match, decoded OK
+regenerating-woodland.jpg: source and output byte match, decoded OK
+yellow-birch-bark.jpg: source and output byte match, decoded OK
+Photo credits: present in production output
+Local audio staging: absent from checkout and production output

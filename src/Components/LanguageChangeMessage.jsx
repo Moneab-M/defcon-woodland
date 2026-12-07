@@ -12,7 +12,7 @@
  * - React Router useLocation: https://reactrouter.com/en/main/hooks/use-location
  *
  * Notes:
- * - Polite status message (GentleMessage), never takes focus, no timer.
+ * - A persistent polite live region announces the change without taking focus.
  * - Removed when dismissed or when the visitor goes to another page.
  */
 
@@ -32,12 +32,14 @@ export default function LanguageChangeMessage() {
   const t = useText();
   const { pathname } = useLocation();
   const previous = useRef(language); // the language at first load (stored or default)
+  const previousFocus = useRef(null);
   const [visible, setVisible] = useState(false);
 
-  // A later change of language shows the message (not for Mi'kmaq: its own notice explains)
+  // The confirmation is used only for English and French.
   useEffect(() => {
     if (previous.current === language) return;
     previous.current = language;
+    previousFocus.current = document.activeElement;
     setVisible(language !== "mic");
   }, [language]);
 
@@ -46,13 +48,23 @@ export default function LanguageChangeMessage() {
     setVisible(false);
   }, [pathname]);
 
-  if (!visible) return null;
+  const message = visible ? t("common.languageChanged") : "";
+
+  function dismiss() {
+    setVisible(false);
+    previousFocus.current?.focus?.({ preventScroll: true });
+  }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-4" data-cy="language-confirmation">
-      <GentleMessage kind="good" onDismiss={() => setVisible(false)}>
-        {t("common.languageChanged")}
-      </GentleMessage>
-    </div>
+    <>
+      <p className="sr-only" role="status" data-cy="language-status">{message}</p>
+      {visible && (
+        <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 pt-4" data-cy="language-confirmation">
+          <GentleMessage kind="good" onDismiss={dismiss} announce={false}>
+            {message}
+          </GentleMessage>
+        </div>
+      )}
+    </>
   );
 }

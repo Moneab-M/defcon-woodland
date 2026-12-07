@@ -67,15 +67,15 @@ describe("Image Audio Button", () => {
     mountButtons();
     cy.get('[data-cy="image-audio-button-one"]')
       .should("have.attr", "aria-pressed", "false")
-      .and("contain.text", "Play image description")
+      .and("have.attr", "aria-label", "Play image description")
       .click()
       .should("have.attr", "aria-pressed", "true")
-      .and("contain.text", "Stop image description");
+      .and("have.attr", "aria-label", "Stop image description");
     cy.window().its("__played").should("deep.equal", ["/audio/one.mp3"]);
     cy.get('[data-cy="image-audio-button-one"]')
       .click()
       .should("have.attr", "aria-pressed", "false")
-      .and("contain.text", "Play image description");
+      .and("have.attr", "aria-label", "Play image description");
     cy.window().its("__paused").should("be.gte", 1);
   });
 
@@ -172,13 +172,13 @@ describe("Image Audio Button", () => {
   it("shows French labels", () => {
     cy.window().then((win) => win.localStorage.setItem("wc_selected_language", "fr"));
     mountButtons();
-    cy.get('[data-cy="image-audio-button-one"]').should("contain.text", "Écouter la description de l'image");
+    cy.get('[data-cy="image-audio-button-one"]').should("have.attr", "aria-label", "Écouter la description de l'image");
   });
 
   // ---------- SCRUM-11: language-aware lookup ----------
 
   /** Purpose: Mount buttons that use the language lookup, plus a switcher button. */
-  function mountLookup(imageId = "about") {
+  function mountLookup(imageId = "about", src) {
     function Switcher() {
       const { setLanguage } = useLanguage();
       return (
@@ -192,7 +192,7 @@ describe("Image Audio Button", () => {
       <LanguageProvider>
         <PrerecordedAudioProvider>
           <Switcher />
-          <ImageAudioButton imageId={imageId} />
+          <ImageAudioButton imageId={imageId} src={src} />
         </PrerecordedAudioProvider>
       </LanguageProvider>
     );
@@ -211,13 +211,13 @@ describe("Image Audio Button", () => {
     cy.window().its("__fakeAudio.src").should("match", /\/audio\/images\/about_fr\.mp3$/);
   });
 
-  it("plays nothing and shows the notice for Mi'kmaq", () => {
+  it("shows unavailable audio and blocks an English override in Mi'kmaq", () => {
     cy.window().then((win) => {
       win.localStorage.setItem("wc_selected_language", "mic");
       win.speechSynthesis.speak = cy.stub().as("speak");
     });
-    mountLookup();
-    cy.get('[data-cy="image-audio-button-about"]').click().should("have.attr", "aria-pressed", "false");
+    mountLookup("about", "/audio/images/about_en.mp3");
+    cy.get('[data-cy="image-audio-button-about"]').should("have.attr", "aria-disabled", "true").click().should("have.attr", "aria-pressed", "false");
     cy.get('[data-cy="image-audio-unavailable-about"]').should("be.visible");
     cy.window().its("__played").should("have.length", 0);
     cy.get("@speak").should("not.have.been.called");

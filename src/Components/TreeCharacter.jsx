@@ -1,51 +1,14 @@
 /**
- * @file TreeCharacter.jsx
- * @description A friendly drawn tree character for each Talking Tree species
- * (yellow birch, red spruce, red maple, white pine). Each has a small smiling
- * face on its trunk. When "speaking" the crown sways slowly and the mouth opens
- * and closes gently. The eyes blink every few seconds.
+ * Original, articulated character illustrations for the four Talking Trees.
+ * Jira: SCRUM-56, SCRUM-78 | SRS: [ID 316], [ID 318], [ID 411]
  *
- * Author: Moneab Milad (DEFCON)
- * Jira: SCRUM-56, SCRUM-78 | SRS: [ID 318], [ID 411], [ID 316]
- *
- * NEEDS CLIENT APPROVAL before release: new illustrations ([ID 318], [ID 411]); tracked in SCRUM-63.
- *
- * COTS (Commercial Off-The-Shelf Software):
- * - React: https://react.dev
- *
- * Notes:
- * - Species are told apart by SHAPE: birch = oval crown of small round leaves and
- *   pale peeling trunk; spruce = narrow cone of drooping jagged tiers; maple =
- *   broad crown with a lobed, pointed outline; white pine = tall straight trunk
- *   with flat horizontal tiers and long needle tufts.
- * - Colours come only from the illustration palette below, plus currentColor for
- *   outlines (black in Light Mode, pale yellow in Dark Mode). No green, red or neon.
- * - The face sits on a small pale cream patch with dark brown features, so it is
- *   readable on every trunk in both Light and Dark Mode (currentColor would be
- *   pale on pale in Dark Mode).
- * - Animation lives in src/index.css (classes starting tree-character-) and is
- *   switched off under prefers-reduced-motion.
- * - Needs no location and no camera. Nothing is stored.
- *
- * Palette (HSV: hue deg / saturation % / value %). Forbidden: Red = hue 345-15 with
- * saturation >= 30; Green = hue 75-165 with saturation >= 30; Neon = saturation >= 90
- * and value >= 90.
- *   #6B4F3A bark          26 / 46 / 42  hue outside red and green; not neon
- *   #8A6A4F bark          27 / 43 / 54  hue outside red and green; not neon
- *   #E8DCC8 birch bark    38 / 14 / 91  hue outside red and green; saturation low
- *   #C9B79C birch bark    36 / 22 / 79  hue outside red and green; saturation low
- *   #C9A227 golden foliage 46 / 81 / 79 hue outside red and green; value under 90
- *   #B9772E golden foliage 32 / 75 / 73 hue outside red and green; value under 90
- *   #5F7A8A spruce blue-grey 202 / 31 / 54  hue outside red and green; not neon
- *   #3E5566 spruce blue-grey 206 / 39 / 40  hue outside red and green; not neon
- *   #EADFA8 pale cream    50 / 28 / 92  hue outside red and green; saturation under 90
+ * The characters use the established illustration palette. Publication of new
+ * illustrations is pending client approval. The knot coordinates are shared
+ * with the native buttons in TreeKnotHole.
  */
-
-import React from "react";
 import { useText } from "../i18n/useText";
+import "./TreeCharacter.css";
 
-// ---------- Global constants ----------
-const SPECIES = ["yellowBirch", "redSpruce", "redMaple", "whitePine"];
 const BARK_DARK = "#6B4F3A";
 const BARK = "#8A6A4F";
 const BIRCH_PALE = "#E8DCC8";
@@ -56,187 +19,187 @@ const SPRUCE = "#5F7A8A";
 const SPRUCE_DEEP = "#3E5566";
 const CREAM = "#EADFA8";
 const OUTLINE = "currentColor";
-const LINE = 2.5;
-// SCRUM-78: where the small knot-hole sits on each trunk (drawing units, viewBox 200 x 240)
-export const KNOT_POSITIONS = {
-  yellowBirch: [90, 218],
-  redSpruce: [100, 225],
-  redMaple: [80, 216],
-  whitePine: [100, 225],
-};
-// Black, white and grey-cream for the chickadee (low saturation, so not Red, Green or Neon)
 const CHICKADEE_BLACK = "#000000";
 const CHICKADEE_WHITE = "#FFFFFF";
 const CHICKADEE_BODY = "#D9D4C7";
 
-/** Purpose: Round to one decimal so the drawing stays small and stable. */
-const r1 = (n) => Math.round(n * 10) / 10;
+export const KNOT_POSITIONS = {
+  yellowBirch: [87, 211],
+  redSpruce: [97, 214],
+  redMaple: [110, 212],
+  whitePine: [97, 214],
+};
 
-/**
- * Purpose: Small face (two eyes and a smile) on a pale patch, centred on the trunk.
- *
- * Parameters:
- * - cy: vertical centre of the patch
- */
-function Face({ cy }) {
+const speciesTraits = {
+  yellowBirch: { bark: BIRCH_PALE, shade: BIRCH_SHADE, leaf: GOLD, face: 172, shoulder: 178 },
+  redSpruce: { bark: BARK_DARK, shade: BARK, leaf: SPRUCE, face: 178, shoulder: 183 },
+  redMaple: { bark: BARK, shade: BIRCH_SHADE, leaf: GOLD_DEEP, face: 172, shoulder: 174 },
+  whitePine: { bark: BARK, shade: BIRCH_SHADE, leaf: SPRUCE, face: 180, shoulder: 185 },
+};
+
+const birchLeaves = [
+  [56, 77, -42], [76, 48, -23], [106, 35, 28], [136, 49, 44], [150, 79, 62],
+  [52, 108, -52], [82, 85, 35], [113, 70, -21], [131, 97, 59], [111, 113, -42],
+];
+
+const mapleLeaves = [
+  [56, 77, -32, .72], [87, 51, -18, .78], [121, 45, 12, .82],
+  [145, 74, 25, .73], [77, 107, -26, .55], [114, 92, 18, .64], [145, 106, 38, .5],
+];
+
+const pineFans = [
+  [103, 27, .53, 2], [82, 56, .70, -8], [126, 67, .65, 8],
+  [58, 88, .78, -10], [123, 101, 1, 9], [73, 128, 1, -5], [144, 132, .67, 10],
+];
+
+function Leaf({ x, y, angle, scale = 1, maple = false }) {
+  const outline = maple
+    ? "M0 13 Q-2 10-9 10 L-8 5 Q-16 0-17-6 Q-12-4-9-6 L-6-11 L-4-9 L0-19 L4-9 L7-11 L9-5 Q13-5 17-7 Q16 1 9 6 L10 10 Q4 11 0 13Z"
+    : "M0 13 Q-16 6-12-5 Q-9-12 1-15 Q15-9 13 1 Q11 10 0 13Z";
   return (
-    <g data-cy="tree-character-face">
-      <ellipse cx="100" cy={cy} rx="17" ry="15" fill={CREAM} stroke={BARK_DARK} strokeWidth="1.5" />
-      <ellipse className="tree-character-eye" cx="93" cy={cy - 4} rx="2.8" ry="3.4" fill={BARK_DARK} />
-      <ellipse className="tree-character-eye" cx="107" cy={cy - 4} rx="2.8" ry="3.4" fill={BARK_DARK} />
-      <path
-        className="tree-character-mouth"
-        d={`M92 ${cy + 3} Q100 ${cy + 11} 108 ${cy + 3}`}
-        fill="none"
-        stroke={BARK_DARK}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
+    <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+      <path d={outline} fill={maple ? GOLD : CREAM} fillOpacity={maple ? ".88" : ".58"}
+        stroke={GOLD_DEEP} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M0 15 Q-2 4 0-8 M0 5 L6 0 M-1 2 L-6-2"
+        fill="none" stroke={BARK_DARK} strokeWidth="1.2" strokeLinecap="round" opacity=".65" />
     </g>
   );
 }
 
-/** Purpose: Yellow birch: oval crown of small round leaves, pale peeling trunk. */
-function YellowBirch() {
-  const leaves = [];
-  for (let i = 0; i < 24; i++) {
-    const a = (i * 15 * Math.PI) / 180;
-    leaves.push(
-      <circle key={i} cx={r1(100 + 55 * Math.cos(a))} cy={r1(85 + 64 * Math.sin(a))} r="11"
-        fill={GOLD} stroke={OUTLINE} strokeWidth="2" />
-    );
-  }
-  const dots = [[80, 60], [115, 55], [95, 85], [125, 90], [70, 100], [105, 115], [85, 125], [120, 120], [100, 38]];
+function BirchCrown() {
   return (
     <>
-      <path d="M80 148 C82 180 78 205 76 228 L124 228 C122 205 118 180 120 148 Z"
-        fill={BIRCH_PALE} stroke={OUTLINE} strokeWidth={LINE} strokeLinejoin="round" />
-      {/* thin curly peeling strips and short horizontal bark lines */}
-      <path d="M80 166 c-10 1 -12 9 -5 11 c5 1 7 -4 3 -6" fill="none" stroke={BARK} strokeWidth="2" strokeLinecap="round" />
-      <path d="M120 176 c10 1 12 9 5 11 c-5 1 -7 -4 -3 -6" fill="none" stroke={BARK} strokeWidth="2" strokeLinecap="round" />
-      <path d="M78 214 c-9 1 -11 8 -4 10 c5 1 6 -4 3 -5" fill="none" stroke={BARK} strokeWidth="2" strokeLinecap="round" />
-      <path d="M82 158 h9 M110 160 h8 M84 226 h10 M108 214 h10 M81 190 h4 M115 200 h4"
-        fill="none" stroke={BARK} strokeWidth="2" strokeLinecap="round" />
-      <g className="tree-character-crown" data-cy="tree-character-crown">
-        <ellipse cx="100" cy="85" rx="55" ry="64" fill={GOLD} />
-        {leaves}
-        {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="5" fill={GOLD_DEEP} />)}
-      </g>
-      <Face cy={188} />
+      <path d="M33 108 C23 92 28 71 42 62 C42 47 55 33 73 34 C84 17 108 17 120 29 C140 28 158 41 158 58 C179 69 184 93 167 108 C168 127 149 140 129 135 C113 150 91 146 77 137 C57 144 39 133 33 108Z"
+        fill={GOLD_DEEP} stroke={OUTLINE} strokeWidth="2" />
+      <path d="M38 93 C31 79 41 65 51 62 C50 45 64 36 78 39 C90 22 110 25 119 35 C139 31 151 47 153 62 C169 72 175 89 162 102 C152 115 130 122 111 120 C83 130 49 121 38 93Z"
+        fill={GOLD} />
+      <path d="M44 77 Q64 47 85 51 Q108 32 130 48" fill="none" stroke={CREAM} strokeWidth="5" opacity=".42" strokeLinecap="round" />
+      {birchLeaves.map(([x, y, angle]) => <Leaf key={x + y} {...{ x, y, angle }} />)}
     </>
   );
 }
 
-/**
- * Purpose: Build one spruce tier: a drooping triangle with a jagged (needle) lower edge.
- *
- * Parameters:
- * - top, bottom: vertical extent; half: half the width at the bottom
- */
-function spruceTier(top, bottom, half) {
-  const teeth = 7;
-  const step = (half * 2) / teeth;
-  let d = `M100 ${top} Q${100 - half * 0.45} ${top + (bottom - top) * 0.6} ${100 - half} ${bottom + 4}`;
-  for (let i = 0; i < teeth; i++) {
-    const x = 100 - half + step * i;
-    d += ` L${r1(x + step / 2)} ${bottom - 5} L${r1(x + step)} ${bottom + (i === teeth - 1 ? 4 : 2)}`;
-  }
-  d += ` Q${100 + half * 0.45} ${top + (bottom - top) * 0.6} 100 ${top} Z`;
-  return d;
-}
-
-/** Purpose: Red spruce: narrow cone of layered, drooping, jagged tiers. */
-function RedSpruce() {
-  const tiers = [
-    [120, 182, 64, SPRUCE_DEEP],
-    [84, 146, 52, SPRUCE],
-    [48, 108, 40, SPRUCE_DEEP],
-    [12, 70, 28, SPRUCE],
-  ];
+function MapleCrown() {
   return (
     <>
-      <path d="M80 180 L80 228 L120 228 L120 180 Z" fill={BARK_DARK} stroke={OUTLINE} strokeWidth={LINE} strokeLinejoin="round" />
-      <g className="tree-character-crown" data-cy="tree-character-crown">
-        {tiers.map(([top, bottom, half, fill], i) => (
-          <path key={i} d={spruceTier(top, bottom, half)} fill={fill} stroke={OUTLINE} strokeWidth="2" strokeLinejoin="round" />
-        ))}
-      </g>
-      <Face cy={206} />
+      <path d="M22 102 C15 84 23 67 41 60 C44 40 61 31 80 36 C95 16 122 20 135 36 C155 34 170 47 171 64 C187 73 192 94 175 107 C173 124 157 135 140 131 C125 143 105 147 90 135 C74 142 58 137 48 128 C34 130 24 119 22 102Z"
+        fill={GOLD_DEEP} stroke={OUTLINE} strokeWidth="2" />
+      <path d="M33 92 C32 76 43 73 55 65 C56 46 78 41 91 47 C105 30 125 36 135 48 C152 44 166 61 165 72 C175 80 174 92 168 100 C149 121 111 123 89 116 C65 124 41 110 33 92Z"
+        fill={GOLD} fillOpacity=".60" />
+      <path d="M42 88 Q53 64 79 66 Q103 50 127 57" fill="none" stroke={CREAM} strokeWidth="4" opacity=".5" strokeLinecap="round" />
+      {mapleLeaves.map(([x, y, angle, scale]) => <Leaf key={x} {...{ x, y, angle, scale }} maple />)}
     </>
   );
 }
 
-/**
- * Purpose: Points of a lobed, pointed maple-leaf crown outline around a centre.
- *
- * Parameters:
- * - scale: 1 for the outline, smaller for the inner highlight
- */
-function mapleCrown(scale) {
-  const lobes = 9;
-  const step = (Math.PI * 2) / lobes;
-  const pts = [];
-  for (let k = 0; k < lobes; k++) {
-    const a = k * step - Math.PI / 2;
-    [[-0.5, 0.78], [-0.3, 0.93], [-0.17, 0.85], [0, 1], [0.17, 0.85], [0.3, 0.93]].forEach(([da, rad]) => {
-      const ang = a + da * step;
-      pts.push(`${r1(100 + 80 * rad * scale * Math.cos(ang))},${r1(82 + 66 * rad * scale * Math.sin(ang))}`);
-    });
-  }
-  return pts.join(" ");
-}
+const spruceTiers = [
+  "M99 69 C88 88 71 119 39 136 Q33 140 39 145 Q55 151 71 144 Q76 155 92 149 Q101 159 112 150 Q128 155 136 145 Q156 150 164 143 Q169 139 162 135 C132 119 112 90 104 70 Q102 65 99 69Z",
+  "M98 45 C91 64 76 91 50 108 Q46 112 52 115 Q64 120 79 115 Q86 124 100 119 Q116 126 125 117 Q141 122 149 114 Q152 110 147 108 C123 90 110 66 104 45 Q101 40 98 45Z",
+  "M98 14 C90 38 77 60 61 72 Q57 76 63 79 Q73 83 83 79 Q92 87 102 81 Q113 87 121 80 Q130 83 141 78 Q145 75 140 72 C123 58 112 37 105 14 Q102 7 98 14Z",
+];
 
-/** Purpose: Red maple: broad round crown with a lobed, pointed outline, sturdy trunk. */
-function RedMaple() {
+function SpruceCrown() {
   return (
     <>
-      <path d="M84 138 C86 176 80 204 68 228 L132 228 C120 204 114 176 116 138 Z"
-        fill={BARK} stroke={OUTLINE} strokeWidth={LINE} strokeLinejoin="round" />
-      <g className="tree-character-crown" data-cy="tree-character-crown">
-        <polygon points={mapleCrown(1)} fill={GOLD_DEEP} stroke={OUTLINE} strokeWidth="2.5" strokeLinejoin="miter" />
-        <polygon points={mapleCrown(0.62)} fill={GOLD} stroke={GOLD_DEEP} strokeWidth="1.5" strokeLinejoin="miter" />
-        <path d="M100 82 L100 40 M100 82 L62 62 M100 82 L138 62 M100 82 L56 100 M100 82 L144 100"
-          fill="none" stroke={BARK_DARK} strokeWidth="2" strokeLinecap="round" />
-      </g>
-      <Face cy={190} />
+      {spruceTiers.map((d, index) => (
+        <path key={d} d={d} fill={index === 1 ? SPRUCE : SPRUCE_DEEP} stroke={OUTLINE} strokeWidth="2" />
+      ))}
+      <path d="M72 68 Q89 53 98 28 M61 110 Q83 98 95 78 M48 137 Q70 128 84 116"
+        fill="none" stroke={BIRCH_PALE} strokeWidth="3.2" strokeLinecap="round" opacity=".5" />
+      <path d="M123 127 Q129 132 128 142 Q123 146 120 140 Q120 132 123 127Z"
+        fill={GOLD_DEEP} stroke={BARK_DARK} strokeWidth="1.4" />
+      <path d="M121 135 l5 2 M121 139 l4 2" fill="none" stroke={CREAM} strokeWidth="1.1" />
     </>
   );
 }
 
-/** Purpose: White pine: tall straight trunk, flat horizontal tiers, long needle tufts. */
-function WhitePine() {
-  const plates = [[30, 24], [62, 36], [94, 48], [126, 60], [158, 72]];
+function PineCrown() {
+  return pineFans.map(([x, y, scale, angle], index) => (
+    <g key={y} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+      <path d="M-35 4 C-46 0-36-12-23-12 C-17-23-2-23 4-17 C18-22 31-14 31-8 C47-8 49 3 38 8 Q11 16-35 4Z"
+        fill={index % 2 ? SPRUCE_DEEP : SPRUCE} stroke={OUTLINE} strokeWidth="2" />
+      <path d="M-28 0 Q-14-10 0-7 M0-7 Q13-8 28-1 M-18 5 l-9 8 M-8 7 l-5 9 M2 8 l2 10 M12 8 l6 9 M21 6 l12 8"
+        fill="none" stroke={BIRCH_PALE} strokeWidth="1.6" strokeLinecap="round" opacity=".70" />
+    </g>
+  ));
+}
+
+const crowns = { yellowBirch: BirchCrown, redSpruce: SpruceCrown, redMaple: MapleCrown, whitePine: PineCrown };
+
+function Arm({ side, shoulder, traits, species }) {
+  const direction = side === "left" ? -1 : 1;
+  const x = 100 + 22 * direction;
+  const forearm = species === "redSpruce" ? "M0 0 Q17 12 30 5 Q36 2 42-7" : "M0 0 Q14 15 28 8 Q40 4 44-9";
+  return (
+    <g className={`tree-character-arm tree-character-arm-${side}`} style={{ transformOrigin: `${x}px ${shoulder}px` }} data-cy={`tree-character-arm-${side}`}>
+      <g transform={`translate(${x} ${shoulder}) scale(${direction} 1)`}>
+        <path d={forearm} fill="none" stroke={BARK_DARK} strokeWidth="15" strokeLinecap="round" />
+        <path d={forearm} fill="none" stroke={traits.bark} strokeWidth="11" strokeLinecap="round" />
+        <path d="M27 5 Q37-1 41-10" fill="none" stroke={traits.shade} strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M44-9 Q39-17 47-23 Q50-15 44-9Z" fill={traits.leaf} stroke={BARK_DARK} strokeWidth="1.5" />
+      </g>
+    </g>
+  );
+}
+
+function Trunk({ traits, species }) {
+  const trunk = species === "whitePine"
+    ? "M89 30 Q100 23 110 30 L116 174 Q116 207 128 220 Q142 225 140 230 Q130 234 112 226 Q101 234 90 227 Q72 235 61 230 Q58 226 74 220 Q85 205 85 176Z"
+    : "M80 119 Q98 108 122 119 Q117 154 120 183 Q122 209 134 220 Q149 224 143 229 Q131 235 111 226 Q101 235 89 228 Q71 234 58 229 Q55 225 70 220 Q81 199 80 180 Q83 154 80 119Z";
   return (
     <>
-      <path d="M86 24 L82 228 L118 228 L114 24 Z" fill={BARK} stroke={OUTLINE} strokeWidth={LINE} strokeLinejoin="round" />
-      <g className="tree-character-crown" data-cy="tree-character-crown">
-        {plates.map(([y, rx], i) => {
-          const tufts = [];
-          for (let j = -3; j <= 3; j++) {
-            const x = 100 + (j * rx) / 3.3;
-            tufts.push(`M${r1(x)} ${y + 6} l${r1(j * 2.5)} 16`);
-          }
-          return (
-            <g key={i}>
-              <path d={tufts.join(" ")} fill="none" stroke={OUTLINE} strokeWidth="1.5" strokeLinecap="round" />
-              <ellipse cx="100" cy={y} rx={rx} ry="10" fill={i % 2 ? SPRUCE_DEEP : SPRUCE} stroke={OUTLINE} strokeWidth="2" />
-            </g>
-          );
-        })}
-      </g>
-      <Face cy={204} />
+      <path d={trunk} fill={traits.bark} stroke={OUTLINE} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M112 133 Q108 165 116 189 Q118 211 128 220 Q118 217 112 213 Q104 198 105 175 Q103 149 112 133Z"
+        fill={traits.shade} opacity=".75" />
+      {species === "yellowBirch" ? (
+        <>
+          <path d="M83 146 q7-2 13 0 m11-4 9 1 m-34 54 q6 1 9-1 m17 6 11-2 m-30 17 11-2"
+            fill="none" stroke={BARK_DARK} strokeWidth="2" strokeLinecap="round" opacity=".7" />
+          <path d="M83 152 Q70 154 75 163 Q78 169 85 163 Q78 163 80 158L86 155Z M117 190 Q129 185 128 194 Q126 200 120 197 Q126 196 123 192Z"
+            fill={BIRCH_SHADE} stroke={BARK_DARK} strokeWidth="1.2" strokeLinejoin="round" />
+        </>
+      ) : (
+        <path d="M86 141 Q90 150 85 160 M115 149 Q118 155 115 161 M83 195 Q82 210 75 217 M112 207 Q115 215 121 219"
+          fill="none" stroke={traits.shade} strokeWidth="2" strokeLinecap="round" opacity=".8" />
+      )}
     </>
   );
 }
 
-/**
- * Purpose: A small dark oval knot-hole on the trunk, and (when open) a black-capped
- * chickadee peeking out of it (SCRUM-78). Decorative only: the real button is in TreeKnotHole.
- *
- * Parameters:
- * - species: picks the position on the trunk
- * - open: true to show the bird
- */
+function Face({ height, expression, speaking }) {
+  const delighted = ["welcome", "happy", "complete"].includes(expression);
+  const curious = ["attention", "topic", "paused"].includes(expression);
+  const mouth = delighted
+    ? "M-12 10 Q0 16 12 9 Q9 24 0 23 Q-9 22-12 10Z"
+    : "M-10 11 Q0 15 10 10 Q8 20 0 20 Q-7 20-10 11Z";
+  return (
+    <g transform={`translate(100 ${height})`} data-cy="tree-character-face">
+      <path d="M-23-8 Q-24-23-12-24 Q0-25 7-22 Q24-27 24-8 Q22 14 13 19 Q7 27-5 24 Q-23 20-23-8Z"
+        fill={BIRCH_PALE} />
+      <ellipse cx="-16" cy="8" rx="5.5" ry="3" fill={GOLD_DEEP} opacity=".46" />
+      <ellipse cx="16" cy="8" rx="5.5" ry="3" fill={GOLD_DEEP} opacity=".46" />
+      <path d={curious ? "M-18-12 Q-13-20-7-17 M7-15 Q13-19 18-14" : "M-17-14 Q-13-19-7-15 M7-15 Q13-19 17-14"}
+        className="tree-character-brows" fill="none" stroke={BARK_DARK} strokeWidth="2.6" strokeLinecap="round" />
+      {[-11, 11].map((x) => (
+        <g key={x} className="tree-character-eye">
+          <ellipse cx={x} cy="-4.5" rx="8" ry="9.5" fill={CREAM} stroke={BARK_DARK} strokeWidth="1.35" />
+          <g className="tree-character-pupil">
+            <ellipse cx={x + (curious ? -1 : 0)} cy="-3.6" rx="5" ry="6.8" fill={BARK_DARK} />
+            <circle cx={x - 1.5} cy="-6.3" r="2.2" fill={BIRCH_PALE} />
+            <circle cx={x + 2} cy="-1.2" r="1" fill={BIRCH_PALE} opacity=".8" />
+          </g>
+        </g>
+      ))}
+      <path d="M-2 5 Q0 2 2 5" fill="none" stroke={BARK} strokeWidth="1.4" strokeLinecap="round" />
+      <g className="tree-character-mouth">
+        <path d={mouth} fill={BARK_DARK} stroke={BARK_DARK} strokeWidth="1.3" strokeLinejoin="round" />
+        <path d="M-6 13 Q0 16 6 13 Q3 16 0 16 Q-4 16-6 13Z" fill={CREAM} />
+        {speaking && <path d="M-3 18 Q0 16 3 18 Q0 20-3 18Z" fill={GOLD_DEEP} />}
+      </g>
+    </g>
+  );
+}
+
 function KnotHole({ species, open }) {
   const [kx, ky] = KNOT_POSITIONS[species];
   return (
@@ -255,23 +218,14 @@ function KnotHole({ species, open }) {
   );
 }
 
-const DRAWINGS = { yellowBirch: YellowBirch, redSpruce: RedSpruce, redMaple: RedMaple, whitePine: WhitePine };
-
-/**
- * Purpose: Draw the character for one species.
- *
- * Parameters:
- * - species: yellowBirch, redSpruce, redMaple or whitePine (anything else draws nothing)
- * - speaking: true while the tree talks (crown sways, mouth moves)
- * - className: extra classes for sizing
- * - knotOpen: undefined draws no knot-hole; false draws it closed; true shows the bird (SCRUM-78)
- *
- * Returns: an inline svg, or null for an unknown species
- */
-export default function TreeCharacter({ species, speaking = false, className = "", knotOpen }) {
+export default function TreeCharacter({
+  species, speaking = false, className = "", knotOpen,
+  gesture = speaking ? "speaking" : "idle", animate = true, highlight, reaction,
+}) {
   const t = useText();
-  if (!SPECIES.includes(species)) return null;
-  const Drawing = DRAWINGS[species];
+  if (!Object.hasOwn(speciesTraits, species)) return null;
+  const traits = speciesTraits[species];
+  const Crown = crowns[species];
   const name = t(`trees.species.${species}.name`).toLowerCase();
   return (
     <svg
@@ -281,9 +235,23 @@ export default function TreeCharacter({ species, speaking = false, className = "
       focusable="false"
       className={`tree-character-svg w-full h-auto max-w-[240px] ${speaking ? "tree-character-speaking" : ""} ${className}`.trim()}
       data-cy={`tree-character-${species}`}
+      data-species={species}
+      data-gesture={gesture}
+      data-reaction={reaction}
+      data-highlight={highlight}
+      data-motion={animate ? "on" : "off"}
     >
       <g aria-hidden="true">
-        <Drawing />
+        <ellipse cx="100" cy="229" rx="64" ry="6" fill={BARK_DARK} opacity=".17" />
+        <g className="tree-character-body">
+          <Arm side="left" shoulder={traits.shoulder} {...{ traits, species }} />
+          <Arm side="right" shoulder={traits.shoulder} {...{ traits, species }} />
+          <g className="tree-character-bark"><Trunk {...{ traits, species }} /></g>
+          <g className="tree-character-crown" data-cy="tree-character-crown">
+            <Crown />
+          </g>
+          <Face height={traits.face} expression={reaction || gesture} speaking={speaking} />
+        </g>
         {knotOpen !== undefined && <KnotHole species={species} open={knotOpen} />}
       </g>
     </svg>

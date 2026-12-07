@@ -12,6 +12,8 @@
 
 import React from "react";
 import { mount } from "cypress/react";
+import { MemoryRouter } from "react-router-dom";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import MapView from "../../src/pages/MapView.jsx";
 import LanguageSelector from "../../src/Components/LanguageSelector.jsx";
 import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
@@ -20,10 +22,12 @@ import { LanguageProvider } from "../../src/context/LanguageContext.jsx";
 function mountMap() {
   cy.intercept("https://*.tile.openstreetmap.org/**", { statusCode: 200, body: "" });
   return mount(
-    <LanguageProvider>
-      <LanguageSelector />
-      <MapView />
-    </LanguageProvider>
+    <MemoryRouter>
+      <LanguageProvider>
+        <LanguageSelector />
+        <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
+      </LanguageProvider>
+    </MemoryRouter>
   );
 }
 
@@ -46,7 +50,9 @@ describe("Map accessibility", () => {
       .and("have.attr", "tabindex", "0")
       .and("have.attr", "role", "button");
     cy.get('[data-cy="language-option-fr"]').click();
-    cy.get('.leaflet-marker-icon[aria-label="Début du sentier"]').should("exist");
+    cy.get('.leaflet-marker-icon[aria-label="Départ du sentier"]')
+      .should("have.attr", "title", "Départ du sentier")
+      .and("have.attr", "tabindex", "0");
   });
 
   it("hides the decorative emoji from screen readers", () => {

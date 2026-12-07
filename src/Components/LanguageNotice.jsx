@@ -1,44 +1,30 @@
 /**
  * @file LanguageNotice.jsx
- * @description A small notice under the site header, shown when the visitor
- * chooses a language whose Page Text is not verified yet (Mi'kmaq). The page
- * then shows English text, and this notice says why.
- *
+ * @description Announces the verification and narration status of Mi'kmaq drafts.
  * Author: Moneab Milad (DEFCON)
- * Jira: SCRUM-8 | SRS: [ID 410], [ID 316]
- *
- * Notes:
- * - The notice is written in English on purpose (see en.js), so it carries
- *   lang="en" even though <html lang> is "mic".
- * - Text colour is inherited (black in Light Mode, pale yellow in Dark Mode): no Red, Green or Neon Colours ([ID 316]).
+ * Final release corrections: Sharwen Ahmed (DEFCON)
+ * SRS: [ID 410], [ID 316]
+ * COTS: React (https://react.dev/)
  */
 
-import { useLanguage } from "../context/LanguageContext";
-import { isLanguageVerified } from "../i18n/languageStatus";
-import { useText } from "../i18n/useText";
+import { MIKMAQ_UNVERIFIED_NOTICE, useLanguage } from "../context/LanguageContext";
 
-/**
- * Purpose: Tell the visitor that the chosen language's text is not available yet.
- *
- * Parameters:
- * - None (reads the Selected Language through useLanguage())
- *
- * Returns: JSX.Element with the notice, or null when the language is verified
- */
 export default function LanguageNotice() {
-  const { language } = useLanguage();
-  const t = useText();
-
-  if (isLanguageVerified(language)) return null;
+  const { isMikmaqUnverified } = useLanguage();
 
   return (
-    <p
-      role="status"
-      lang="en"
-      className="mx-auto max-w-7xl px-4 sm:px-6 pb-2 text-lg leading-[1.2]"
-      data-cy="language-notice"
-    >
-      {t("common.languageNotice.micNotAvailable")}
-    </p>
+    <div role="status" aria-atomic="true">
+      {isMikmaqUnverified && (
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-4 sm:px-6" data-cy="language-notice">
+          <div className="space-y-2 rounded-xl border woodland-status woodland-surface p-4">
+            {Object.entries(MIKMAQ_UNVERIFIED_NOTICE).map(([lang, { title, body }]) => (
+              <p key={lang} lang={lang} className="woodland-copy">
+                <strong>{title}</strong>{" "}{body}
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

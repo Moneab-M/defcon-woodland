@@ -27,14 +27,15 @@ import { BUTTON_CLASSES } from "./controlStyles.js";
  * - kind: "good" | "careful"
  * - children: the message text
  * - onDismiss: optional; when given a close button is shown
+ * - announce: use false when a separate live region announces the same message
  */
-export default function GentleMessage({ kind = "good", children, onDismiss }) {
+export default function GentleMessage({ kind = "good", children, onDismiss, announce = true }) {
   const t = useText();
   const careful = kind === "careful";
 
   return (
     <div
-      role={careful ? "alert" : "status"}
+      role={announce ? (careful ? "alert" : "status") : undefined}
       data-cy="gentle-message"
       data-kind={careful ? "careful" : "good"}
       className="flex flex-wrap items-center gap-3 rounded-md border border-black/20 dark:border-white/30 bg-black/5 dark:bg-white/10 p-3 text-lg leading-[1.2]"

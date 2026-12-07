@@ -1,0 +1,1778 @@
+Tracked baseline component suite
+11:12:56 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          49 found (AccessibilityTab.ai.cy.jsx, SectionAudioButton.reference.cy.jsx, abo │
+  │                 ut-text.cy.jsx, about.cy.jsx, accessible-names.cy.jsx, chronicle-audio.cy.jsx, │
+  │                  confirmations.cy.jsx, contact-text.cy.jsx, contacy.cy.jsx, dialogs-keyboard.c │
+  │                 y.jsx, ecosystem-text.c...)                                                    │
+  │ Searched:       **/*.cy.{js,jsx,ts,tsx}                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  AccessibilityTab.ai.cy.jsx                                                     (1 of 49)
+
+
+  AccessibilityTab AI component test
+    ✓ shows the default accessibility settings (359ms)
+    ✓ applies and saves the selected text size (170ms)
+    ✓ applies and saves the selected contrast (141ms)
+    ✓ applies and saves the selected line spacing (143ms)
+    ✓ restores all preferences after remounting (422ms)
+
+
+  5 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     AccessibilityTab.ai.cy.jsx                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  SectionAudioButton.reference.cy.jsx                                            (2 of 49)
+
+
+  SectionAudioButton component
+    ✓ has the correct identifier and initial play state (49ms)
+    ✓ changes to the stop state during playback (183ms)
+    ✓ shows an unavailable message when no recording exists (97ms)
+    ✓ stops playback when the selected language changes (173ms)
+
+
+  4 passing (541ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     SectionAudioButton.reference.cy.jsx                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  about-text.cy.jsx                                                              (3 of 49)
+
+
+  About page text
+    ✓ shows English heading, button and alt text (74ms)
+    ✓ shows French heading, button and alt text (54ms)
+
+
+  2 passing (168ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     about-text.cy.jsx                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  about.cy.jsx                                                                   (4 of 49)
+
+
+  About Page Component
+    ✓ mounts successfully (49ms)
+    ✓ shows the page title (160ms)
+    ✓ shows exactly one Image Audio Button per image (three) (48ms)
+    ✓ never uses text-to-speech when image audio fails (261ms)
+
+
+  4 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     about.cy.jsx                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  accessible-names.cy.jsx                                                        (5 of 49)
+
+
+  Accessible names (en)
+    ✓ names the settings button and toggles aria-expanded (300ms)
+    ✓ gives each social link a name, as a single tab stop (27ms)
+
+  Accessible names (fr)
+    ✓ names the settings button and toggles aria-expanded (166ms)
+    ✓ gives each social link a name, as a single tab stop (21ms)
+
+
+  4 passing (565ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     accessible-names.cy.jsx                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  chronicle-audio.cy.jsx                                                         (6 of 49)
+
+
+  ✓ maps all published Chronicle passages and supports an empty recording registry (2673ms)
+  ✓ switches between Home and Chronicle and pauses the timeline when playback really begins (577ms)
+  ✓ releases the correct attempt on tab, same-chapter year, chapter and language changes (1113ms)
+  ✓ ducks the About file only during active narration, restores on end and failure, and leaves muted audio stopped (610ms)
+  ✓ announces an unavailable ambient file and allows a retry (289ms)
+  ✓ ducks the procedural soundscape through the output shared by wind and birds (380ms)
+
+  6 passing (6s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     chronicle-audio.cy.jsx                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  confirmations.cy.jsx                                                           (7 of 49)
+
+
+  Language confirmation
+    ✓ is not shown on first load (91ms)
+    ✓ is not shown when a stored language is restored (32ms)
+    ✓ shows in the new language, keeps focus, and follows later changes (429ms)
+    ✓ can be dismissed (221ms)
+    ✓ shows nothing for Mi'kmaq (183ms)
+    ✓ goes away on the next navigation (177ms)
+
+  Scan confirmation
+11:13:45 PM [vite] http proxy error: /cms-api/v2/images/?fields=*&limit=20&offset=0
+Error: connect ECONNREFUSED 127.0.0.1:8001
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+    ✓ shows the tree name after a scan, and can be dismissed (102ms)
+    ✓ is written in French when French is selected (19ms)
+    ✓ is not shown when the tree is opened without a scan (20ms)
+
+
+  9 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        9                                                                                │
+  │ Passing:      9                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     confirmations.cy.jsx                                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  contact-text.cy.jsx                                                            (8 of 49)
+
+
+  Contact page text
+    ✓ shows English heading, button and select option (72ms)
+    ✓ shows French heading, button and select option when French is selected (32ms)
+    ✓ switches language and error text without a reload or losing typed text (572ms)
+
+
+  3 passing (719ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     contact-text.cy.jsx                                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  contacy.cy.jsx                                                                 (9 of 49)
+
+
+  Contact Page Component
+    ✓ mounts successfully (45ms)
+    ✓ renders the form fields (29ms)
+
+
+  2 passing (184ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     contacy.cy.jsx                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  dialogs-keyboard.cy.jsx                                                       (10 of 49)
+
+
+  Pop-up dialogs and keyboard cards
+    ✓ Home: Featured Species dialog opens and closes from the keyboard (619ms)
+    ✓ Natural Burial: card button opens the dialog, Close returns focus (310ms)
+    ✓ Natural Burial: Escape closes the dialog and every card image has alt text (115ms)
+    ✓ Natural Burial: image buttons keep no card button styling (light) (24ms)
+    ✓ Natural Burial: image buttons keep no card button styling (dark) (25ms)
+
+  Batch 1 detailed content
+    1) opens the correct independent content for each about-species-dialog card
+    2) opens the correct independent content for each ecosystem-detail-dialog card
+    ✓ traps keyboard focus and stays within the viewport at 320px (144ms)
+    ✓ traps keyboard focus and stays within the viewport at 1280px (150ms)
+
+
+  7 passing (11s)
+  2 failing
+
+  1) Batch 1 detailed content
+       opens the correct independent content for each about-species-dialog card:
+
+      Timed out retrying after 4000ms
+      + expected - actual
+
+
+      at Context.<anonymous> (dialogs-keyboard.cy.jsx:141:53)
+      at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:121881:17)
+      at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)
+      at Context.shouldFnWithCallback (http://localhost:5173/__cypress/runner/cypress_runner.js:121878:66)
+      at Context.shouldFn (http://localhost:5173/__cypress/runner/cypress_runner.js:121921:37)
+
+  2) Batch 1 detailed content
+       opens the correct independent content for each ecosystem-detail-dialog card:
+
+      Timed out retrying after 4000ms
+      + expected - actual
+
+
+      at Context.<anonymous> (dialogs-keyboard.cy.jsx:141:53)
+      at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:121881:17)
+      at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)
+      at Context.shouldFnWithCallback (http://localhost:5173/__cypress/runner/cypress_runner.js:121878:66)
+      at Context.shouldFn (http://localhost:5173/__cypress/runner/cypress_runner.js:121921:37)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        9                                                                                │
+  │ Passing:      7                                                                                │
+  │ Failing:      2                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     11 seconds                                                                       │
+  │ Spec Ran:     dialogs-keyboard.cy.jsx                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-baseline-screens/dialogs-keyboard.cy.jsx/Batch 1 detai    (2560x1440)
+     led content -- opens the correct independent content for each about-species-dial
+     og card (failed).png
+  -  /private/tmp/defcon-final-baseline-screens/dialogs-keyboard.cy.jsx/Batch 1 detai    (2560x1440)
+     led content -- opens the correct independent content for each ecosystem-detail-d
+     ialog card (failed).png
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  ecosystem-text.cy.jsx                                                         (11 of 49)
+
+
+  Ecosystem page text
+    ✓ shows English text, aria-label and alt text (237ms)
+    ✓ shows French text, aria-label and alt text (58ms)
+
+
+  2 passing (413ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     ecosystem-text.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  ecosystem.cy.jsx                                                              (12 of 49)
+
+
+  Ecosystem Page Component
+    ✓ mounts successfully (48ms)
+    ✓ has ecosystem content (28ms)
+
+
+  2 passing (103ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     ecosystem.cy.jsx                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  forest-waiting.cy.jsx                                                         (13 of 49)
+
+
+  ForestWaiting (SCRUM-73)
+    ✓ shows the message, is a polite status and hides the decoration (62ms)
+    ✓ shows the French text (97ms)
+    ✓ is slow, uses allowed colours and does not use bold (23ms)
+    ✓ stylesheet stops the animation under prefers-reduced-motion: reduce (15ms)
+    ✓ Map page shows the locating state while the position is pending (156ms)
+    ✓ Map page shows the no tree nearby state when out of range (114ms)
+
+
+  6 passing (512ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     forest-waiting.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  gallery.cy.jsx                                                                (14 of 49)
+
+
+  Gallery Page Component
+    ✓ mounts successfully (46ms)
+11:14:20 PM [vite] http proxy error: /cms-api/v2/images/?fields=*&limit=20&offset=0
+Error: connect ECONNREFUSED 127.0.0.1:8001
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+11:14:20 PM [vite] http proxy error: /cms-api/v2/images/?fields=*&limit=20&offset=0
+Error: connect ECONNREFUSED 127.0.0.1:8001
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+    ✓ shows gallery images or section title (28ms)
+
+
+  2 passing (111ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     gallery.cy.jsx                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  gentle-messages.cy.jsx                                                        (15 of 49)
+
+
+  Gentle messages on the Contact page (SCRUM-71)
+    ✓ shows a success message as a polite status, with no pop-up (565ms)
+    ✓ shows a failure message as an alert in English, with no pop-up (833ms)
+    ✓ shows the failure message in French (473ms)
+    ✓ does not show old code messages after Clear and a new code (1308ms)
+
+
+  4 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     gentle-messages.cy.jsx                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  header-responsive.cy.jsx                                                      (16 of 49)
+
+
+  Header on narrow screens (SCRUM-22)
+    ✓ works at 320 px (235ms)
+    ✓ works at 390 px (175ms)
+    ✓ works at 768 px (176ms)
+    ✓ works at 1024 px (169ms)
+    ✓ works at 1050 px (172ms)
+    ✓ works at 1120 px (171ms)
+    ✓ works at 1280 px (170ms)
+    ✓ works at 1440 px (27ms)
+
+
+  8 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        8                                                                                │
+  │ Passing:      8                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     header-responsive.cy.jsx                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  home-about-section-audio.cy.jsx                                               (17 of 49)
+
+
+  Home and About bilingual section narration with mocked media
+    ✓ matches en home generation inputs and switches between exact recordings (684ms)
+    ✓ matches en about generation inputs and switches between exact recordings (309ms)
+    ✓ matches fr home generation inputs and switches between exact recordings (416ms)
+    ✓ matches fr about generation inputs and switches between exact recordings (300ms)
+    ✓ supports keyboard play, stop and restart, and releases media on language and route changes (365ms)
+    ✓ announces a failed en home file without browser speech (115ms)
+    ✓ announces a failed fr about file without browser speech (106ms)
+
+  About Story prerecorded narration
+    ✓ shows all seven en comparison passages and plays their exact recordings (719ms)
+    ✓ opens and closes the en prerecorded narration FAQ (125ms)
+    ✓ shows all seven fr comparison passages and plays their exact recordings (713ms)
+    ✓ opens and closes the fr prerecorded narration FAQ (122ms)
+    ✓ stops and restarts by keyboard, switches with main narration, and cleans up on language and route changes (413ms)
+    ✓ announces missing entries and a failed About Story recording without browser speech (127ms)
+    ✓ preserves the unverified Mi'kmaq About Story gate and stops the preceding recording (267ms)
+
+
+  14 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        14                                                                               │
+  │ Passing:      14                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     home-about-section-audio.cy.jsx                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  home-text.cy.jsx                                                              (18 of 49)
+
+
+  Home Page Text (SCRUM-46)
+    ✓ shows English heading, button and alt text by default (265ms)
+    1) shows French text after clicking Français
+    ✓ starts in French when the saved language is 'fr' (38ms)
+
+
+  2 passing (5s)
+  1 failing
+
+  1) Home Page Text (SCRUM-46)
+       shows French text after clicking Français:
+
+      Timed out retrying after 4000ms
+      + expected - actual
+
+
+      at Context.<anonymous> (home-text.cy.jsx:68:45)
+      at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:121881:17)
+      at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)
+      at Context.shouldFnWithCallback (http://localhost:5173/__cypress/runner/cypress_runner.js:121878:66)
+      at Context.shouldFn (http://localhost:5173/__cypress/runner/cypress_runner.js:121921:37)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     home-text.cy.jsx                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-baseline-screens/home-text.cy.jsx/Home Page Text (SCRU    (2560x1440)
+     M-46) -- shows French text after clicking Français (failed).png
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  home.cy.jsx                                                                   (19 of 49)
+
+
+  Home Page Component
+    ✓ mounts successfully (75ms)
+    ✓ displays welcome message (42ms)
+
+
+  2 passing (249ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     home.cy.jsx                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  i18n-keys.cy.jsx                                                              (20 of 49)
+
+
+  Translation keys match (SCRUM-52)
+    ✓ has the same keys in en.js and fr.js (13ms)
+
+
+  1 passing (27ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     i18n-keys.cy.jsx                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  image-audio-button.cy.jsx                                                     (21 of 49)
+
+
+  Image Audio Button
+    ✓ plays on click, then stops on a second click (213ms)
+    ✓ starting a second button stops the first (164ms)
+    ✓ returns to not playing when the recording ends (109ms)
+    ✓ calls onUnavailable when the recording cannot play (89ms)
+    ✓ shows a notice (no text-to-speech) when play() fails, in English (93ms)
+    ✓ shows the notice on an error event, in French, and clears it on the next click (183ms)
+    ✓ shows no notice after a successful play and when it ends (106ms)
+    ✓ can be reached by keyboard and is a native button (15ms)
+    ✓ is at least 44 px high (12ms)
+    ✓ shows French labels (15ms)
+    ✓ plays the English file when English is selected (104ms)
+    ✓ plays the French file when French is selected (84ms)
+    ✓ plays nothing and shows the notice for Mi'kmaq (88ms)
+    ✓ shows the notice for an image that is not in the manifest (87ms)
+    ✓ stops playback when the language changes (157ms)
+    ✓ getImageAudioSrc follows the naming convention and never invents Mi'kmaq (8ms)
+    ✓ an earlier play() rejecting late does not mark the newer playback unavailable (161ms)
+
+
+  17 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        17                                                                               │
+  │ Passing:      17                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     image-audio-button.cy.jsx                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  language-selector.cy.jsx                                                      (22 of 49)
+
+
+  Language Selector Component (SCRUM-7)
+    ✓ offers exactly English, Français and Mi'kmaq, in that order (121ms)
+    ✓ selects English by default (29ms)
+    ✓ updates the Selected Language when Français is clicked (127ms)
+    ✓ uses native, focusable buttons so it works with the keyboard (32ms)
+
+
+  4 passing (345ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     language-selector.cy.jsx                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  location-fallback.cy.jsx                                                      (23 of 49)
+
+
+  Location fallback (SCRUM-60)
+    ✓ asks for nothing on load and explains first (79ms)
+    ✓ shows the denied message with both links, then hides on success (244ms)
+    ✓ shows the unavailable message for codes 2 and 3 (199ms)
+    ✓ shows the message and links in French (183ms)
+
+
+  4 passing (788ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     location-fallback.cy.jsx                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  map-accessibility.cy.jsx                                                      (24 of 49)
+
+
+  Map accessibility
+    ✓ announces the location status politely (74ms)
+    ✓ names the trailhead marker in English and French and makes it focusable (134ms)
+    ✓ hides the decorative emoji from screen readers (28ms)
+
+
+  3 passing (282ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     map-accessibility.cy.jsx                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  map-text.cy.jsx                                                               (25 of 49)
+
+
+  Map page text
+    ✓ shows English text by default (87ms)
+    ✓ switches to French without a reload (149ms)
+    ✓ translates the map attribution link in both languages (100ms)
+
+
+  3 passing (383ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     map-text.cy.jsx                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  map.cy.jsx                                                                    (26 of 49)
+
+
+  Map Page Component
+    ✓ mounts successfully (54ms)
+    ✓ renders map controls or buttons (31ms)
+
+
+  2 passing (115ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     map.cy.jsx                                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  natural-burial-text.cy.jsx                                                    (27 of 49)
+
+
+  Natural Burial page text
+    ✓ shows English text, alt text and aria-label (68ms)
+    ✓ shows French text, alt text and aria-label when French is selected (27ms)
+    ✓ switches language without a reload (220ms)
+    ✓ uses the shared prerecorded description in en (103ms)
+    ✓ uses the shared prerecorded description in fr (93ms)
+
+
+  5 passing (567ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     natural-burial-text.cy.jsx                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  natural-burial.cy.jsx                                                         (28 of 49)
+
+
+  Natural Burial Page Component
+    ✓ mounts successfully (41ms)
+    ✓ displays natural burial content (23ms)
+
+
+  2 passing (84ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     natural-burial.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  navi.cy.jsx                                                                   (29 of 49)
+
+
+  Header Page Text (SCRUM-8)
+    ✓ shows English nav links by default (67ms)
+    ✓ shows French nav links and labels after clicking Français (114ms)
+    ✓ starts in French when the saved language is 'fr' (20ms)
+    ✓ updates the Page Text within 200 ms of choosing French ([ID 201], local measurement) (18ms)
+
+
+  4 passing (246ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     navi.cy.jsx                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  not-found.cy.jsx                                                              (30 of 49)
+
+
+  Off the trail page (SCRUM-74)
+    ✓ shows the friendly page for an unknown address in en (111ms)
+    ✓ shows the friendly page for an unknown address in fr (70ms)
+    ✓ does not show the page on a known route (34ms)
+
+
+  3 passing (250ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     not-found.cy.jsx                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  page-title.cy.jsx                                                             (31 of 49)
+
+
+  Page titles (SCRUM-52)
+    ✓ sets English and French titles for / (144ms)
+    ✓ sets English and French titles for /about (85ms)
+    ✓ sets English and French titles for /gallery (84ms)
+    ✓ sets English and French titles for /ecosystem (89ms)
+    ✓ sets English and French titles for /NaturalBurial (88ms)
+    ✓ sets English and French titles for /naturalburial (83ms)
+    ✓ sets English and French titles for /natural-burial/ (85ms)
+    ✓ sets English and French titles for /contacts (86ms)
+    ✓ sets English and French titles for /map (85ms)
+    ✓ gives every route a different title (6ms)
+    ✓ titles the trees list and a tree page (SCRUM-54) (86ms)
+    ✓ titles a tree page with the species name (SCRUM-54) (84ms)
+    ✓ uses the not-found title for an unknown path (82ms)
+
+
+  13 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        13                                                                               │
+  │ Passing:      13                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     page-title.cy.jsx                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  qr-scanner.cy.jsx                                                             (32 of 49)
+
+
+  QR scanner (SCRUM-55)
+    ✓ explains first and does not ask for the camera until the visitor taps (239ms)
+    ✓ calls onFound with the tree ID, stops the camera and closes (409ms)
+    ✓ shows a kind message for a code that is not a tree and keeps scanning (387ms)
+    ✓ shows a reassuring message and a list link when the camera is refused (167ms)
+    ✓ shows the same message when there is no camera at all (166ms)
+    ✓ closes with Escape, stops the camera and returns focus to the opener (240ms)
+    ✓ ignores a second tap while the camera request is pending (256ms)
+    ✓ stops a camera that arrives after the dialog was closed (259ms)
+    ✓ stops a camera that arrives after the component was removed (166ms)
+    ✓ stops the camera when the page is hidden while scanning (190ms)
+    ✓ stops a camera that arrives while the page is hidden (182ms)
+    ✓ stops the camera and shows the kind message when the detector cannot start (162ms)
+    ✓ stops the camera and shows the kind message when reading keeps failing (1375ms)
+    ✓ moves focus into the dialog and keeps controls at least 44 px (92ms)
+    ✓ shows French text (161ms)
+    ✓ on the Talking Trees page the pick-from-list link focuses the list and #scan focuses the button (322ms)
+
+
+  16 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        16                                                                               │
+  │ Passing:      16                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     qr-scanner.cy.jsx                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  reduced-motion.cy.jsx                                                         (33 of 49)
+
+
+  Reduced motion and slideshow pause control
+    ✓ advances by itself, pauses on request and plays again (1348ms)
+    ✓ starts paused when the visitor prefers reduced motion, and can still play (466ms)
+    ✓ button is at least 44 px tall and labelled in French (107ms)
+    ✓ restores a saved paused preference when Home mounts (106ms)
+    ✓ the global stylesheet has the reduced-motion rule (53ms)
+    ✓ draws the twin for a newly selected year without scheduling animation in reduced motion (429ms)
+
+
+  6 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     reduced-motion.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  section-audio-button.cy.jsx                                                   (34 of 49)
+
+
+  Section audio registry and button (SCRUM-119 evidence)
+    ✓ resolves only the approved language for an exact page and section ID (30ms)
+    ✓ is keyboard operable with a visible focus outline and localized play and stop names (368ms)
+    ✓ shows known unavailable audio immediately without media or speech fallback (359ms)
+    ✓ announces a real HTTP 404 from the browser media element without speech fallback (106ms)
+
+  Shared prerecorded player integration (SCRUM-119 evidence)
+    ✓ shares one stream between section, image and tree controls, and restarts from zero (482ms)
+    ✓ stops and releases media on French selection and across public routes with persistent controls (509ms)
+    ✓ scopes dialog close cleanup and stops the recording when the control unmounts (500ms)
+    ✓ releases an active attempt when the provider unmounts (174ms)
+    ✓ isolates late errors, timing events and rejections after switching and restarting (251ms)
+    ✓ reports a rejected promise and lets the visitor retry without speech fallback (173ms)
+    ✓ reports a synchronous exception and lets the visitor retry without speech fallback (173ms)
+
+
+  11 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        11                                                                               │
+  │ Passing:      11                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     section-audio-button.cy.jsx                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  section-audio-manual.cy.jsx                                                   (35 of 49)
+
+
+  Section Audio Button - Manual Component Test
+    ✓ identifies the button, plays and stops audio, handles unavailable recordings and language changes (491ms)
+
+
+  1 passing (521ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     section-audio-manual.cy.jsx                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  shared-text.cy.jsx                                                            (36 of 49)
+
+
+  Footer, accessibility panel, weather and Gallery text
+    ✓ translates the footer address (169ms)
+    ✓ translates the accessibility panel heading and labels (106ms)
+    ✓ translates the weather loading message (93ms)
+    ✓ translates the Gallery heading, button, empty message and keeps the language switch live (159ms)
+    ✓ translates weather icon alt text and Gallery image alt text (109ms)
+    ✓ shows French on first render when French is already selected (17ms)
+
+
+  6 passing (694ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     shared-text.cy.jsx                                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  talking-trees-flow.cy.jsx                                                     (37 of 49)
+
+
+  Talking Trees flow (SCRUM-58)
+    ✓ near the yellow birch: prompt, scan link, scan, tree page, and no coordinates stored (741ms)
+    ✓ out of range: no nearby prompt (124ms)
+    ✓ location denied: fallback, pick from the list, see the tree page (286ms)
+    ✓ camera denied: kind message, then pick a tree from the list (350ms)
+    ✓ works in French: prompt, scanner explanation and tree page (593ms)
+
+
+  5 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     talking-trees-flow.cy.jsx                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  talking-trees-page.cy.jsx                                                     (38 of 49)
+
+
+  Talking Trees pages (SCRUM-54)
+    ✓ lists every tree as a link at least 44 px high (78ms)
+    ✓ opens a tree page from the list (119ms)
+    ✓ shows a tree in English and then French (113ms)
+    ✓ shows a kind message and a link back for an unknown tree (86ms)
+
+
+  4 passing (434ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     talking-trees-page.cy.jsx                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  targets-focus-skip.cy.jsx                                                     (39 of 49)
+
+
+  Touch targets (SCRUM-69)
+    ✓ every listed control is at least 44 px at 1280 px (121ms)
+    ✓ every listed control is at least 44 px at 375 px (51ms)
+
+  Skip link (SCRUM-69)
+    ✓ is the first focusable element, is visible on focus and focuses the main content (160ms)
+    ✓ shows French text (112ms)
+
+  Focus outline (SCRUM-69)
+    ✓ [data-cy=language-option-fr] shows a solid 3 px outline when focused (41ms)
+    ✓ button[title='Light/Dark'] shows a solid 3 px outline when focused (47ms)
+    ✓ [data-cy=skip-link] shows a solid 3 px outline when focused (42ms)
+    ✓ uses the pale blue outline in dark mode (38ms)
+
+
+  8 passing (939ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        8                                                                                │
+  │ Passing:      8                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     targets-focus-skip.cy.jsx                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-adventure.cy.jsx                                                         (40 of 49)
+
+
+  ✓ welcomes the visitor and reacts to pointer, tap and keyboard input without starting audio (524ms)
+  ✓ makes topics and anatomical details independently discoverable and keeps QR discovery separate (1035ms)
+  ✓ keeps the scene, written topics and target sizes when motion is disabled (182ms)
+
+  3 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     tree-adventure.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-audio.cy.jsx                                                             (41 of 49)
+
+
+  getTreeAudio
+    ✓ resolves released stories and topics in the selected language only (119ms)
+
+  Tree audio (SCRUM-57)
+    ✓ shows the notice and never plays when there is no recording (159ms)
+    ✓ no recording: button is aria-disabled, focusable, described by the notice and announces it on activation (113ms)
+    ✓ button is at least 44 px and labelled in both languages (94ms)
+    ✓ transcript shows the greeting and facts in English and French (193ms)
+    ✓ plays, reports speaking, stops on a second click and resets on ended (311ms)
+    ✓ shows the notice when play() is rejected (95ms)
+    ✓ marks the line being spoken from the cues on timeupdate (120ms)
+    ✓ stops playback when the language changes (176ms)
+
+
+  9 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        9                                                                                │
+  │ Passing:      9                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     tree-audio.cy.jsx                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-character.cy.jsx                                                         (42 of 49)
+
+
+  TreeCharacter (SCRUM-56)
+    ✓ yellowBirch renders with English and French text alternatives (286ms)
+    ✓ yellowBirch uses only palette colours or currentColor (142ms)
+    ✓ redSpruce renders with English and French text alternatives (119ms)
+    ✓ redSpruce uses only palette colours or currentColor (67ms)
+    ✓ redMaple renders with English and French text alternatives (127ms)
+    ✓ redMaple uses only palette colours or currentColor (106ms)
+    ✓ whitePine renders with English and French text alternatives (113ms)
+    ✓ whitePine uses only palette colours or currentColor (175ms)
+    ✓ an unknown species renders nothing (48ms)
+    ✓ when speaking the crown and mouth are animated, and eyes blink (68ms)
+    ✓ uses a gentle idle animation and stops all motion on request (204ms)
+    ✓ has four different crown drawings and a smiling face with articulated branches (380ms)
+    ✓ the stylesheet turns every tree-character animation off for reduced motion (37ms)
+
+
+  13 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        13                                                                               │
+  │ Passing:      13                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     tree-character.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-easter-egg.cy.jsx                                                        (43 of 49)
+
+
+  Knot-hole easter egg (SCRUM-78)
+    ✓ is a real, large, labelled button (410ms)
+    ✓ is keyboard reachable and shows the line, then hides it again, in English (481ms)
+    ✓ shows the label and the line in French (446ms)
+    ✓ works for red-spruce-1 (233ms)
+    ✓ works for red-maple-1 (206ms)
+    ✓ works for white-pine-1 (276ms)
+    ✓ plays no sound and never blocks the audio button or facts (343ms)
+    ✓ has a reduced-motion rule for tree-egg- and uses allowed colours only (238ms)
+    ✓ knot-hole fill differs from the trunk fill and has a ring (yellow-birch-1) (319ms)
+    ✓ knot-hole fill differs from the trunk fill and has a ring (red-spruce-1) (110ms)
+    ✓ knot-hole fill differs from the trunk fill and has a ring (red-maple-1) (266ms)
+    ✓ knot-hole fill differs from the trunk fill and has a ring (white-pine-1) (128ms)
+
+
+  12 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        12                                                                               │
+  │ Passing:      12                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     tree-easter-egg.cy.jsx                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-milestones.cy.jsx                                                        (44 of 49)
+
+
+  Found trees
+    ✓ celebrates the first tree and stores only the ID list (363ms)
+    ✓ does not celebrate again on a revisit (329ms)
+    ✓ stores nothing when the tree is not reached by scanning (64ms)
+    ✓ celebrates once when all four trees are found (117ms)
+    ✓ marks found trees with a word and the count, in English and French (228ms)
+    ✓ shows no count or reset button before any tree is found (45ms)
+    ✓ Start again clears the stored list and the markers (126ms)
+    ✓ still works when storage is blocked (72ms)
+
+  getFoundTrees
+    ✓ returns [] for corrupt JSON (76ms)
+    ✓ drops unknown IDs and non-arrays (43ms)
+
+
+  10 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     tree-milestones.cy.jsx                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-nearby-prompt.cy.jsx                                                     (45 of 49)
+
+
+  Tree nearby prompt (SCRUM-59)
+    ✓ shows within 2 seconds, names the tree, links and dismisses (515ms)
+    ✓ names the tree in French (226ms)
+    ✓ shows nothing out of range (137ms)
+    ✓ shows nothing at an in-range point that is not a Talking Tree (175ms)
+
+
+  4 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     tree-nearby-prompt.cy.jsx                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  tree-qr-payload.cy.jsx                                                        (46 of 49)
+
+
+  Talking Tree QR payload (SCRUM-53)
+    ✓ builds and reads the prefix form (118ms)
+    ✓ accepts an upper-case prefix (31ms)
+    ✓ accepts the URL form, with and without a trailing slash (38ms)
+    ✓ returns null for an unknown tree (40ms)
+    ✓ returns null for malformed or unrelated text and never throws (54ms)
+    ✓ finds trees by id and by map point (31ms)
+
+
+  6 passing (328ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     tree-qr-payload.cy.jsx                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  use-text.cy.jsx                                                               (47 of 49)
+
+
+  useText lookup (SCRUM-8)
+    ✓ returns English by default (109ms)
+    ✓ returns French after setLanguage('fr') (134ms)
+    ✓ reads Rooted text first in English and French where both stores have a key (48ms)
+    ✓ falls back to English (and warns) when a French key is missing (147ms)
+    ✓ shows English, not Mi'kmaq, while Mi'kmaq is unverified ([ID 410]) (243ms)
+    placeholders
+      ✓ fills {name} in strings (28ms)
+      ✓ leaves a placeholder with no matching value as written (30ms)
+      ✓ returns arrays and objects unchanged (22ms)
+      ✓ t(key, values) works through the hook (215ms)
+
+
+  9 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        9                                                                                │
+  │ Passing:      9                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     use-text.cy.jsx                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  woodland-guide.cy.jsx                                                         (48 of 49)
+
+
+  Woodland guide (SCRUM-77)
+    ✓ is decorative and uses only palette colours (189ms)
+    ✓ never grows beyond 96 pixels (31ms)
+    ✓ appears on the off-the-trail page with its heading still there (173ms)
+    ✓ appears in the location fallback with its message still there (66ms)
+    ✓ keeps the heading on the first screen of a 320 by 568 phone (63ms)
+
+
+  5 passing (606ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     woodland-guide.cy.jsx                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  integration/section-audio.int.cy.jsx                                          (49 of 49)
+
+
+  Section audio bottom-up integration
+    ✓ selects the correct English recording (223ms)
+    ✓ stops the first recording before starting the second (211ms)
+    ✓ stops English playback and selects French audio (284ms)
+    ✓ does not resolve an unapproved Mi'kmaq recording (13ms)
+
+
+  4 passing (777ms)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     integration/section-audio.int.cy.jsx                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  AccessibilityTab.ai.cy.jsx               00:01        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  SectionAudioButton.reference.cy.jsx      544ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  about-text.cy.jsx                        172ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  about.cy.jsx                             580ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  accessible-names.cy.jsx                  571ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  chronicle-audio.cy.jsx                   00:05        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  confirmations.cy.jsx                     00:01        9        9        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  contact-text.cy.jsx                      722ms        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  contacy.cy.jsx                           186ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✖  dialogs-keyboard.cy.jsx                  00:11        9        7        2        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ecosystem-text.cy.jsx                    416ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ecosystem.cy.jsx                         106ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  forest-waiting.cy.jsx                    516ms        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  gallery.cy.jsx                           113ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  gentle-messages.cy.jsx                   00:03        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  header-responsive.cy.jsx                 00:01        8        8        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  home-about-section-audio.cy.jsx          00:05       14       14        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✖  home-text.cy.jsx                         00:04        3        2        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  home.cy.jsx                              245ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  i18n-keys.cy.jsx                          28ms        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  image-audio-button.cy.jsx                00:01       17       17        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  language-selector.cy.jsx                 358ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  location-fallback.cy.jsx                 791ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  map-accessibility.cy.jsx                 286ms        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  map-text.cy.jsx                          385ms        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  map.cy.jsx                               119ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  natural-burial-text.cy.jsx               570ms        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  natural-burial.cy.jsx                     87ms        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  navi.cy.jsx                              249ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  not-found.cy.jsx                         253ms        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  page-title.cy.jsx                        00:01       13       13        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  qr-scanner.cy.jsx                        00:05       16       16        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  reduced-motion.cy.jsx                    00:02        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  section-audio-button.cy.jsx              00:03       11       11        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  section-audio-manual.cy.jsx              523ms        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  shared-text.cy.jsx                       697ms        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  talking-trees-flow.cy.jsx                00:02        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  talking-trees-page.cy.jsx                437ms        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  targets-focus-skip.cy.jsx                942ms        8        8        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-adventure.cy.jsx                    00:01        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-audio.cy.jsx                        00:01        9        9        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-character.cy.jsx                    00:02       13       13        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-easter-egg.cy.jsx                   00:03       12       12        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-milestones.cy.jsx                   00:01       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-nearby-prompt.cy.jsx                00:01        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  tree-qr-payload.cy.jsx                   369ms        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  use-text.cy.jsx                          00:01        9        9        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  woodland-guide.cy.jsx                    616ms        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  integration/section-audio.int.cy.js      783ms        4        4        -        -        - │
+  │    x                                                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  2 of 49 failed (4%)                      01:15      284      281        3        -        -

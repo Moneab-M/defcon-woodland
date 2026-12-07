@@ -10,6 +10,7 @@
 import React from "react";
 import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import MapView from "../../src/pages/MapView.jsx";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
 
@@ -26,14 +27,15 @@ function mountMap(lat, lng) {
     <MemoryRouter>
       <LanguageProvider>
         <FrenchButton />
-        <MapView />
+        <PrerecordedAudioProvider><MapView /></PrerecordedAudioProvider>
       </LanguageProvider>
     </MemoryRouter>
   ).then(() => {
     cy.window().then((win) => {
-      cy.stub(win.navigator.geolocation, "getCurrentPosition").callsFake((ok) =>
-        ok({ coords: { latitude: lat, longitude: lng } })
-      );
+      cy.stub(win.navigator.geolocation, "watchPosition").callsFake((ok) => {
+        ok({ coords: { latitude: lat, longitude: lng } });
+        return 1;
+      });
     });
   });
 }
@@ -47,7 +49,7 @@ describe("Tree nearby prompt (SCRUM-59)", () => {
     mountMap(44.62464, -63.920329);
     cy.window().then((win) => {
       const start = win.performance.now();
-      cy.contains("button", "Show where I am").click();
+      cy.contains("button", "YOU ARE HERE").click();
       cy.get("[data-cy=tree-nearby-prompt]").should("be.visible").then(() => {
         expect(win.performance.now() - start).to.be.lessThan(2000);
       });
@@ -67,20 +69,20 @@ describe("Tree nearby prompt (SCRUM-59)", () => {
   it("names the tree in French", () => {
     mountMap(44.62464, -63.920329);
     cy.get("[data-cy=to-fr]").click();
-    cy.get("[data-cy=to-fr]").next("div").find("button").first().click();
+    cy.contains("button", /^VOUS ÊTES ICI$/i).click();
     cy.get("[data-cy=tree-nearby-prompt]").should("contain.text", "Bouleau jaune");
   });
 
   it("shows nothing out of range", () => {
     mountMap(44.63, -63.93);
-    cy.get("[data-cy=to-fr]").next("div").find("button").first().click();
+    cy.contains("button", "YOU ARE HERE").click();
     cy.get("[data-cy=tree-nearby-prompt]").should("not.exist");
   });
 
   it("shows nothing at an in-range point that is not a Talking Tree", () => {
     mountMap(44.626556, -63.923382);
-    cy.contains("button", "Show where I am").click();
-    cy.contains("Play Audio").should("exist");
+    cy.contains("button", "YOU ARE HERE").click();
+    cy.get('[data-cy="map-poi-narration"]').should("have.attr", "aria-label", "Read aloud: Trailhead");
     cy.get("[data-cy=tree-nearby-prompt]").should("not.exist");
   });
 });

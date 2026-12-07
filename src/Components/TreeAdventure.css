@@ -1,0 +1,271 @@
+.tree-adventure {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.tree-adventure-controls,
+.tree-adventure-panel {
+  min-width: 0;
+}
+
+.tree-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: clamp(17.5rem, 72vw, 28rem);
+  overflow: hidden;
+  padding: .7rem 1rem .8rem;
+  border: 1px solid var(--woodland-border);
+  border-radius: 1.75rem;
+  color: #6b4f3a;
+  background: radial-gradient(ellipse at 62% 25%, #eadfa8 4%, #e8dcc8 52%, #c9b79c 100%);
+}
+
+html.dark .tree-scene {
+  background: radial-gradient(ellipse at 62% 25%, #e8dcc8 4%, #c9b79c 48%, #8a6a4f 100%);
+}
+
+.tree-scene[data-species="redSpruce"],
+.tree-scene[data-species="whitePine"] {
+  background: radial-gradient(ellipse at 58% 24%, #eadfa8 3%, #e8dcc8 37%, #5f7a8a 100%);
+}
+
+html.dark .tree-scene:is([data-species="redSpruce"], [data-species="whitePine"]) {
+  background: radial-gradient(ellipse at 58% 24%, #eadfa8 3%, #c9b79c 37%, #3e5566 100%);
+}
+
+.tree-scene-character {
+  max-width: min(100%, 20rem) !important;
+  margin: 0 auto;
+}
+
+.tree-scene-character + .woodland-line:not(:empty) {
+  position: relative;
+  margin-inline: auto;
+  max-width: 32ch;
+  border-radius: .8rem;
+  padding: .55rem .85rem;
+  background: var(--woodland-surface);
+  color: var(--woodland-text);
+}
+
+.tree-wave-target {
+  position: absolute;
+  top: 60%;
+  left: 31%;
+  width: 38%;
+  height: 20%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 45%;
+  cursor: pointer;
+}
+
+.tree-scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tree-scenery-sun { fill: #eadfa8; opacity: .58; }
+.tree-scenery-rays { fill: #eadfa8; opacity: .43; }
+.tree-scenery-distance { fill: #5f7a8a; opacity: .3; }
+.tree-scenery-middle { fill: #c9b79c; }
+.tree-scenery-edge { fill: #6b4f3a; opacity: .7; }
+.tree-scenery-branches { fill: none; stroke: #6b4f3a; stroke-width: 11px; stroke-linecap: round; opacity: .64; }
+.tree-scenery-ground { fill: #8a6a4f; opacity: .53; }
+.tree-scenery-foreground { fill: #6b4f3a; opacity: .82; }
+.tree-scenery-species { fill: #b9772e; opacity: .8; }
+.tree-scenery-species[fill="none"] { fill: none; stroke: #3e5566; }
+.tree-scenery-drift { fill: #b9772e; opacity: .68; animation: tree-scene-drift 12s ease-in-out infinite; }
+.tree-scenery-maple-leaf { fill: #c9a227; animation: maple-leaf-fall 9s 1.8s ease-in-out infinite both; }
+
+@keyframes tree-scene-drift {
+  0%, 100% { transform: translate(0, -2px); }
+  43% { transform: translate(12px, 14px); }
+  65% { transform: translate(5px, 6px); }
+}
+
+@keyframes maple-leaf-fall {
+  0%, 15% { opacity: 0; transform: translateY(-12px); }
+  35% { opacity: .85; transform: translate(9px, 22px); }
+  72% { opacity: .75; transform: translate(-7px, 78px); }
+  100% { opacity: 0; transform: translate(11px, 124px); }
+}
+
+.tree-adventure-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  color: var(--woodland-text);
+  background: var(--woodland-surface);
+  border: 1px solid var(--woodland-border);
+  border-radius: 1.75rem;
+}
+
+.tree-adventure-heading { padding-inline: .25rem; }
+.tree-adventure-heading h1 { margin-top: .2rem; font-size: clamp(2rem, 5vw, 3.35rem); }
+.tree-adventure :is(h1, h2) { font-weight: 400; }
+.tree-adventure h2, .tree-facts-heading { font-size: 1.3rem; margin-block-end: .4rem; }
+.tree-adventure p { line-height: var(--woodland-line-height); }
+
+.tree-dialogue {
+  padding: 1rem;
+  background: var(--woodland-control);
+  color: var(--woodland-text);
+  border: 1px solid var(--woodland-border);
+  border-radius: .25rem 1rem 1rem 1rem;
+}
+
+.tree-dialogue-topic {
+  margin-bottom: .4rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.tree-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.tree-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem .8rem;
+  border-radius: .8rem;
+  text-align: start;
+  line-height: var(--woodland-line-height);
+}
+
+.tree-choice[aria-pressed="true"] {
+  background: var(--woodland-control-hover);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.tree-adventure-audio {
+  border-top: 1px solid var(--woodland-border);
+  padding-top: .8rem;
+}
+
+.tree-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  margin-top: .7rem;
+}
+.tree-progress progress {
+  appearance: none;
+  width: 6rem;
+  height: .65rem;
+  color: var(--woodland-border);
+  background: var(--woodland-control);
+  border: 1px solid var(--woodland-border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.tree-progress progress::-webkit-progress-bar { background: var(--woodland-control); }
+.tree-progress progress::-webkit-progress-value { background: var(--woodland-border); }
+.tree-progress progress::-moz-progress-bar { background: var(--woodland-border); }
+
+.tree-volume,
+.tree-motion-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .7rem;
+  min-height: 44px;
+  line-height: var(--woodland-line-height);
+}
+
+.tree-volume input { min-height: 44px; max-width: 100%; }
+.tree-motion-setting input { width: 1.4rem; min-height: 44px; }
+.tree-adventure-features { margin-top: 1rem; }
+.tree-adventure-features [role="status"]:not(:empty) { margin-block: .55rem; }
+.tree-facts-heading { margin-top: 1.4rem; }
+.tree-facts { margin-bottom: 1.4rem; padding-inline-start: 1.4rem; list-style: disc; }
+.tree-facts li { margin-top: .4rem; }
+
+.tree-scene[data-motion="off"] :is(.tree-scenery-drift, .tree-scenery-maple-leaf) {
+  animation: none;
+}
+
+@media (min-width: 58rem) {
+  .tree-adventure {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas: "scene story" "controls story";
+    grid-template-rows: auto 1fr;
+  }
+  .tree-adventure > .tree-scene { grid-area: scene; }
+  .tree-adventure-panel { grid-area: story; padding: 1.5rem; }
+  .tree-adventure-controls { grid-area: controls; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-scenery-drift,
+  .tree-scenery-maple-leaf {
+    animation: none;
+  }
+}
+
+.tree-trail-presentation {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+
+.tree-scene-compact {
+  min-height: 13rem;
+  width: 100%;
+}
+
+.tree-scene-compact .tree-scene-character {
+  max-width: min(100%, 10.5rem) !important;
+}
+
+@media (min-width: 38rem) {
+  .tree-trail-presentation { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+}
+
+.tree-cast {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.tree-cast-card { min-width: 0; }
+
+.tree-cast-link.woodland-action {
+  width: 100%;
+  min-height: 9.5rem;
+  justify-content: start;
+  flex-direction: column;
+  text-align: center;
+  border-radius: 1rem;
+  padding: .45rem;
+}
+
+.tree-cast-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: .7rem;
+  color: #6b4f3a;
+  background: radial-gradient(ellipse at top, #eadfa8, #c9b79c);
+}
+
+.tree-cast-art .tree-character-svg {
+  max-width: min(100%, 8rem);
+}
+
+@media (min-width: 45rem) {
+  .tree-cast { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}

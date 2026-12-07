@@ -1,0 +1,86 @@
+Baseline font-size diagnostic
+Warning: We failed to trash the existing run results.
+
+This error will not affect or change the exit code.
+
+Error: spawn Unknown system error -86
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at spawn (node:child_process:800:9)
+    at execFile (node:child_process:349:17)
+    at execFile (node:child_process:245:21)
+    at execFile (node:electron/js2c/node_init:2:3936)
+    at s.exports (<embedded>:1293:996353)
+    at s.exports (<embedded>:1293:996954)
+    at s.exports (<embedded>:1293:1024213)
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.7.1                                                                         │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.21.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          1 found (overflow-diagnostic.cy.jsx)                                           │
+  │ Searched:       cypress/components/overflow-diagnostic.cy.jsx                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  overflow-diagnostic.cy.jsx                                                      (1 of 1)
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+  ✓ keeps the scene, written topics and target sizes when motion is disabled (457ms)
+  1) locates the overflowing box at 320px with large text and reduced motion
+
+  1 passing (2s)
+  1 failing
+
+  1) locates the overflowing box at 320px with large text and reduced motion:
+     AssertionError: [{"size":18,"scrollWidth":320,"outside":[["NAV",307,300,293],["mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2",307,299,291]]},{"size":19,"scrollWidth":320,"outside":[["NAV",306,304,292],["mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2",306,303,290]]},{"size":20,"scrollWidth":325,"outside":[["DIV",320,326,320],["flex flex-col min-h-screen font-sans woodland-page",320,326,320],["woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent",320,326,320],["NAV",305,311,290],["mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2",305,310,288],["flex items-center gap-1 sm:gap-2 shrink-0",326,255,255],["menu-button",326,42,42],["grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-black/10 dark:border-white/10",264,215,208],["lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 woodland-copy ",264,215,208],["space-y-2.5",145,98,89],["space-y-2 woodland-ink ",145,98,89],["LI",145,98,89],["space-y-2.5",264,96,89],["woodland-ink font-normal",264,96,89]]},{"size":20.33,"scrollWidth":328,"outside":[["DIV",320,328,320],["flex flex-col min-h-screen font-sans woodland-page",320,328,320],["woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent",320,328,320],["NAV",305,313,290],["mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2",305,312,288],["flex items-center gap-1 sm:gap-2 shrink-0",328,256,256],["menu-button",328,42,42],["grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-black/10 dark:border-white/10",263,216,206],["lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 woodland-copy ",263,216,206],["space-y-2.5",145,99,88],["space-y-2 woodland-ink ",145,99,88],["LI",145,99,88],["space-y-2.5",263,97,88],["woodland-ink font-normal",263,97,88]]},{"size":21,"scrollWidth":333,"outside":[["DIV",320,333,320],["flex flex-col min-h-screen font-sans woodland-page",320,333,320],["woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent",320,333,320],["NAV",304,317,289],["mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2",304,316,287],["flex items-center gap-1 sm:gap-2 shrink-0",333,258,258],["menu-button",333,42,42],["grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-black/10 dark:border-white/10",261,217,203],["lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 woodland-copy ",261,217,203],["space-y-2.5",144,103,86],["space-y-2 woodland-ink ",144,103,86],["LI",144,103,86],["space-y-2.5",261,100,86],["woodland-ink font-normal",261,100,86]]},{"size":24,"scrollWidth":361,"outside":[["DIV",320,361,320],["flex flex-col min-h-screen font-sans woodland-page",320,361,320],["woodland-header sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-transparent",320,361,320],["NAV",302,343,284],["mx-auto max-w-7xl rounded-full woodland-surface backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-black/10 dark:border-white/15 px-2 sm:px-6 lg:px-4 xl:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2",302,342,282],["flex items-center gap-1 sm:gap-2 shrink-0",361,276,276],["menu-button",361,42,42],["grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-black/10 dark:border-white/10",253,226,186],["lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 woodland-copy ",253,226,186],["space-y-2.5",142,117,75],["space-y-2 woodland-ink ",142,117,75],["LI",142,117,75],["LI",142,77,75],["space-y-2.5",253,115,75],["woodland-ink font-normal",253,115,75]]}]: expected [ Array(6) ] to have a length of 0 but got 6
+      at Context.<anonymous> (overflow-diagnostic.cy.jsx:83:63)
+      at getRet (http://localhost:5173/__cypress/runner/cypress_runner.js:122460:20)
+      at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)
+      at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     overflow-diagnostic.cy.jsx                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /private/tmp/defcon-final-overflow-screens/overflow-diagnostic.cy.jsx/locates th    (2560x1440)
+     e overflowing box at 320px with large text and reduced motion (failed).png
+
+
+/bin/sh: <user-home>/Library/Caches/Cypress/15.7.1/Cypress.app/Contents/Resources/app/node_modules/term-size/vendor/macos/term-size: Bad CPU type in executable
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  overflow-diagnostic.cy.jsx               00:02        2        1        1        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     00:02        2        1        1        -        -

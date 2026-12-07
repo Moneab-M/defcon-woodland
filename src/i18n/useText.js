@@ -4,6 +4,7 @@
  * Page Text for the Selected Language from the Multilingual Content Store.
  *
  * Author: Moneab Milad (DEFCON)
+ * Final release corrections: Sharwen Ahmed (DEFCON)
  * Jira: SCRUM-8 | SRS: [ID 101], [ID 201], [ID 410]
  * Architecture: Page Text & UI View -> Localized Page & Tree Text Lookup -> Multilingual Content Store
  *
@@ -14,7 +15,7 @@
  * Notes:
  * - Dictionaries are imported statically, so switching language is a normal
  *   synchronous re-render with no network request ([ID 201]).
- * - Languages that are not verified (languageStatus.js) show English ([ID 410]).
+ * - Existing Mi’kmaq drafts are available independently of dialect verification ([ID 410]).
  *
  * Usage:
  *   const t = useText();
@@ -23,7 +24,7 @@
 
 import { useCallback } from "react";
 import { useLanguage, DEFAULT_LANGUAGE } from "../context/LanguageContext";
-import { isLanguageVerified } from "./languageStatus";
+import { MULTILINGUAL_CONTENT_STORE } from "../content/multilingualContentStore";
 import en from "./en";
 import fr from "./fr";
 import mic from "./mic";
@@ -71,13 +72,11 @@ function fillPlaceholders(text, values) {
  * Parameters:
  * - language: the Selected Language code
  *
- * Returns: the language code itself if it is verified and has a dictionary,
+ * Returns: the language code itself if it has a dictionary,
  * otherwise "en"
  */
 export function getDisplayLanguage(language) {
-  return isLanguageVerified(language) && DICTIONARIES[language]
-    ? language
-    : FALLBACK_LANGUAGE;
+  return Object.hasOwn(DICTIONARIES, language) ? language : FALLBACK_LANGUAGE;
 }
 
 /**
@@ -91,24 +90,27 @@ export function getDisplayLanguage(language) {
  * Returns: the text (or list) for that key
  *
  * Pseudo-code:
- * 1. Work out the display language (unverified languages become English).
- * 2. If it is not English, return its text when the key exists; otherwise
- *    warn (development only) and fall back to English.
- * 3. Return the English text, or the key itself if English is missing too,
+ * 1. Work out the display language.
+ * 2. Prefer the structured store and use the legacy dictionary for missing keys.
+ * 3. If the selected dictionary has no value, warn and fall back to English.
+ * 4. Return the English text, or the key itself if English is missing too,
  *    so the gap is visible while testing.
  */
 export function lookupText(language, key, values) {
   const displayLanguage = getDisplayLanguage(language);
+  const getText = (code) =>
+    getByPath(MULTILINGUAL_CONTENT_STORE[code], key) ??
+    getByPath(DICTIONARIES[code], key);
 
   if (displayLanguage !== FALLBACK_LANGUAGE) {
-    const value = getByPath(DICTIONARIES[displayLanguage], key);
+    const value = getText(displayLanguage);
     if (value !== undefined) return fillPlaceholders(value, values);
     if (IS_DEV) {
       console.warn(`[useText] Missing "${displayLanguage}" text for "${key}"; showing English.`);
     }
   }
 
-  const englishValue = getByPath(DICTIONARIES[FALLBACK_LANGUAGE], key);
+  const englishValue = getText(FALLBACK_LANGUAGE);
   if (englishValue !== undefined) return fillPlaceholders(englishValue, values);
 
   if (IS_DEV) console.warn(`[useText] Missing English text for "${key}".`);

@@ -1,0 +1,271 @@
+.tree-character-svg {
+  display: block;
+  --tree-sway-time: 4.8s;
+  --tree-wave-time: 1.3s;
+  --tree-wave-angle: -48deg;
+  --tree-open-angle: 18deg;
+  --tree-rise: -6px;
+}
+
+.tree-character-svg[data-species="redMaple"] {
+  --tree-sway-time: 3.3s;
+  --tree-wave-time: 1.1s;
+  --tree-wave-angle: -57deg;
+  --tree-rise: -9px;
+}
+
+.tree-character-svg[data-species="redSpruce"] {
+  --tree-sway-time: 5.2s;
+  --tree-wave-time: 1.55s;
+  --tree-wave-angle: -39deg;
+  --tree-rise: -4px;
+}
+
+.tree-character-svg[data-species="whitePine"] {
+  --tree-sway-time: 5.6s;
+  --tree-wave-time: 1.8s;
+  --tree-wave-angle: -41deg;
+  --tree-rise: -3px;
+}
+
+.tree-character-body,
+.tree-character-crown,
+.tree-character-eye,
+.tree-character-mouth,
+.tree-egg-bird {
+  transform-box: fill-box;
+}
+
+.tree-character-body,
+.tree-character-crown {
+  transform-origin: 50% 95%;
+}
+
+.tree-character-eye,
+.tree-character-mouth,
+.tree-egg-bird {
+  transform-origin: center;
+}
+
+.tree-character-eye {
+  animation: tree-character-blink 6s 1.1s ease-in-out 2 both;
+}
+
+.tree-character-svg[data-gesture="idle"] .tree-character-body {
+  animation: tree-character-breathe calc(1.7 * var(--tree-sway-time)) ease-in-out infinite;
+}
+
+.tree-character-svg[data-gesture="idle"] .tree-character-crown {
+  animation: tree-character-idle-sway calc(1.9 * var(--tree-sway-time)) ease-in-out infinite;
+}
+
+.tree-character-svg[data-gesture="idle"] .tree-character-arm-left {
+  animation: tree-character-idle-arm calc(2.1 * var(--tree-sway-time)) ease-in-out infinite;
+}
+
+.tree-character-pupil {
+  transform: translate(var(--tree-look-x, 0px), var(--tree-look-y, 0px));
+  transition: transform 150ms ease-out;
+}
+
+.tree-character-svg[data-gesture="idle"] .tree-character-pupil {
+  animation: tree-character-glance calc(2.8 * var(--tree-sway-time)) ease-in-out infinite;
+}
+
+.tree-character-svg[data-gesture="attention"] .tree-character-crown {
+  transform: rotate(-2deg);
+  transition: transform 280ms ease-out;
+}
+
+.tree-character-svg[data-gesture="paused"] .tree-character-crown {
+  transform: rotate(1deg);
+}
+
+.tree-character-speaking .tree-character-brows {
+  animation: tree-character-emphasis calc(1.1 * var(--tree-sway-time)) ease-in-out infinite;
+}
+
+.tree-character-svg[data-highlight="branches"] .tree-character-arm,
+.tree-character-svg[data-highlight="bark"] .tree-character-bark,
+.tree-character-svg[data-highlight="foliage"] .tree-character-crown {
+  filter: drop-shadow(0 0 2px #EADFA8) drop-shadow(0 0 3px #6B4F3A);
+}
+
+.tree-character-speaking .tree-character-body {
+  animation: tree-character-breathe var(--tree-sway-time) ease-in-out infinite;
+}
+
+.tree-character-speaking .tree-character-crown {
+  animation: tree-character-sway var(--tree-sway-time) ease-in-out infinite;
+}
+
+.tree-character-speaking .tree-character-mouth {
+  animation: tree-character-talk 780ms ease-in-out infinite;
+}
+
+.tree-character-speaking .tree-character-arm-right {
+  animation: tree-character-open 2.7s ease-in-out infinite;
+}
+
+.tree-character-speaking .tree-character-arm-left {
+  animation: tree-character-open-left 3.1s 220ms ease-in-out infinite;
+}
+
+.tree-character-svg:is([data-gesture="welcome"], [data-gesture="happy"], [data-gesture="complete"]) .tree-character-body {
+  animation: tree-character-greet var(--tree-wave-time) ease-in-out both;
+}
+
+.tree-character-svg:is([data-gesture="welcome"], [data-gesture="happy"], [data-gesture="complete"]) .tree-character-arm-right {
+  animation: tree-character-wave var(--tree-wave-time) ease-in-out both;
+}
+
+.tree-character-svg[data-gesture="complete"] .tree-character-arm-left {
+  animation: tree-character-wave-left var(--tree-wave-time) ease-in-out both;
+}
+
+.tree-character-svg[data-gesture="topic"] .tree-character-crown {
+  animation: tree-character-tilt 650ms ease-in-out both;
+}
+
+.tree-character-svg[data-gesture="topic"] .tree-character-arm-left {
+  animation: tree-character-open-left 650ms ease-in-out both;
+}
+
+.tree-egg-bird {
+  animation: tree-egg-peek 320ms ease-out both;
+}
+
+@keyframes tree-character-idle-sway {
+  0%, 100% { transform: rotate(-.6deg); }
+  33% { transform: rotate(1.35deg); }
+  56% { transform: rotate(.45deg); }
+  76% { transform: rotate(-1.05deg); }
+}
+
+@keyframes tree-character-idle-arm {
+  0%, 100% { transform: rotate(0); }
+  45% { transform: rotate(3deg); }
+  67% { transform: rotate(-1deg); }
+}
+
+@keyframes tree-character-glance {
+  0%, 34%, 73%, 100% { transform: none; }
+  42%, 49% { transform: translateX(1.5px); }
+  61%, 66% { transform: translate(-1px, .7px); }
+}
+
+@keyframes tree-character-emphasis {
+  0%, 25%, 49%, 72%, 100% { transform: none; }
+  34%, 59% { transform: translateY(-1.4px); }
+}
+
+@keyframes tree-character-blink {
+  0%, 47%, 53%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.13); }
+}
+
+@keyframes tree-character-breathe {
+  0%, 100% { transform: rotate(-.5deg); }
+  45% { transform: rotate(.65deg) scaleY(1.012); }
+}
+
+@keyframes tree-character-sway {
+  0%, 100% { transform: rotate(-1.8deg); }
+  46% { transform: rotate(2.4deg); }
+  62% { transform: rotate(1.6deg); }
+}
+
+@keyframes tree-character-talk {
+  0%, 52%, 100% { transform: scaleY(.74); }
+  24% { transform: scaleX(1.05) scaleY(1.26); }
+  74% { transform: scaleY(1.07); }
+}
+
+@keyframes tree-character-open {
+  0%, 100% { transform: rotate(0); }
+  39% { transform: rotate(calc(-1 * var(--tree-open-angle))); }
+  66% { transform: rotate(-5deg); }
+}
+
+@keyframes tree-character-open-left {
+  0%, 100% { transform: rotate(0); }
+  54% { transform: rotate(var(--tree-open-angle)); }
+}
+
+@keyframes tree-character-greet {
+  0%, 100% { transform: none; }
+  14% { transform: scaleY(.973); }
+  33% { transform: translateY(var(--tree-rise)) rotate(-1.4deg); }
+  52% { transform: rotate(1.8deg) scaleY(.988); }
+  68% { transform: rotate(-.7deg); }
+}
+
+@keyframes tree-character-wave {
+  0%, 100% { transform: rotate(0); }
+  28%, 62% { transform: rotate(var(--tree-wave-angle)); }
+  45%, 75% { transform: rotate(calc(.7 * var(--tree-wave-angle))); }
+}
+
+@keyframes tree-character-wave-left {
+  0%, 100% { transform: rotate(0); }
+  28%, 62% { transform: rotate(calc(-1 * var(--tree-wave-angle))); }
+  45%, 75% { transform: rotate(calc(-.7 * var(--tree-wave-angle))); }
+}
+
+@keyframes tree-character-tilt {
+  0%, 100% { transform: none; }
+  44%, 64% { transform: rotate(-6deg) translateY(1px); }
+}
+
+@keyframes tree-egg-peek {
+  from { transform: translateY(6px) scale(.5); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.tree-character-svg[data-motion="off"] :is(
+  .tree-character-body, .tree-character-crown, .tree-character-eye,
+  .tree-character-mouth, .tree-character-arm, .tree-character-pupil, .tree-character-brows, .tree-egg-bird
+) {
+  animation: none !important;
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-character-body,
+  .tree-character-crown,
+  .tree-character-eye,
+  .tree-character-mouth,
+  .tree-character-arm,
+  .tree-character-speaking .tree-character-body,
+  .tree-character-speaking .tree-character-crown,
+  .tree-character-speaking .tree-character-mouth,
+  .tree-character-speaking .tree-character-arm,
+  .tree-egg-bird {
+    animation: none !important;
+  }
+
+  .tree-character-svg[data-gesture] :is(
+    .tree-character-body, .tree-character-crown, .tree-character-arm, .tree-character-pupil, .tree-character-brows
+  ) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.tree-character-speaking[data-reaction="topic"] .tree-character-crown {
+  animation: tree-character-tilt 680ms ease-in-out both;
+}
+.tree-character-speaking[data-reaction="happy"] .tree-character-arm-right {
+  animation: tree-character-wave var(--tree-wave-time) ease-in-out both;
+}
+.tree-character-speaking[data-reaction="complete"] .tree-character-arm-left {
+  animation: tree-character-wave-left var(--tree-wave-time) ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-character-speaking[data-reaction] :is(.tree-character-crown, .tree-character-arm) {
+    animation: none !important;
+  }
+}

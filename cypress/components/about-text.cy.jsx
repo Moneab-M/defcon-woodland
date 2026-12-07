@@ -42,17 +42,17 @@ describe("About page text", () => {
     mountAbout();
     cy.contains("h1", "About St. Margaret’s Bay Woodland Conservation").should("exist");
     cy.contains("button", "Dyslexia Font").should("exist");
-    cy.get('img[alt="Green ferns in a woodland"]').should("exist");
+    cy.get('img[alt="Tall, slender trees with golden autumn leaves stand above a forest floor covered in fallen leaves. Moss-covered rocks and fallen branches are scattered among the trunks."]').should("exist");
     cy.contains("h3", "Species Spotlight").should("exist");
   });
 
   it("shows French heading, button and alt text", () => {
     cy.window().then((win) => win.localStorage.setItem("wc_selected_language", "fr"));
     mountAbout();
-    cy.contains("h1", "À propos de la conservation des boisés de St. Margaret’s Bay").should("exist");
-    cy.contains("button", "Police pour la dyslexie").should("exist");
-    cy.get('img[alt="Des fougères vertes dans un boisé"]').should("exist");
-    cy.contains("h3", "Espèces à découvrir").should("exist");
+    cy.contains("h1", "À propos de la conservation boisée de la baie St. Margaret").should("exist");
+    cy.contains("button", "Police dyslexie").should("exist");
+    cy.get('img[alt="De grands arbres élancés aux feuilles dorées se dressent au-dessus d’un sol couvert de feuilles mortes. Des rochers couverts de mousse et des branches tombées sont dispersés entre les troncs."]').should("exist");
+    cy.contains("h3", "Pleins feux sur les espèces").should("exist");
     cy.contains("About Us").should("not.exist");
   });
 });

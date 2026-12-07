@@ -18,6 +18,7 @@ import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioCont
 import { scanDeps } from "../../src/talkingTrees/cameraScan.js";
 import en from "../../src/i18n/en.js";
 import fr from "../../src/i18n/fr.js";
+import { MULTILINGUAL_CONTENT_STORE } from "../../src/content/multilingualContentStore";
 
 const original = { ...scanDeps };
 const BIRCH = { latitude: 44.62464, longitude: -63.920329 };
@@ -47,9 +48,10 @@ function mountApp(path) {
 /** Purpose: Make navigator.geolocation answer with a position or an error. */
 function stubLocation(result) {
   cy.window().then((win) => {
-    cy.stub(win.navigator.geolocation, "getCurrentPosition").callsFake((ok, fail) => {
+    cy.stub(win.navigator.geolocation, "watchPosition").callsFake((ok, fail) => {
       if (result.error) fail(result.error);
       else ok({ coords: result });
+      return 1;
     });
   });
 }
@@ -88,10 +90,10 @@ function treePageShowsEverything(text) {
 }
 
 /** Purpose: Walk map -> prompt -> scan link -> scanner -> tree page in one language. */
-function nearThenScan(text) {
+function nearThenScan(text, language = "en") {
   mountApp("/map");
   stubLocation(BIRCH);
-  cy.contains("button", text.map.youAreHere).click();
+  cy.contains("button", MULTILINGUAL_CONTENT_STORE[language].map.youAreHereBtn).click();
   cy.get("[data-cy=tree-nearby-prompt]")
     .should("be.visible")
     .and("contain.text", text.trees.species.yellowBirch.name);
@@ -136,16 +138,16 @@ describe("Talking Trees flow (SCRUM-58)", () => {
   it("out of range: no nearby prompt", () => {
     mountApp("/map");
     stubLocation(FAR);
-    cy.contains("button", en.map.youAreHere).click();
+    cy.contains("button", MULTILINGUAL_CONTENT_STORE.en.map.youAreHereBtn).click();
     cy.get("[data-cy=location-fallback]").should("not.exist");
-    cy.contains(en.map.status.found).should("be.visible");
+    cy.get("[data-cy=map-status]").should("have.text", MULTILINGUAL_CONTENT_STORE.en.map.locationFound);
     cy.get("[data-cy=tree-nearby-prompt]").should("not.exist");
   });
 
   it("location denied: fallback, pick from the list, see the tree page", () => {
     mountApp("/map");
     stubLocation({ error: { code: 1 } });
-    cy.contains("button", en.map.youAreHere).click();
+    cy.contains("button", MULTILINGUAL_CONTENT_STORE.en.map.youAreHereBtn).click();
     cy.get("[data-cy=location-fallback]").should("be.visible");
     cy.get("[data-cy=tree-nearby-prompt]").should("not.exist");
     cy.get("[data-cy=location-fallback-list]").click();
@@ -170,7 +172,7 @@ describe("Talking Trees flow (SCRUM-58)", () => {
 
   it("works in French: prompt, scanner explanation and tree page", () => {
     cy.window().then((win) => win.localStorage.setItem("wc_selected_language", "fr"));
-    nearThenScan(fr);
+    nearThenScan(fr, "fr");
     cy.get("[data-cy=tree-name]").should("not.have.text", en.trees.species.yellowBirch.name);
   });
 });

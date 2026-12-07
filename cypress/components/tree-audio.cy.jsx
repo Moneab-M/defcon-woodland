@@ -13,7 +13,7 @@ import TreeAudio from "../../src/Components/TreeAudio.jsx";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
 import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 import { TALKING_TREES } from "../../src/talkingTrees/trees.js";
-import { getTreeAudio, TREE_AUDIO } from "../../src/talkingTrees/treeAudio.js";
+import { getTreeAudio, getTreeTopicAudio, TREE_TOPICS } from "../../src/talkingTrees/treeAudio.js";
 import en from "../../src/i18n/en.js";
 import fr from "../../src/i18n/fr.js";
 
@@ -38,15 +38,20 @@ function mountTree(props = {}) {
 }
 
 describe("getTreeAudio", () => {
-  it("returns null when not recorded, for mic and for unknown trees", () => {
-    TALKING_TREES.forEach((t) => {
-      expect(getTreeAudio(t.id, "en")).to.equal(null);
-      expect(getTreeAudio(t.id, "fr")).to.equal(null);
-      expect(getTreeAudio(t.id, "mic")).to.equal(null);
-      expect(TREE_AUDIO[t.id]).to.not.have.property("mic");
-    });
+  it("resolves released stories and topics in the selected language only", () => {
+    for (const tree of TALKING_TREES) {
+      for (const language of ["en", "fr"]) {
+        expect(getTreeAudio(tree.id, language)?.src).to.equal(`/audio/trees/${tree.id}_${language}.mp3`);
+        for (const topic of TREE_TOPICS) {
+          expect(getTreeTopicAudio(tree.id, topic, language)?.src).to.equal(`/audio/trees/${tree.id}_${topic}_${language}.mp3`);
+          expect(getTreeTopicAudio(tree.id, topic, "mic")).to.equal(null);
+        }
+      }
+      expect(getTreeAudio(tree.id, "mic")).to.equal(null);
+    }
     expect(getTreeAudio("no-such-tree", "en")).to.equal(null);
     expect(getTreeAudio("__proto__", "en")).to.equal(null);
+    expect(getTreeTopicAudio(tree.id, "unknown", "fr")).to.equal(null);
   });
 });
 
@@ -82,7 +87,7 @@ describe("Tree audio (SCRUM-57)", () => {
   });
 
   it("shows the notice and never plays when there is no recording", () => {
-    mountTree();
+    mountTree({ tree: { ...tree, id: "unrecorded-tree" } });
     cy.get("[data-cy=tree-audio-unavailable]").should("contain.text", en.trees.audio.unavailable);
     cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-pressed", "false").click();
     cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-pressed", "false");
@@ -95,7 +100,7 @@ describe("Tree audio (SCRUM-57)", () => {
   });
 
   it("no recording: button is aria-disabled, focusable, described by the notice and announces it on activation", () => {
-    mountTree();
+    mountTree({ tree: { ...tree, id: "unrecorded-tree" } });
     cy.get("[data-cy=tree-audio-unavailable]").invoke("attr", "id").then((noticeId) => {
       cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-disabled", "true");
       cy.get("[data-cy=tree-audio-button]").should("not.have.attr", "disabled");
@@ -113,10 +118,10 @@ describe("Tree audio (SCRUM-57)", () => {
 
   it("button is at least 44 px and labelled in both languages", () => {
     mountTree();
-    cy.get("[data-cy=tree-audio-button]").should("contain.text", en.trees.audio.play)
+    cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-label", `${en.trees.audio.play}: ${en.trees.species[tree.species].name}`)
       .invoke("outerHeight").should("be.gte", 44);
     cy.get("[data-cy=to-fr]").click();
-    cy.get("[data-cy=tree-audio-button]").should("contain.text", fr.trees.audio.play);
+    cy.get("[data-cy=tree-audio-button]").should("have.attr", "aria-label", `${fr.trees.audio.play}: ${fr.trees.species[tree.species].name}`);
   });
 
   it("transcript shows the greeting and facts in English and French", () => {

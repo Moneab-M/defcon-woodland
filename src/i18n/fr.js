@@ -16,6 +16,8 @@
  *   proper names) stay unchanged unless a well-known French name exists.
  */
 
+import { treeAdventureFr } from "./treeAdventure";
+
 const fr = {
   // NEEDS REVIEW BY A FLUENT SPEAKER
   common: {
@@ -38,6 +40,7 @@ const fr = {
       noTreeNearby: "Aucun arbre parlant n'est tout près pour le moment. Continue de marcher, la forêt te le dira.",
     },
     nav: {
+      mainLabel: "Navigation principale",
       home: "Accueil",
       about: "À propos",
       ecosystem: "Écosystème",
@@ -49,6 +52,7 @@ const fr = {
       contact: "Contact", // UNSURE: Canadian sites often use "Nous joindre"
       // NEEDS REVIEW BY A FLUENT SPEAKER
       menu: "Menu",
+      openMenu: "Ouvrir le menu de navigation",
       closeMenu: "Fermer le menu",
     },
     siteName: "Woodland Conservation Area",
@@ -61,6 +65,11 @@ const fr = {
       play: "Écouter la description de l'image",
       stop: "Arrêter la description de l'image",
       unavailable: "La description audio de cette image n'est pas encore prête.",
+    },
+    sectionAudio: {
+      play: "Écouter cette section",
+      stop: "Arrêter la lecture",
+      unavailable: "L'enregistrement audio de cette section n'est pas encore prêt.",
     },
     theme: {
       toggleLabel: "Passer du mode clair au mode sombre",
@@ -289,7 +298,7 @@ const fr = {
       },
       readAloud: {
         question: "Comment fonctionne la lecture à voix haute?",
-        answer: "Le bouton de lecture à voix haute utilise la synthèse vocale du navigateur pour dire le texte à voix haute. Tu peux mettre en pause ou reprendre avec la barre d'espace.",
+        answer: "Sur cette page, utilisez les boutons avec une icône de haut-parleur pour écouter une narration préenregistrée. Cliquez ou touchez un bouton, ou placez-y le focus et appuyez sur Entrée ou sur la barre d’espace. Activez de nouveau le même bouton pour arrêter la lecture. Si vous relancez la lecture, l’enregistrement reprend depuis le début. Le lancement d’une autre section arrête l’enregistrement en cours.",
       },
       phone: {
         question: "Puis-je utiliser ce site sur mon téléphone?",
@@ -465,6 +474,7 @@ const fr = {
   // NEEDS REVIEW BY A FLUENT SPEAKER
   // Arbres parlants
   trees: {
+    adventure: treeAdventureFr,
     // NEEDS REVIEW BY A FLUENT SPEAKER
     // SCRUM-75 : après la lecture d'une affiche
     found: "Tu as trouvé cet arbre : {name}.",

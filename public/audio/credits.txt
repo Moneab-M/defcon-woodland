@@ -1,0 +1,26 @@
+Woodland narration credits
+
+English and French narration for the DEFCON CSCI 3428 course project uses
+Kokoro v1.0 by hexgrad (Apache 2.0), run offline with Kokoro ONNX by
+thewh1teagle and contributors (MIT). The voices are af_heart and ff_siwis.
+The MP3s contain synthetic speech from the project's scripts. Some files
+received a level adjustment. The site distributes the resulting MP3s.
+The model, voice weights, runtime and source dataset audio are separate.
+
+Model and upstream training attribution
+https://huggingface.co/hexgrad/Kokoro-82M
+https://www.apache.org/licenses/LICENSE-2.0
+
+Kokoro ONNX runtime license
+https://github.com/thewh1teagle/kokoro-onnx/blob/main/LICENSE
+
+Training datasets credited by the upstream model card
+
+The SIWIS French Speech Synthesis Database by Junichi Yamagishi,
+Pierre-Edouard Honnet, Philip Garner and Alexandros Lazaridis (CC BY 4.0).
+https://doi.org/10.7488/ds/1705
+https://creativecommons.org/licenses/by/4.0/
+
+Koniwa voice data by tnc (CC BY 3.0).
+https://github.com/mmorise/zzz#koniwa
+https://creativecommons.org/licenses/by/3.0/
