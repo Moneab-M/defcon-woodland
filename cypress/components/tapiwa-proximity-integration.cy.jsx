@@ -1,6 +1,8 @@
 /**
  * @file tapiwa-proximity-integration.cy.jsx
  * @description Integration tests for MapView + Geolocation + LanguageProvider + TreeNearbyPrompt.
+ * MapView renders ImmersiveTrail, which calls usePrerecordedAudio, so the mount is
+ * wrapped in PrerecordedAudioProvider as well.
  * Author: Tapiwa Tokonyai 
  */
 
@@ -9,6 +11,7 @@ import { mount } from "cypress/react";
 import { MemoryRouter } from "react-router-dom";
 import MapView from "../../src/pages/MapView.jsx";
 import { LanguageProvider, useLanguage } from "../../src/context/LanguageContext.jsx";
+import { PrerecordedAudioProvider } from "../../src/context/PrerecordedAudioContext.jsx";
 
 function FrenchButton() {
   const { setLanguage } = useLanguage();
@@ -20,14 +23,23 @@ function mountMapWithPosition(lat, lng) {
   mount(
     <MemoryRouter>
       <LanguageProvider>
-        <FrenchButton />
-        <MapView />
+        <PrerecordedAudioProvider>
+          <FrenchButton />
+          <MapView />
+        </PrerecordedAudioProvider>
       </LanguageProvider>
     </MemoryRouter>
   ).then(() => {
     cy.window().then((win) => {
+      const position = { coords: { latitude: lat, longitude: lng } };
+      // MapView prefers watchPosition and only falls back to getCurrentPosition,
+      // so both are stubbed here.
+      cy.stub(win.navigator.geolocation, "watchPosition").callsFake((ok) => {
+        ok(position);
+        return 1;
+      });
       cy.stub(win.navigator.geolocation, "getCurrentPosition").callsFake((ok) =>
-        ok({ coords: { latitude: lat, longitude: lng } })
+        ok(position)
       );
     });
   });
@@ -40,7 +52,7 @@ describe("Talking Trees Proximity Integration (Tapiwa)", () => {
 
   it("triggers the nearby prompt inside 3m range and dismisses on click", () => {
     mountMapWithPosition(44.62464, -63.920329);
-    cy.contains("button", "Show where I am").click();
+    cy.contains("button", "YOU ARE HERE").click();
     cy.get("[data-cy=tree-nearby-prompt]")
       .should("be.visible")
       .and("contain.text", "Yellow birch");
@@ -57,7 +69,7 @@ describe("Talking Trees Proximity Integration (Tapiwa)", () => {
 
   it("does not trigger the prompt when outside the 3m proximity range", () => {
     mountMapWithPosition(44.63, -63.93);
-    cy.contains("button", "Show where I am").click();
+    cy.contains("button", "YOU ARE HERE").click();
     cy.get("[data-cy=tree-nearby-prompt]").should("not.exist");
   });
 });
